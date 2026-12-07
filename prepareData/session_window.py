@@ -7,7 +7,7 @@ from tqdm import tqdm
 
 from prepareData.helper import structure_log
 
-data_dir = r'/mnt/public/gw/SyslogData/HDFS_v1'
+data_dir = r'/home/irushi/LogLLM_data/HDFS_v1'
 log_name = "HDFS.log"
 
 output_dir = data_dir
@@ -47,7 +47,7 @@ if __name__ == '__main__':
 
     train_len = int(train_ratio * len(data_df))
 
-    data_df = data_df.sample(frac=1).reset_index(drop=True)  ##shuffle
+    data_df = data_df.sample(frac=1, random_state=42).reset_index(drop=True)  ##shuffle
 
     session_train_df = data_df[:train_len]
 

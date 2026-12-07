@@ -1,0 +1,4 @@
+# Local environment (recreate with pip, see REPLICATION_REPORT.md)
+.venv/
+__pycache__/
+*.pyc
