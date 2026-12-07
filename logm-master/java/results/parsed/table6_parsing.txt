@@ -1,0 +1,11 @@
+===== Log parsing (paper Table 6) =====
+total log lines           = 11197705
+parsed (template matched) = 11197405
+failed                    = 300
+failed %                  = 0.003%
+parsed, not one of the 29 message types = 21798  (template id=count) {372=21784, 174=14}
+===== Message count matrix (paper Section 4.2) =====
+messages with a block_id  = 11175607
+distinct block_ids (rows) = 575061
+message types (columns)   = 29
+written to D:\Documents - Copy\4th year\RT\logm-master\logm-master\java\data\offline\hdfs_matrix_parsed.txt

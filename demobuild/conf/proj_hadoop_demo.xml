@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<configuration>
+
+	<dataRoot>./data/online1</dataRoot>
+	
+  	<index>
+  		<!--
+  		<indexDir>SrcIndex</indexDir>
+  		-->
+  		<logtype>5</logtype>
+  	</index>
+  	
+
+  	<logMatch>
+  		<keepUnMatched>false</keepUnMatched>
+  	</logMatch>
+  	
+  	<debug>false</debug>
+  	
+
+</configuration>
+

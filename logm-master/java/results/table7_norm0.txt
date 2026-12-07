@@ -1,0 +1,4 @@
+=== PCA detection, normalization=0 (raw counts) ===
+rows=575139  alarms=17145  (k and threshold Q_alpha: see 'Number of selected PC' / 'Threshold' above)
+labels matched by row position
+

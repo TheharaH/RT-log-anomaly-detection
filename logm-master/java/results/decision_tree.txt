@@ -1,0 +1,30 @@
+Decision tree explaining PCA detection results (paper Figure 7)
+labels = PCA output from detection_norm3.txt, minimum instances per leaf = 100
+agreement with PCA labels = 0.9999 (575082 of 575139)
+
+J48 pruned tree
+------------------
+
+9: Received block # of size # from # <= 2: abnormal (6322.0)
+9: Received block # of size # from # > 2
+|   26: BLOCK* NameSystem.addStoredBlock: blockMap updated: # is added to # size # <= 3
+|   |   20: Unexpected error trying to delete block #. BlockInfo not found in volumeMap. <= 0
+|   |   |   27: BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for # on # size # <= 0
+|   |   |   |   13: Receiving empty packet for block # <= 0: normal (556246.0/33.0)
+|   |   |   |   13: Receiving empty packet for block # > 0: abnormal (466.0)
+|   |   |   27: BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for # on # size # > 0: abnormal (917.0/3.0)
+|   |   20: Unexpected error trying to delete block #. BlockInfo not found in volumeMap. > 0
+|   |   |   3: # Served block # to # <= 6
+|   |   |   |   4: #:Got exception while serving # to #:# <= 7: abnormal (4424.0)
+|   |   |   |   4: #:Got exception while serving # to #:# > 7: normal (34.0)
+|   |   |   3: # Served block # to # > 6: normal (273.0/19.0)
+|   26: BLOCK* NameSystem.addStoredBlock: blockMap updated: # is added to # size # > 3
+|   |   4: #:Got exception while serving # to #:# <= 7
+|   |   |   3: # Served block # to # <= 10: abnormal (6378.0)
+|   |   |   3: # Served block # to # > 10: normal (25.0)
+|   |   4: #:Got exception while serving # to #:# > 7: normal (54.0/2.0)
+
+Number of Leaves  : 	10
+
+Size of the tree : 	19
+
