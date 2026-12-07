@@ -37,7 +37,7 @@ options["test_ratio"] = 1
 options["is_logkey"] = True
 options["is_time"] = False
 
-options["hypersphere_loss"] = True
+options["hypersphere_loss"] = False
 options["hypersphere_loss_test"] = False
 
 options["scale"] = None # MinMaxScaler()
@@ -45,7 +45,7 @@ options["scale_path"] = options["model_dir"] + "scale.pkl"
 
 # model
 options["hidden"] = 256 # embedding size
-options["layers"] = 4
+options["layers"] = 2
 options["attn_heads"] = 4
 
 options["epochs"] = 200
