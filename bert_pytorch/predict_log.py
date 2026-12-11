@@ -4,13 +4,24 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import pickle
 import time
+import os
+import csv
+import json
 import torch
 from tqdm import tqdm
 from torch.utils.data import DataLoader
 
 from bert_pytorch.dataset import WordVocab
 from bert_pytorch.dataset import LogDataset
-from bert_pytorch.dataset.sample import fixed_window
+from bert_pytorch.dataset.sample import fixed_window, to_object_array
+
+
+def torch_load(path):
+    """torch >= 2.6 defaults to weights_only=True, which cannot load the whole saved model."""
+    try:
+        return torch.load(path, weights_only=False)
+    except TypeError:  # older torch has no weights_only argument
+        return torch.load(path)
 
 
 def compute_anomaly(results, params, seq_threshold=0.5):
@@ -24,6 +35,21 @@ def compute_anomaly(results, params, seq_threshold=0.5):
                 (params["hypersphere_loss_test"] and seq_res["deepSVDD_label"]):
             total_errors += 1
     return total_errors
+
+
+def anomaly_flags(results, params, seq_threshold=0.5):
+    """Per-sequence version of compute_anomaly(): 1 = anomalous, 0 = normal, same rule."""
+    is_logkey = params["is_logkey"]
+    is_time = params["is_time"]
+    flags = []
+    for seq_res in results:
+        if (is_logkey and seq_res["undetected_tokens"] > seq_res["masked_tokens"] * seq_threshold) or \
+                (is_time and seq_res["num_error"] > seq_res["masked_tokens"] * seq_threshold) or \
+                (params["hypersphere_loss_test"] and seq_res["deepSVDD_label"]):
+            flags.append(1)
+        else:
+            flags.append(0)
+    return flags
 
 
 def find_best_threshold(test_normal_results, test_abnormal_results, params, th_range, seq_range):
@@ -98,6 +124,7 @@ class Predictor():
         """
         log_seqs = []
         tim_seqs = []
+        line_idx = []  # input line (= block) that each sequence came from
         with open(output_dir + file_name, "r") as f:
             for idx, line in tqdm(enumerate(f.readlines())):
                 #if idx > 40: break
@@ -116,19 +143,22 @@ class Predictor():
 
                 log_seqs += log_seq
                 tim_seqs += tim_seq
+                line_idx += [idx] * len(log_seq)
 
         # sort seq_pairs by seq len
-        log_seqs = np.array(log_seqs)
-        tim_seqs = np.array(tim_seqs)
+        log_seqs = to_object_array(log_seqs)
+        tim_seqs = to_object_array(tim_seqs)
+        line_idx = np.array(line_idx, dtype=int)
 
         test_len = list(map(len, log_seqs))
         test_sort_index = np.argsort(-1 * np.array(test_len))
 
         log_seqs = log_seqs[test_sort_index]
         tim_seqs = tim_seqs[test_sort_index]
+        line_idx = line_idx[test_sort_index]
 
         print(f"{file_name} size: {len(log_seqs)}")
-        return log_seqs, tim_seqs
+        return log_seqs, tim_seqs, line_idx
 
     def helper(self, model, output_dir, file_name, vocab, scale=None, error_dict=None):
         total_results = []
@@ -136,7 +166,7 @@ class Predictor():
         output_results = []
         total_dist = []
         output_cls = []
-        logkey_test, time_test = self.generate_test(output_dir, file_name, self.window_size, self.adaptive_window, self.seq_len, scale, self.min_len)
+        logkey_test, time_test, line_idx = self.generate_test(output_dir, file_name, self.window_size, self.adaptive_window, self.seq_len, scale, self.min_len)
 
         # use 1/10 test data
         if self.test_ratio != 1:
@@ -144,6 +174,7 @@ class Predictor():
             rand_index = torch.randperm(num_test)
             rand_index = rand_index[:int(num_test * self.test_ratio)] if isinstance(self.test_ratio, float) else rand_index[:self.test_ratio]
             logkey_test, time_test = logkey_test[rand_index], time_test[rand_index]
+            line_idx = line_idx[rand_index.numpy()]
 
 
         seq_dataset = LogDataset(logkey_test, time_test, vocab, seq_len=self.seq_len,
@@ -224,10 +255,11 @@ class Predictor():
         # return total_results, output_results
 
         # for hypersphere distance
-        return total_results, output_cls
+        # line_idx[i] is the input line (block) of total_results[i]; the DataLoader does not shuffle
+        return total_results, output_cls, line_idx
 
     def predict(self):
-        model = torch.load(self.model_path)
+        model = torch_load(self.model_path)
         model.to(self.device)
         model.eval()
         print('model_path: {}'.format(self.model_path))
@@ -245,17 +277,37 @@ class Predictor():
                 error_dict = pickle.load(f)
 
         if self.hypersphere_loss:
-            center_dict = torch.load(self.model_dir + "best_center.pt")
+            center_dict = torch_load(self.model_dir + "best_center.pt")
             self.center = center_dict["center"]
             self.radius = center_dict["radius"]
             # self.center = self.center.view(1,-1)
 
 
+        params = {"is_logkey": self.is_logkey, "is_time": self.is_time, "hypersphere_loss": self.hypersphere_loss,
+                  "hypersphere_loss_test": self.hypersphere_loss_test}
+
+        # 1. choose the threshold on the validation slice (never on test labels)
+        print("valid normal predicting")
+        valid_normal_results, _, _ = self.helper(model, self.output_dir, "valid_normal", vocab, scale, error_dict)
+
+        print("valid abnormal predicting")
+        valid_abnormal_results, _, _ = self.helper(model, self.output_dir, "valid_abnormal", vocab, scale, error_dict)
+
+        _, best_seq_th, v_FP, v_TP, v_TN, v_FN, v_P, v_R, v_F1 = find_best_threshold(valid_normal_results,
+                                                                                    valid_abnormal_results,
+                                                                                    params=params,
+                                                                                    th_range=np.arange(10),
+                                                                                    seq_range=np.arange(0,1,0.1))
+        print("threshold ratio chosen on validation slice: {}".format(best_seq_th))
+        print("validation  TP: {}, TN: {}, FP: {}, FN: {}, P: {:.2f}%, R: {:.2f}%, F1: {:.2f}%".format(
+            v_TP, v_TN, v_FP, v_FN, v_P, v_R, v_F1))
+
+        # 2. predict the common test set and apply that threshold once
         print("test normal predicting")
-        test_normal_results, test_normal_errors = self.helper(model, self.output_dir, "test_normal", vocab, scale, error_dict)
+        test_normal_results, test_normal_errors, test_normal_idx = self.helper(model, self.output_dir, "test_normal", vocab, scale, error_dict)
 
         print("test abnormal predicting")
-        test_abnormal_results, test_abnormal_errors = self.helper(model, self.output_dir, "test_abnormal", vocab, scale, error_dict)
+        test_abnormal_results, test_abnormal_errors, test_abnormal_idx = self.helper(model, self.output_dir, "test_abnormal", vocab, scale, error_dict)
 
         print("Saving test normal results")
         with open(self.model_dir + "test_normal_results", "wb") as f:
@@ -265,26 +317,55 @@ class Predictor():
         with open(self.model_dir + "test_abnormal_results", "wb") as f:
             pickle.dump(test_abnormal_results, f)
 
-        print("Saving test normal errors")
-        with open(self.model_dir + "test_normal_errors.pkl", "wb") as f:
-            pickle.dump(test_normal_errors, f)
+        # 3. one decision per block, over all common test blocks
+        rows = []
+        for file_name, label, results, idx in (("test_normal", 0, test_normal_results, test_normal_idx),
+                                               ("test_abnormal", 1, test_abnormal_results, test_abnormal_idx)):
+            with open(self.output_dir + file_name + "_ids", "r") as f:
+                block_ids = [ln.strip() for ln in f if ln.strip()]
+            # Blocks shorter than min_len are skipped by fixed_window and get no model score.
+            # They are kept in the test set and counted as predicted normal (scored = 0).
+            block_pred = [0] * len(block_ids)
+            block_scored = [0] * len(block_ids)
+            for line, flag in zip(idx, anomaly_flags(results, params, best_seq_th)):
+                block_pred[line] = max(block_pred[line], flag)  # any anomalous window -> anomalous block
+                block_scored[line] = 1
+            for blk, pred, scored in zip(block_ids, block_pred, block_scored):
+                rows.append((blk, label, pred, scored))
 
-        print("Saving test abnormal results")
-        with open(self.model_dir + "test_abnormal_errors.pkl", "wb") as f:
-            pickle.dump(test_abnormal_errors, f)
+        TP = sum(1 for r in rows if r[1] == 1 and r[2] == 1)
+        FP = sum(1 for r in rows if r[1] == 0 and r[2] == 1)
+        TN = sum(1 for r in rows if r[1] == 0 and r[2] == 0)
+        FN = sum(1 for r in rows if r[1] == 1 and r[2] == 0)
+        P = 100 * TP / (TP + FP) if TP + FP else 0.0
+        R = 100 * TP / (TP + FN) if TP + FN else 0.0
+        F1 = 2 * P * R / (P + R) if P + R else 0.0
+        unscored_normal = sum(1 for r in rows if r[3] == 0 and r[1] == 0)
+        unscored_abnormal = sum(1 for r in rows if r[3] == 0 and r[1] == 1)
 
-        params = {"is_logkey": self.is_logkey, "is_time": self.is_time, "hypersphere_loss": self.hypersphere_loss,
-                  "hypersphere_loss_test": self.hypersphere_loss_test}
-        best_th, best_seq_th, FP, TP, TN, FN, P, R, F1 = find_best_threshold(test_normal_results,
-                                                                            test_abnormal_results,
-                                                                            params=params,
-                                                                            th_range=np.arange(10),
-                                                                            seq_range=np.arange(0,1,0.1))
+        pred_path = self.model_dir + "logbert_common_predictions.csv"
+        with open(pred_path, "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["BlockId", "label", "prediction", "scored"])
+            writer.writerows(rows)
+        print("saved per-block predictions to", pred_path)
 
-        print("best threshold: {}, best threshold ratio: {}".format(best_th, best_seq_th))
+        print("common test blocks: {} (expected 115,013)".format(len(rows)))
+        print("blocks too short to score (counted as normal): {} normal, {} anomalous".format(
+            unscored_normal, unscored_abnormal))
+        print("threshold ratio (from validation): {}".format(best_seq_th))
         print("TP: {}, TN: {}, FP: {}, FN: {}".format(TP, TN, FP, FN))
         print('Precision: {:.2f}%, Recall: {:.2f}%, F1-measure: {:.2f}%'.format(P, R, F1))
         elapsed_time = time.time() - start_time
         print('elapsed_time: {}'.format(elapsed_time))
+
+        with open(self.model_dir + "logbert_common_metrics.json", "w") as f:
+            json.dump({"test_blocks": len(rows), "threshold_ratio": float(best_seq_th),
+                       "TP": TP, "FP": FP, "TN": TN, "FN": FN,
+                       "precision": P / 100, "recall": R / 100, "f1": F1 / 100,
+                       "unscored_normal": unscored_normal, "unscored_abnormal": unscored_abnormal,
+                       "valid": {"TP": v_TP, "FP": v_FP, "TN": v_TN, "FN": v_FN, "f1": v_F1 / 100},
+                       "predict_seconds": elapsed_time,
+                       "device": str(self.device)}, f, indent=2)
 
 

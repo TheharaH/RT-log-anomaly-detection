@@ -11,8 +11,13 @@ import numpy as np
 from logparser import Spell, Drain
 
 # get [log key, delta time] as input for deeplog
-input_dir  = r'D:\4th year\Research Trends\project\data'
+# Folder holding HDFS.log and anomaly_label.csv (LogHub HDFS_v1).
+# Set the HDFS_INPUT_DIR environment variable to override it on another machine.
+input_dir  = os.environ.get("HDFS_INPUT_DIR", r'D:\4th year\Research Trends\project\data')
 output_dir = '../output/hdfs/'  # The output directory of parsing results
+# Folder holding the shared split files (common_train_pool.csv, common_valid_blocks.csv,
+# common_test_blocks.csv) from the common HDFS evaluation. Override with COMMON_SPLIT_DIR.
+common_split_dir = os.environ.get("COMMON_SPLIT_DIR", '../common_split/')
 log_file   = "HDFS.log"  # The input log file name
 
 log_structured_file = output_dir + log_file + "_structured.csv"
@@ -78,32 +83,82 @@ def hdfs_sampling(log_file, window='session'):
     print("hdfs sampling done")
 
 
-def generate_train_test(hdfs_sequence_file, n=None, ratio=0.3):
-    blk_label_dict = {}
-    blk_label_file = os.path.join(input_dir, "anomaly_label.csv")
-    blk_df = pd.read_csv(blk_label_file)
-    for _ , row in tqdm(blk_df.iterrows()):
-        blk_label_dict[row["BlockId"]] = 1 if row["Label"] == "Anomaly" else 0
+def _label_to_int(x):
+    """Shared split labels may be 0/1 (LogLLM's train/test.csv) or Normal/Anomaly (LogHub)."""
+    if isinstance(x, str):
+        x = x.strip()
+        if x.lower() in ("anomaly", "anomalous", "abnormal"):
+            return 1
+        if x.lower() == "normal":
+            return 0
+        return int(float(x))
+    return int(x)
 
-    seq = pd.read_csv(hdfs_sequence_file)
-    seq["Label"] = seq["BlockId"].apply(lambda x: blk_label_dict.get(x)) #add label to the sequence of each blockid
 
-    normal_seq = seq[seq["Label"] == 0]["EventSequence"]
-    normal_seq = normal_seq.sample(frac=1, random_state=20) # shuffle normal data
+def generate_train_test(hdfs_sequence_file, n=4855, train_seed=20):
+    """Write LogBERT's input files from the shared split of the common HDFS evaluation.
 
-    abnormal_seq = seq[seq["Label"] == 1]["EventSequence"]
-    normal_len, abnormal_len = len(normal_seq), len(abnormal_seq)
-    train_len = n if n else int(normal_len * ratio)
-    print("normal size {0}, abnormal size {1}, training size {2}".format(normal_len, abnormal_len, train_len))
+    train          : n normal blocks from the training pool, excluding the validation slice
+    valid_normal   : normal blocks of the validation slice   (threshold selection only)
+    valid_abnormal : anomalous blocks of the validation slice (threshold selection only)
+    test_normal    : normal blocks of the common test set    (111,560 expected)
+    test_abnormal  : anomalous blocks of the common test set  (3,453 expected)
 
-    train = normal_seq.iloc[:train_len]
-    test_normal = normal_seq.iloc[train_len:]
-    test_abnormal = abnormal_seq
+    Labels come from the shared split files (LogHub anomaly_label.csv, as LogLLM used).
+    Every file except train also gets a <name>_ids file with one BlockId per line,
+    in the same order, so predictions can be saved per block.
+    """
+    pool = pd.read_csv(os.path.join(common_split_dir, "common_train_pool.csv"))
+    valid = pd.read_csv(os.path.join(common_split_dir, "common_valid_blocks.csv"))
+    test = pd.read_csv(os.path.join(common_split_dir, "common_test_blocks.csv"))
+    for df in (pool, valid, test):
+        df["Label"] = df["Label"].apply(_label_to_int)
 
-    df_to_file(train, output_dir + "train")
-    df_to_file(test_normal, output_dir + "test_normal")
-    df_to_file(test_abnormal, output_dir + "test_abnormal")
-    print("generate train test data done")
+    seq = pd.read_csv(hdfs_sequence_file)[["BlockId", "EventSequence"]]
+
+    # sanity checks on the split itself
+    assert not set(test["BlockId"]) & set(pool["BlockId"]), "test blocks overlap the training pool"
+    assert set(valid["BlockId"]) <= set(pool["BlockId"]), "validation slice must come from the training pool"
+
+    def join(df, name):
+        out = df.merge(seq, on="BlockId", how="left")
+        missing = out["EventSequence"].isna().sum()
+        print("{0}: {1} blocks, {2} anomalous, {3} missing from hdfs_sequence.csv".format(
+            name, len(out), int(out["Label"].sum()), missing))
+        return out
+
+    test = join(test, "common test")
+    valid = join(valid, "validation slice")
+    pool = join(pool, "training pool")
+
+    # Test blocks must all be scored: a missing test block would break the 115,013 rule.
+    assert test["EventSequence"].notna().all(), "some common test blocks have no event sequence"
+    valid = valid[valid["EventSequence"].notna()]
+
+    # training data: normal blocks from the pool, never from the validation slice or test set
+    train_candidates = pool[(pool["Label"] == 0)
+                            & (~pool["BlockId"].isin(valid["BlockId"]))
+                            & pool["EventSequence"].notna()]
+    train_candidates = train_candidates.sample(frac=1, random_state=train_seed)  # shuffle normal data
+    train = train_candidates.iloc[:n]
+    print("training size {0} (normal only, seed {1})".format(len(train), train_seed))
+
+    df_to_file(train["EventSequence"], output_dir + "train")
+    write_split(valid[valid["Label"] == 0], output_dir + "valid_normal")
+    write_split(valid[valid["Label"] == 1], output_dir + "valid_abnormal")
+    write_split(test[test["Label"] == 0], output_dir + "test_normal")
+    write_split(test[test["Label"] == 1], output_dir + "test_abnormal")
+    print("test normal {0}, test abnormal {1}, total {2}".format(
+        int((test["Label"] == 0).sum()), int((test["Label"] == 1).sum()), len(test)))
+    print("generate train / valid / test data done")
+
+
+def write_split(df, file_name):
+    """Write the event sequences and a matching <file_name>_ids file (one BlockId per line)."""
+    df_to_file(df["EventSequence"], file_name)
+    with open(file_name + "_ids", 'w') as f:
+        for blk in df["BlockId"]:
+            f.write(str(blk) + '\n')
 
 
 def df_to_file(df, file_name):
@@ -114,9 +169,20 @@ def df_to_file(df, file_name):
 
 
 if __name__ == "__main__":
-    # 1. parse HDFS log
-    log_format = '<Date> <Time> <Pid> <Level> <Component>: <Content>'  # HDFS log format
-    parser(input_dir, output_dir, log_file, log_format, 'drain')
-    mapping()
-    hdfs_sampling(log_structured_file)
+    import argparse
+    arg_parser = argparse.ArgumentParser()
+    arg_parser.add_argument("--skip-parse", action="store_true",
+                            help="reuse an existing hdfs_sequence.csv and only rewrite the split files")
+    args = arg_parser.parse_args()
+
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+
+    if not args.skip_parse:
+        # 1. parse HDFS log
+        log_format = '<Date> <Time> <Pid> <Level> <Component>: <Content>'  # HDFS log format
+        parser(input_dir, output_dir, log_file, log_format, 'drain')
+        mapping()
+        hdfs_sampling(log_structured_file)
+    # 2. train / valid / test files from the shared split (same size as the paper: 4,855)
     generate_train_test(log_sequence_file, n=4855)

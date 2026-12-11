@@ -3,6 +3,14 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 
+def to_object_array(seqs):
+    """1-D object array of variable-length sequences (numpy >= 1.24 refuses ragged np.array())."""
+    arr = np.empty(len(seqs), dtype=object)
+    for i, s in enumerate(seqs):
+        arr[i] = s
+    return arr
+
+
 def generate_pairs(line, window_size):
     line = np.array(line)
     line = line[:, 0]
@@ -87,8 +95,8 @@ def generate_train_valid(data_path, window_size=20, adaptive_window=True,
         logkey_seq_pairs += logkeys
         time_seq_pairs += times
 
-    logkey_seq_pairs = np.array(logkey_seq_pairs)
-    time_seq_pairs = np.array(time_seq_pairs)
+    logkey_seq_pairs = to_object_array(logkey_seq_pairs)
+    time_seq_pairs = to_object_array(time_seq_pairs)
 
     logkey_trainset, logkey_validset, time_trainset, time_validset = train_test_split(logkey_seq_pairs,
                                                                                       time_seq_pairs,
