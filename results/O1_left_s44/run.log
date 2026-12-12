@@ -1,0 +1,279 @@
+2026-12-11 17:56:08,821 INFO {"repo": "deep-loglizer", "data_dir": "data/hdfs_deeplog", "out": "results/O1_left_s44", "window_size": 10, "topk": 9, "num_layers": 2, "hidden_size": 64, "num_directions": 1, "one_hot": true, "embedding_dim": 32, "learning_rate": 0.001, "batch_size": 1024, "max_epochs": 300, "patience": 10, "val_ratio": 0.1, "test_chunk": 50000, "test_normal_limit": 0, "seed": 44, "gpu": 0, "pad": "left", "pythonhashseed": "44", "torch": "2.11.0+cu130", "numpy": "2.1.3", "pandas": "2.3.3", "cuda_available": true}
+2026-12-11 17:56:08,833 INFO train sessions 4369, validation sessions 486 (from hdfs_train only)
+2026-12-11 17:56:08,834 INFO Cannot load cached feature extractor.
+2026-12-11 17:56:08,838 INFO 16 tempaltes are found.
+2026-12-11 17:56:08,838 INFO Transforming train data.
+2026-12-11 17:56:08,873 INFO 46421 sliding windows generated.
+2026-12-11 17:56:08,945 INFO Finish feature extraction (train).
+2026-12-11 17:56:08,945 INFO Transforming train data.
+2026-12-11 17:56:08,949 INFO 5009 sliding windows generated.
+2026-12-11 17:56:08,957 INFO Finish feature extraction (train).
+2026-12-11 17:56:08,957 INFO log keys known from training: 14 (+ padding and unseen ids)
+2026-12-11 17:56:08,959 INFO LSTM(
+  (embedder): Embedder(
+    (embedding_layer): Embedding(16, 16, padding_idx=1)
+  )
+  (rnn): LSTM(16, 64, num_layers=2, batch_first=True)
+  (criterion): CrossEntropyLoss()
+  (prediction_layer): Linear(in_features=64, out_features=16, bias=True)
+)
+2026-12-11 17:56:08,959 INFO trainable parameters: 55312
+2026-12-11 17:56:09,088 INFO train windows 46421, validation windows 5009
+2026-12-11 17:56:10,322 INFO Start training on 46 batches with cuda:0.
+2026-12-11 17:56:11,221 INFO {'epoch': 1, 'train_loss': 2.16077, 'seconds': 0.73318, 'val_loss': 1.63378, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:11,221 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:11,639 INFO {'epoch': 2, 'train_loss': 1.26959, 'seconds': 0.3629, 'val_loss': 0.93828, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:11,639 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:12,023 INFO {'epoch': 3, 'train_loss': 0.8231, 'seconds': 0.33265, 'val_loss': 0.7245, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:12,023 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:12,399 INFO {'epoch': 4, 'train_loss': 0.69903, 'seconds': 0.3241, 'val_loss': 0.65287, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:12,399 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:12,777 INFO {'epoch': 5, 'train_loss': 0.63723, 'seconds': 0.32518, 'val_loss': 0.59802, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:12,777 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:13,153 INFO {'epoch': 6, 'train_loss': 0.57961, 'seconds': 0.32349, 'val_loss': 0.54193, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:13,154 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:13,537 INFO {'epoch': 7, 'train_loss': 0.51807, 'seconds': 0.33219, 'val_loss': 0.48031, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:13,538 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:14,058 INFO {'epoch': 8, 'train_loss': 0.47661, 'seconds': 0.32286, 'val_loss': 0.44527, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:14,058 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:14,434 INFO {'epoch': 9, 'train_loss': 0.4424, 'seconds': 0.32531, 'val_loss': 0.42211, 'val_top_g_hit': 0.9982}
+2026-12-11 17:56:14,434 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:14,814 INFO {'epoch': 10, 'train_loss': 0.41882, 'seconds': 0.33021, 'val_loss': 0.39189, 'val_top_g_hit': 0.9986}
+2026-12-11 17:56:14,815 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:15,189 INFO {'epoch': 11, 'train_loss': 0.3885, 'seconds': 0.32413, 'val_loss': 0.37003, 'val_top_g_hit': 0.999}
+2026-12-11 17:56:15,189 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:15,563 INFO {'epoch': 12, 'train_loss': 0.36879, 'seconds': 0.32338, 'val_loss': 0.35269, 'val_top_g_hit': 0.9992}
+2026-12-11 17:56:15,563 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:15,937 INFO {'epoch': 13, 'train_loss': 0.35374, 'seconds': 0.32471, 'val_loss': 0.34435, 'val_top_g_hit': 0.999}
+2026-12-11 17:56:15,937 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:16,307 INFO {'epoch': 14, 'train_loss': 0.34228, 'seconds': 0.32073, 'val_loss': 0.33611, 'val_top_g_hit': 0.999}
+2026-12-11 17:56:16,307 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:16,678 INFO {'epoch': 15, 'train_loss': 0.33229, 'seconds': 0.32196, 'val_loss': 0.32514, 'val_top_g_hit': 0.9992}
+2026-12-11 17:56:16,678 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:17,047 INFO {'epoch': 16, 'train_loss': 0.327, 'seconds': 0.31623, 'val_loss': 0.32487, 'val_top_g_hit': 0.9992}
+2026-12-11 17:56:17,047 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:17,417 INFO {'epoch': 17, 'train_loss': 0.32043, 'seconds': 0.32122, 'val_loss': 0.31525, 'val_top_g_hit': 0.9992}
+2026-12-11 17:56:17,417 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:17,786 INFO {'epoch': 18, 'train_loss': 0.31045, 'seconds': 0.31999, 'val_loss': 0.30725, 'val_top_g_hit': 0.9994}
+2026-12-11 17:56:17,786 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:18,155 INFO {'epoch': 19, 'train_loss': 0.30473, 'seconds': 0.31918, 'val_loss': 0.30078, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:18,155 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:18,522 INFO {'epoch': 20, 'train_loss': 0.29878, 'seconds': 0.31577, 'val_loss': 0.29768, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:18,522 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:18,890 INFO {'epoch': 21, 'train_loss': 0.29093, 'seconds': 0.31855, 'val_loss': 0.28896, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:18,890 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:19,264 INFO {'epoch': 22, 'train_loss': 0.28578, 'seconds': 0.32466, 'val_loss': 0.28746, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:19,264 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:19,645 INFO {'epoch': 23, 'train_loss': 0.28055, 'seconds': 0.32839, 'val_loss': 0.28361, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:19,646 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:20,061 INFO {'epoch': 24, 'train_loss': 0.27515, 'seconds': 0.36257, 'val_loss': 0.2731, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:20,061 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:20,441 INFO {'epoch': 25, 'train_loss': 0.26973, 'seconds': 0.3295, 'val_loss': 0.2722, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:20,441 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:20,820 INFO {'epoch': 26, 'train_loss': 0.26658, 'seconds': 0.3284, 'val_loss': 0.2723, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:21,197 INFO {'epoch': 27, 'train_loss': 0.26239, 'seconds': 0.32802, 'val_loss': 0.25727, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:21,198 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:21,570 INFO {'epoch': 28, 'train_loss': 0.25579, 'seconds': 0.32161, 'val_loss': 0.25364, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:21,570 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:21,950 INFO {'epoch': 29, 'train_loss': 0.25006, 'seconds': 0.33042, 'val_loss': 0.25572, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:22,319 INFO {'epoch': 30, 'train_loss': 0.24564, 'seconds': 0.32047, 'val_loss': 0.24446, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:22,320 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:22,690 INFO {'epoch': 31, 'train_loss': 0.23999, 'seconds': 0.31974, 'val_loss': 0.2378, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:22,690 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:23,067 INFO {'epoch': 32, 'train_loss': 0.23513, 'seconds': 0.32669, 'val_loss': 0.23659, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:23,067 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:23,440 INFO {'epoch': 33, 'train_loss': 0.23306, 'seconds': 0.32221, 'val_loss': 0.23478, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:23,440 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:23,817 INFO {'epoch': 34, 'train_loss': 0.22881, 'seconds': 0.32746, 'val_loss': 0.23028, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:23,817 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:24,190 INFO {'epoch': 35, 'train_loss': 0.2248, 'seconds': 0.32259, 'val_loss': 0.22966, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:24,190 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:24,560 INFO {'epoch': 36, 'train_loss': 0.22312, 'seconds': 0.32023, 'val_loss': 0.22882, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:24,560 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:24,938 INFO {'epoch': 37, 'train_loss': 0.22221, 'seconds': 0.32813, 'val_loss': 0.22703, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:24,938 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:25,317 INFO {'epoch': 38, 'train_loss': 0.21948, 'seconds': 0.32774, 'val_loss': 0.22538, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:25,317 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:25,691 INFO {'epoch': 39, 'train_loss': 0.21844, 'seconds': 0.32368, 'val_loss': 0.22362, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:25,691 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:26,065 INFO {'epoch': 40, 'train_loss': 0.21535, 'seconds': 0.32229, 'val_loss': 0.22082, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:26,065 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:26,436 INFO {'epoch': 41, 'train_loss': 0.21244, 'seconds': 0.32113, 'val_loss': 0.2192, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:26,436 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:26,811 INFO {'epoch': 42, 'train_loss': 0.2113, 'seconds': 0.32376, 'val_loss': 0.21906, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:26,811 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:27,191 INFO {'epoch': 43, 'train_loss': 0.21059, 'seconds': 0.33078, 'val_loss': 0.21856, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:27,192 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:27,572 INFO {'epoch': 44, 'train_loss': 0.20919, 'seconds': 0.32693, 'val_loss': 0.21509, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:27,572 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:27,948 INFO {'epoch': 45, 'train_loss': 0.20835, 'seconds': 0.32454, 'val_loss': 0.21828, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:28,319 INFO {'epoch': 46, 'train_loss': 0.20738, 'seconds': 0.32206, 'val_loss': 0.2176, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:28,689 INFO {'epoch': 47, 'train_loss': 0.20636, 'seconds': 0.31982, 'val_loss': 0.21415, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:28,689 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:29,071 INFO {'epoch': 48, 'train_loss': 0.20369, 'seconds': 0.32752, 'val_loss': 0.21582, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:29,454 INFO {'epoch': 49, 'train_loss': 0.20259, 'seconds': 0.33388, 'val_loss': 0.21043, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:29,454 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:29,863 INFO {'epoch': 50, 'train_loss': 0.20176, 'seconds': 0.35501, 'val_loss': 0.21385, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:30,246 INFO {'epoch': 51, 'train_loss': 0.20053, 'seconds': 0.33425, 'val_loss': 0.21097, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:30,621 INFO {'epoch': 52, 'train_loss': 0.19939, 'seconds': 0.32584, 'val_loss': 0.21171, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:30,999 INFO {'epoch': 53, 'train_loss': 0.20039, 'seconds': 0.32868, 'val_loss': 0.21096, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:31,372 INFO {'epoch': 54, 'train_loss': 0.19909, 'seconds': 0.32414, 'val_loss': 0.20757, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:31,372 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:31,751 INFO {'epoch': 55, 'train_loss': 0.19745, 'seconds': 0.32895, 'val_loss': 0.20757, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:31,751 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:32,128 INFO {'epoch': 56, 'train_loss': 0.19683, 'seconds': 0.32545, 'val_loss': 0.20677, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:32,128 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:32,502 INFO {'epoch': 57, 'train_loss': 0.19645, 'seconds': 0.32346, 'val_loss': 0.20732, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:32,883 INFO {'epoch': 58, 'train_loss': 0.19496, 'seconds': 0.32887, 'val_loss': 0.21426, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:33,267 INFO {'epoch': 59, 'train_loss': 0.19458, 'seconds': 0.33183, 'val_loss': 0.20491, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:33,267 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:33,660 INFO {'epoch': 60, 'train_loss': 0.19441, 'seconds': 0.33671, 'val_loss': 0.2054, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:34,053 INFO {'epoch': 61, 'train_loss': 0.19545, 'seconds': 0.34331, 'val_loss': 0.20577, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:34,425 INFO {'epoch': 62, 'train_loss': 0.19295, 'seconds': 0.32233, 'val_loss': 0.20491, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:34,800 INFO {'epoch': 63, 'train_loss': 0.19344, 'seconds': 0.32203, 'val_loss': 0.20281, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:34,800 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:35,185 INFO {'epoch': 64, 'train_loss': 0.19229, 'seconds': 0.33297, 'val_loss': 0.20382, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:35,564 INFO {'epoch': 65, 'train_loss': 0.191, 'seconds': 0.32704, 'val_loss': 0.20204, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:35,565 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:35,947 INFO {'epoch': 66, 'train_loss': 0.19123, 'seconds': 0.33099, 'val_loss': 0.20341, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:36,323 INFO {'epoch': 67, 'train_loss': 0.1907, 'seconds': 0.32671, 'val_loss': 0.20298, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:36,698 INFO {'epoch': 68, 'train_loss': 0.19031, 'seconds': 0.32474, 'val_loss': 0.20288, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:37,078 INFO {'epoch': 69, 'train_loss': 0.1902, 'seconds': 0.33019, 'val_loss': 0.20422, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:37,451 INFO {'epoch': 70, 'train_loss': 0.19061, 'seconds': 0.32421, 'val_loss': 0.20243, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:37,828 INFO {'epoch': 71, 'train_loss': 0.18949, 'seconds': 0.32747, 'val_loss': 0.20355, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:38,203 INFO {'epoch': 72, 'train_loss': 0.18864, 'seconds': 0.32382, 'val_loss': 0.20255, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:38,579 INFO {'epoch': 73, 'train_loss': 0.18813, 'seconds': 0.32255, 'val_loss': 0.20098, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:38,579 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:38,965 INFO {'epoch': 74, 'train_loss': 0.18704, 'seconds': 0.33313, 'val_loss': 0.20262, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:39,341 INFO {'epoch': 75, 'train_loss': 0.1885, 'seconds': 0.32627, 'val_loss': 0.20014, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:39,341 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:39,757 INFO {'epoch': 76, 'train_loss': 0.18879, 'seconds': 0.34808, 'val_loss': 0.20091, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:40,160 INFO {'epoch': 77, 'train_loss': 0.18845, 'seconds': 0.35079, 'val_loss': 0.20528, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:40,553 INFO {'epoch': 78, 'train_loss': 0.18707, 'seconds': 0.34046, 'val_loss': 0.20218, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:40,937 INFO {'epoch': 79, 'train_loss': 0.18628, 'seconds': 0.33201, 'val_loss': 0.20026, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:41,319 INFO {'epoch': 80, 'train_loss': 0.18743, 'seconds': 0.3295, 'val_loss': 0.20043, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:41,701 INFO {'epoch': 81, 'train_loss': 0.1865, 'seconds': 0.32865, 'val_loss': 0.19999, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:41,701 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:42,084 INFO {'epoch': 82, 'train_loss': 0.18533, 'seconds': 0.33194, 'val_loss': 0.20026, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:42,460 INFO {'epoch': 83, 'train_loss': 0.18504, 'seconds': 0.3263, 'val_loss': 0.19834, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:42,460 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:42,840 INFO {'epoch': 84, 'train_loss': 0.18538, 'seconds': 0.32949, 'val_loss': 0.19955, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:43,215 INFO {'epoch': 85, 'train_loss': 0.18529, 'seconds': 0.32559, 'val_loss': 0.19892, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:43,592 INFO {'epoch': 86, 'train_loss': 0.18575, 'seconds': 0.32601, 'val_loss': 0.19868, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:43,969 INFO {'epoch': 87, 'train_loss': 0.18451, 'seconds': 0.32731, 'val_loss': 0.20015, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:44,355 INFO {'epoch': 88, 'train_loss': 0.18453, 'seconds': 0.33241, 'val_loss': 0.19679, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:44,355 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:44,742 INFO {'epoch': 89, 'train_loss': 0.1834, 'seconds': 0.33469, 'val_loss': 0.19756, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:45,128 INFO {'epoch': 90, 'train_loss': 0.18417, 'seconds': 0.33383, 'val_loss': 0.1983, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:45,508 INFO {'epoch': 91, 'train_loss': 0.18293, 'seconds': 0.3295, 'val_loss': 0.19719, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:46,034 INFO {'epoch': 92, 'train_loss': 0.18384, 'seconds': 0.33266, 'val_loss': 0.19558, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:46,034 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:46,422 INFO {'epoch': 93, 'train_loss': 0.18314, 'seconds': 0.336, 'val_loss': 0.19599, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:46,805 INFO {'epoch': 94, 'train_loss': 0.18222, 'seconds': 0.33196, 'val_loss': 0.19752, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:47,188 INFO {'epoch': 95, 'train_loss': 0.18246, 'seconds': 0.33298, 'val_loss': 0.19833, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:47,572 INFO {'epoch': 96, 'train_loss': 0.18271, 'seconds': 0.33513, 'val_loss': 0.19737, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:47,958 INFO {'epoch': 97, 'train_loss': 0.18165, 'seconds': 0.33545, 'val_loss': 0.19541, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:47,958 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:48,339 INFO {'epoch': 98, 'train_loss': 0.18156, 'seconds': 0.32954, 'val_loss': 0.1958, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:48,721 INFO {'epoch': 99, 'train_loss': 0.18146, 'seconds': 0.33291, 'val_loss': 0.19774, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:49,103 INFO {'epoch': 100, 'train_loss': 0.18066, 'seconds': 0.3315, 'val_loss': 0.19618, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:49,485 INFO {'epoch': 101, 'train_loss': 0.18075, 'seconds': 0.33017, 'val_loss': 0.19637, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:49,896 INFO {'epoch': 102, 'train_loss': 0.1811, 'seconds': 0.35993, 'val_loss': 0.19565, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:50,278 INFO {'epoch': 103, 'train_loss': 0.181, 'seconds': 0.3319, 'val_loss': 0.19466, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:50,278 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:50,660 INFO {'epoch': 104, 'train_loss': 0.18094, 'seconds': 0.33161, 'val_loss': 0.1967, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:51,041 INFO {'epoch': 105, 'train_loss': 0.18067, 'seconds': 0.33155, 'val_loss': 0.19676, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:51,418 INFO {'epoch': 106, 'train_loss': 0.17995, 'seconds': 0.32773, 'val_loss': 0.19582, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:51,796 INFO {'epoch': 107, 'train_loss': 0.17992, 'seconds': 0.3269, 'val_loss': 0.19477, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:52,174 INFO {'epoch': 108, 'train_loss': 0.17943, 'seconds': 0.32821, 'val_loss': 0.19661, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:52,555 INFO {'epoch': 109, 'train_loss': 0.17872, 'seconds': 0.33064, 'val_loss': 0.19412, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:52,555 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:52,938 INFO {'epoch': 110, 'train_loss': 0.17854, 'seconds': 0.33173, 'val_loss': 0.19621, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:53,321 INFO {'epoch': 111, 'train_loss': 0.17938, 'seconds': 0.33203, 'val_loss': 0.19461, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:53,703 INFO {'epoch': 112, 'train_loss': 0.17866, 'seconds': 0.33198, 'val_loss': 0.19478, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:54,083 INFO {'epoch': 113, 'train_loss': 0.1781, 'seconds': 0.33008, 'val_loss': 0.19457, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:54,473 INFO {'epoch': 114, 'train_loss': 0.17815, 'seconds': 0.33699, 'val_loss': 0.19264, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:54,473 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:54,857 INFO {'epoch': 115, 'train_loss': 0.17854, 'seconds': 0.33098, 'val_loss': 0.19523, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:55,242 INFO {'epoch': 116, 'train_loss': 0.17904, 'seconds': 0.33419, 'val_loss': 0.19329, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:55,619 INFO {'epoch': 117, 'train_loss': 0.17799, 'seconds': 0.32693, 'val_loss': 0.19262, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:55,619 INFO Saving model to results/O1_left_s44/model.ckpt
+2026-12-11 17:56:56,000 INFO {'epoch': 118, 'train_loss': 0.17689, 'seconds': 0.32877, 'val_loss': 0.19386, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:56,378 INFO {'epoch': 119, 'train_loss': 0.17722, 'seconds': 0.32932, 'val_loss': 0.19544, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:56,751 INFO {'epoch': 120, 'train_loss': 0.17843, 'seconds': 0.32445, 'val_loss': 0.19429, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:57,125 INFO {'epoch': 121, 'train_loss': 0.17732, 'seconds': 0.32381, 'val_loss': 0.1939, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:57,499 INFO {'epoch': 122, 'train_loss': 0.17689, 'seconds': 0.32245, 'val_loss': 0.19392, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:57,875 INFO {'epoch': 123, 'train_loss': 0.17779, 'seconds': 0.32649, 'val_loss': 0.1969, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:58,248 INFO {'epoch': 124, 'train_loss': 0.17708, 'seconds': 0.3238, 'val_loss': 0.19353, 'val_top_g_hit': 0.9998}
+2026-12-11 17:56:58,626 INFO {'epoch': 125, 'train_loss': 0.17639, 'seconds': 0.32806, 'val_loss': 0.19374, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:59,002 INFO {'epoch': 126, 'train_loss': 0.17587, 'seconds': 0.32371, 'val_loss': 0.19342, 'val_top_g_hit': 0.9996}
+2026-12-11 17:56:59,391 INFO {'epoch': 127, 'train_loss': 0.17661, 'seconds': 0.32582, 'val_loss': 0.19584, 'val_top_g_hit': 1.0}
+2026-12-11 17:56:59,391 INFO Early stop at epoch 127 (best validation epoch 117).
+2026-12-11 17:56:59,391 INFO Loading model from results/O1_left_s44/model.ckpt
+2026-12-11 17:56:59,399 INFO trained 127 epochs in 42s; best validation epoch 117
+2026-12-11 17:57:01,489 INFO test sessions 570204 (553366 normal, 16838 abnormal)
+2026-12-11 17:57:01,540 INFO Transforming test data.
+2026-12-11 17:57:01,571 INFO 2 new templates show while testing.
+2026-12-11 17:57:02,926 INFO 528684 sliding windows generated.
+2026-12-11 17:57:03,785 INFO Finish feature extraction (test).
+2026-12-11 17:57:06,920 INFO chunk 1: 50000 sessions, 528684 windows
+2026-12-11 17:57:07,077 INFO Transforming test data.
+2026-12-11 17:57:07,109 INFO 2 new templates show while testing.
+2026-12-11 17:57:07,959 INFO 527969 sliding windows generated.
+2026-12-11 17:57:09,331 INFO Finish feature extraction (test).
+2026-12-11 17:57:12,447 INFO chunk 2: 50000 sessions, 527969 windows
+2026-12-11 17:57:12,607 INFO Transforming test data.
+2026-12-11 17:57:12,639 INFO 2 new templates show while testing.
+2026-12-11 17:57:13,497 INFO 525107 sliding windows generated.
+2026-12-11 17:57:14,337 INFO Finish feature extraction (test).
+2026-12-11 17:57:17,428 INFO chunk 3: 50000 sessions, 525107 windows
+2026-12-11 17:57:17,597 INFO Transforming test data.
+2026-12-11 17:57:17,631 INFO 2 new templates show while testing.
+2026-12-11 17:57:18,483 INFO 523540 sliding windows generated.
+2026-12-11 17:57:19,897 INFO Finish feature extraction (test).
+2026-12-11 17:57:23,001 INFO chunk 4: 50000 sessions, 523540 windows
+2026-12-11 17:57:23,164 INFO Transforming test data.
+2026-12-11 17:57:23,197 INFO 2 new templates show while testing.
+2026-12-11 17:57:24,047 INFO 518207 sliding windows generated.
+2026-12-11 17:57:24,887 INFO Finish feature extraction (test).
+2026-12-11 17:57:27,954 INFO chunk 5: 50000 sessions, 518207 windows
+2026-12-11 17:57:28,113 INFO Transforming test data.
+2026-12-11 17:57:28,143 INFO 1 new templates show while testing.
+2026-12-11 17:57:29,482 INFO 526074 sliding windows generated.
+2026-12-11 17:57:30,382 INFO Finish feature extraction (test).
+2026-12-11 17:57:33,468 INFO chunk 6: 50000 sessions, 526074 windows
+2026-12-11 17:57:33,629 INFO Transforming test data.
+2026-12-11 17:57:33,660 INFO 3 new templates show while testing.
+2026-12-11 17:57:34,510 INFO 529227 sliding windows generated.
+2026-12-11 17:57:35,360 INFO Finish feature extraction (test).
+2026-12-11 17:57:38,481 INFO chunk 7: 50000 sessions, 529227 windows
+2026-12-11 17:57:38,645 INFO Transforming test data.
+2026-12-11 17:57:38,677 INFO 1 new templates show while testing.
+2026-12-11 17:57:39,986 INFO 528913 sliding windows generated.
+2026-12-11 17:57:40,850 INFO Finish feature extraction (test).
+2026-12-11 17:57:43,959 INFO chunk 8: 50000 sessions, 528913 windows
+2026-12-11 17:57:44,122 INFO Transforming test data.
+2026-12-11 17:57:44,154 INFO 2 new templates show while testing.
+2026-12-11 17:57:45,459 INFO 525223 sliding windows generated.
+2026-12-11 17:57:46,313 INFO Finish feature extraction (test).
+2026-12-11 17:57:49,393 INFO chunk 9: 50000 sessions, 525223 windows
+2026-12-11 17:57:49,556 INFO Transforming test data.
+2026-12-11 17:57:49,588 INFO 2 new templates show while testing.
+2026-12-11 17:57:50,466 INFO 522837 sliding windows generated.
+2026-12-11 17:57:51,319 INFO Finish feature extraction (test).
+2026-12-11 17:57:54,943 INFO chunk 10: 50000 sessions, 522837 windows
+2026-12-11 17:57:55,105 INFO Transforming test data.
+2026-12-11 17:57:55,137 INFO 2 new templates show while testing.
+2026-12-11 17:57:56,004 INFO 521009 sliding windows generated.
+2026-12-11 17:57:56,846 INFO Finish feature extraction (test).
+2026-12-11 17:57:59,978 INFO chunk 11: 50000 sessions, 521009 windows
+2026-12-11 17:58:00,126 INFO Transforming test data.
+2026-12-11 17:58:00,141 INFO 14 new templates show while testing.
+2026-12-11 17:58:00,771 INFO 214665 sliding windows generated.
+2026-12-11 17:58:01,129 INFO Finish feature extraction (test).
+2026-12-11 17:58:02,481 INFO chunk 12: 20204 sessions, 214665 windows
+2026-12-11 17:58:03,497 INFO ============================================================
+2026-12-11 17:58:03,497 INFO RESULT g=9: TP=12099 FP=594 FN=4739 TN=552772
+2026-12-11 17:58:03,497 INFO precision 0.9532  recall 0.7186  F1 0.8194
+2026-12-11 17:58:03,497 INFO paper (Table 4): FP 833, FN 619, precision 0.946, recall 0.959, F1 0.953 (text: about 96%)
+2026-12-11 17:58:03,497 INFO predictions saved to results/O1_left_s44/predictions_g9.csv

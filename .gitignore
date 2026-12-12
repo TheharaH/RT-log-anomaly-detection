@@ -1,0 +1,5 @@
+data/
+*.ckpt
+*.zip
+predictions_*.csv
+.ipynb_checkpoints/
