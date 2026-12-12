@@ -1,0 +1,120 @@
+2026-12-11 18:20:32,269 INFO {"repo": "deep-loglizer", "data_dir": "data/hdfs_deeplog", "out": "results/S_ep15_s44", "window_size": 10, "topk": 9, "num_layers": 2, "hidden_size": 64, "num_directions": 1, "one_hot": true, "embedding_dim": 32, "learning_rate": 0.001, "batch_size": 1024, "max_epochs": 15, "patience": 999, "val_ratio": 0.1, "test_chunk": 50000, "test_normal_limit": 0, "seed": 44, "gpu": 0, "pad": "right", "pythonhashseed": "44", "torch": "2.11.0+cu130", "numpy": "2.1.3", "pandas": "2.3.3", "cuda_available": true}
+2026-12-11 18:20:32,281 INFO train sessions 4369, validation sessions 486 (from hdfs_train only)
+2026-12-11 18:20:32,282 INFO Cannot load cached feature extractor.
+2026-12-11 18:20:32,286 INFO 16 tempaltes are found.
+2026-12-11 18:20:32,286 INFO Transforming train data.
+2026-12-11 18:20:32,321 INFO 46421 sliding windows generated.
+2026-12-11 18:20:32,394 INFO Finish feature extraction (train).
+2026-12-11 18:20:32,394 INFO Transforming train data.
+2026-12-11 18:20:32,398 INFO 5009 sliding windows generated.
+2026-12-11 18:20:32,406 INFO Finish feature extraction (train).
+2026-12-11 18:20:32,406 INFO log keys known from training: 14 (+ padding and unseen ids)
+2026-12-11 18:20:32,408 INFO LSTM(
+  (embedder): Embedder(
+    (embedding_layer): Embedding(16, 16, padding_idx=1)
+  )
+  (rnn): LSTM(16, 64, num_layers=2, batch_first=True)
+  (criterion): CrossEntropyLoss()
+  (prediction_layer): Linear(in_features=64, out_features=16, bias=True)
+)
+2026-12-11 18:20:32,409 INFO trainable parameters: 55312
+2026-12-11 18:20:32,539 INFO train windows 46421, validation windows 5009
+2026-12-11 18:20:33,714 INFO Start training on 46 batches with cuda:0.
+2026-12-11 18:20:34,621 INFO {'epoch': 1, 'train_loss': 2.16063, 'seconds': 0.73854, 'val_loss': 1.63427, 'val_top_g_hit': 0.9982}
+2026-12-11 18:20:34,621 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:35,043 INFO {'epoch': 2, 'train_loss': 1.26975, 'seconds': 0.3644, 'val_loss': 0.96033, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:35,043 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:35,443 INFO {'epoch': 3, 'train_loss': 0.85563, 'seconds': 0.34421, 'val_loss': 0.77109, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:35,443 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:35,829 INFO {'epoch': 4, 'train_loss': 0.73881, 'seconds': 0.33555, 'val_loss': 0.69393, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:35,829 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:36,210 INFO {'epoch': 5, 'train_loss': 0.67372, 'seconds': 0.32992, 'val_loss': 0.63858, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:36,211 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:36,594 INFO {'epoch': 6, 'train_loss': 0.63403, 'seconds': 0.33337, 'val_loss': 0.5996, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:36,594 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:36,973 INFO {'epoch': 7, 'train_loss': 0.58431, 'seconds': 0.32882, 'val_loss': 0.55807, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:36,973 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:37,502 INFO {'epoch': 8, 'train_loss': 0.55247, 'seconds': 0.33351, 'val_loss': 0.52546, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:37,502 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:37,886 INFO {'epoch': 9, 'train_loss': 0.5089, 'seconds': 0.33351, 'val_loss': 0.47665, 'val_top_g_hit': 0.9984}
+2026-12-11 18:20:37,886 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:38,262 INFO {'epoch': 10, 'train_loss': 0.46144, 'seconds': 0.32551, 'val_loss': 0.43956, 'val_top_g_hit': 0.9986}
+2026-12-11 18:20:38,262 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:38,647 INFO {'epoch': 11, 'train_loss': 0.42638, 'seconds': 0.3339, 'val_loss': 0.406, 'val_top_g_hit': 0.999}
+2026-12-11 18:20:38,647 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:39,029 INFO {'epoch': 12, 'train_loss': 0.397, 'seconds': 0.32965, 'val_loss': 0.37596, 'val_top_g_hit': 0.999}
+2026-12-11 18:20:39,029 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:39,429 INFO {'epoch': 13, 'train_loss': 0.37465, 'seconds': 0.33616, 'val_loss': 0.35915, 'val_top_g_hit': 0.999}
+2026-12-11 18:20:39,429 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:39,839 INFO {'epoch': 14, 'train_loss': 0.35995, 'seconds': 0.35944, 'val_loss': 0.3506, 'val_top_g_hit': 0.9992}
+2026-12-11 18:20:39,840 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:40,223 INFO {'epoch': 15, 'train_loss': 0.34898, 'seconds': 0.33224, 'val_loss': 0.33863, 'val_top_g_hit': 0.999}
+2026-12-11 18:20:40,223 INFO Saving model to results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:40,224 INFO Loading model from results/S_ep15_s44/model.ckpt
+2026-12-11 18:20:40,231 INFO trained 15 epochs in 5s; best validation epoch 15
+2026-12-11 18:20:42,377 INFO test sessions 570204 (553366 normal, 16838 abnormal)
+2026-12-11 18:20:42,442 INFO Transforming test data.
+2026-12-11 18:20:42,473 INFO 2 new templates show while testing.
+2026-12-11 18:20:43,352 INFO 528684 sliding windows generated.
+2026-12-11 18:20:44,218 INFO Finish feature extraction (test).
+2026-12-11 18:20:47,903 INFO chunk 1: 50000 sessions, 528684 windows
+2026-12-11 18:20:48,060 INFO Transforming test data.
+2026-12-11 18:20:48,091 INFO 2 new templates show while testing.
+2026-12-11 18:20:48,975 INFO 527969 sliding windows generated.
+2026-12-11 18:20:49,856 INFO Finish feature extraction (test).
+2026-12-11 18:20:53,001 INFO chunk 2: 50000 sessions, 527969 windows
+2026-12-11 18:20:53,165 INFO Transforming test data.
+2026-12-11 18:20:53,197 INFO 2 new templates show while testing.
+2026-12-11 18:20:54,046 INFO 525107 sliding windows generated.
+2026-12-11 18:20:55,408 INFO Finish feature extraction (test).
+2026-12-11 18:20:58,583 INFO chunk 3: 50000 sessions, 525107 windows
+2026-12-11 18:20:58,741 INFO Transforming test data.
+2026-12-11 18:20:58,772 INFO 2 new templates show while testing.
+2026-12-11 18:20:59,655 INFO 523540 sliding windows generated.
+2026-12-11 18:21:00,533 INFO Finish feature extraction (test).
+2026-12-11 18:21:03,661 INFO chunk 4: 50000 sessions, 523540 windows
+2026-12-11 18:21:03,820 INFO Transforming test data.
+2026-12-11 18:21:03,851 INFO 2 new templates show while testing.
+2026-12-11 18:21:05,183 INFO 518207 sliding windows generated.
+2026-12-11 18:21:06,019 INFO Finish feature extraction (test).
+2026-12-11 18:21:09,104 INFO chunk 5: 50000 sessions, 518207 windows
+2026-12-11 18:21:09,264 INFO Transforming test data.
+2026-12-11 18:21:09,295 INFO 1 new templates show while testing.
+2026-12-11 18:21:10,176 INFO 526074 sliding windows generated.
+2026-12-11 18:21:11,026 INFO Finish feature extraction (test).
+2026-12-11 18:21:14,141 INFO chunk 6: 50000 sessions, 526074 windows
+2026-12-11 18:21:14,305 INFO Transforming test data.
+2026-12-11 18:21:14,337 INFO 3 new templates show while testing.
+2026-12-11 18:21:15,659 INFO 529227 sliding windows generated.
+2026-12-11 18:21:16,540 INFO Finish feature extraction (test).
+2026-12-11 18:21:19,684 INFO chunk 7: 50000 sessions, 529227 windows
+2026-12-11 18:21:19,867 INFO Transforming test data.
+2026-12-11 18:21:19,898 INFO 1 new templates show while testing.
+2026-12-11 18:21:21,244 INFO 528913 sliding windows generated.
+2026-12-11 18:21:22,093 INFO Finish feature extraction (test).
+2026-12-11 18:21:25,218 INFO chunk 8: 50000 sessions, 528913 windows
+2026-12-11 18:21:25,385 INFO Transforming test data.
+2026-12-11 18:21:25,417 INFO 2 new templates show while testing.
+2026-12-11 18:21:26,260 INFO 525223 sliding windows generated.
+2026-12-11 18:21:27,110 INFO Finish feature extraction (test).
+2026-12-11 18:21:30,850 INFO chunk 9: 50000 sessions, 525223 windows
+2026-12-11 18:21:31,011 INFO Transforming test data.
+2026-12-11 18:21:31,043 INFO 2 new templates show while testing.
+2026-12-11 18:21:31,913 INFO 522837 sliding windows generated.
+2026-12-11 18:21:32,770 INFO Finish feature extraction (test).
+2026-12-11 18:21:35,863 INFO chunk 10: 50000 sessions, 522837 windows
+2026-12-11 18:21:36,024 INFO Transforming test data.
+2026-12-11 18:21:36,056 INFO 2 new templates show while testing.
+2026-12-11 18:21:36,891 INFO 521009 sliding windows generated.
+2026-12-11 18:21:38,290 INFO Finish feature extraction (test).
+2026-12-11 18:21:41,426 INFO chunk 11: 50000 sessions, 521009 windows
+2026-12-11 18:21:41,563 INFO Transforming test data.
+2026-12-11 18:21:41,575 INFO 14 new templates show while testing.
+2026-12-11 18:21:41,713 INFO 214665 sliding windows generated.
+2026-12-11 18:21:42,062 INFO Finish feature extraction (test).
+2026-12-11 18:21:43,360 INFO chunk 12: 20204 sessions, 214665 windows
+2026-12-11 18:21:44,366 INFO ============================================================
+2026-12-11 18:21:44,366 INFO RESULT g=9: TP=16697 FP=2531 FN=141 TN=550835
+2026-12-11 18:21:44,366 INFO precision 0.8684  recall 0.9916  F1 0.9259
+2026-12-11 18:21:44,366 INFO paper (Table 4): FP 833, FN 619, precision 0.946, recall 0.959, F1 0.953 (text: about 96%)
+2026-12-11 18:21:44,366 INFO predictions saved to results/S_ep15_s44/predictions_g9.csv

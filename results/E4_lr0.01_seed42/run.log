@@ -1,0 +1,138 @@
+2026-12-04 18:30:23,237 INFO {"repo": "deep-loglizer", "data_dir": "data/hdfs_deeplog", "out": "results/E4_lr0.01_seed42", "window_size": 10, "topk": 9, "num_layers": 2, "hidden_size": 64, "num_directions": 1, "one_hot": true, "embedding_dim": 32, "learning_rate": 0.01, "batch_size": 1024, "max_epochs": 300, "patience": 10, "val_ratio": 0.1, "test_chunk": 50000, "test_normal_limit": 0, "seed": 42, "gpu": 0, "torch": "2.11.0+cu130", "numpy": "2.1.3", "pandas": "2.3.3", "cuda_available": true}
+2026-12-04 18:30:23,251 INFO train sessions 4369, validation sessions 486 (from hdfs_train only)
+2026-12-04 18:30:23,251 INFO Cannot load cached feature extractor.
+2026-12-04 18:30:23,256 INFO 16 tempaltes are found.
+2026-12-04 18:30:23,256 INFO Transforming train data.
+2026-12-04 18:30:23,292 INFO 46251 sliding windows generated.
+2026-12-04 18:30:23,366 INFO Finish feature extraction (train).
+2026-12-04 18:30:23,367 INFO Transforming train data.
+2026-12-04 18:30:23,370 INFO 5179 sliding windows generated.
+2026-12-04 18:30:23,379 INFO Finish feature extraction (train).
+2026-12-04 18:30:23,379 INFO log keys known from training: 14 (+ padding and unseen ids)
+2026-12-04 18:30:23,382 INFO LSTM(
+  (embedder): Embedder(
+    (embedding_layer): Embedding(16, 16, padding_idx=1)
+  )
+  (rnn): LSTM(16, 64, num_layers=2, batch_first=True)
+  (criterion): CrossEntropyLoss()
+  (prediction_layer): Linear(in_features=64, out_features=16, bias=True)
+)
+2026-12-04 18:30:23,382 INFO trainable parameters: 55312
+2026-12-04 18:30:23,515 INFO train windows 46251, validation windows 5179
+2026-12-04 18:30:24,784 INFO Start training on 46 batches with cuda:0.
+2026-12-04 18:30:25,649 INFO {'epoch': 1, 'train_loss': 1.27727, 'seconds': 0.69933, 'val_loss': 0.65036, 'val_top_g_hit': 0.99923}
+2026-12-04 18:30:25,650 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:26,052 INFO {'epoch': 2, 'train_loss': 0.54183, 'seconds': 0.34529, 'val_loss': 0.45104, 'val_top_g_hit': 0.99942}
+2026-12-04 18:30:26,052 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:26,438 INFO {'epoch': 3, 'train_loss': 0.37241, 'seconds': 0.3337, 'val_loss': 0.29824, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:26,438 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:26,826 INFO {'epoch': 4, 'train_loss': 0.27813, 'seconds': 0.33193, 'val_loss': 0.25891, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:26,827 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:27,219 INFO {'epoch': 5, 'train_loss': 0.23927, 'seconds': 0.33565, 'val_loss': 0.22459, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:27,219 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:27,603 INFO {'epoch': 6, 'train_loss': 0.22455, 'seconds': 0.33209, 'val_loss': 0.22256, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:27,604 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:27,975 INFO {'epoch': 7, 'train_loss': 0.21541, 'seconds': 0.32126, 'val_loss': 0.21144, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:27,976 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:28,495 INFO {'epoch': 8, 'train_loss': 0.21005, 'seconds': 0.32677, 'val_loss': 0.20976, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:28,495 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:28,869 INFO {'epoch': 9, 'train_loss': 0.20454, 'seconds': 0.3231, 'val_loss': 0.20359, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:28,870 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:29,252 INFO {'epoch': 10, 'train_loss': 0.20203, 'seconds': 0.32886, 'val_loss': 0.20098, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:29,252 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:29,636 INFO {'epoch': 11, 'train_loss': 0.19811, 'seconds': 0.33094, 'val_loss': 0.20227, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:30,017 INFO {'epoch': 12, 'train_loss': 0.19578, 'seconds': 0.33131, 'val_loss': 0.1946, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:30,018 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:30,401 INFO {'epoch': 13, 'train_loss': 0.19762, 'seconds': 0.33104, 'val_loss': 0.19931, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:30,782 INFO {'epoch': 14, 'train_loss': 0.19414, 'seconds': 0.32972, 'val_loss': 0.19558, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:31,162 INFO {'epoch': 15, 'train_loss': 0.19465, 'seconds': 0.32913, 'val_loss': 0.20564, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:31,548 INFO {'epoch': 16, 'train_loss': 0.19254, 'seconds': 0.3347, 'val_loss': 0.196, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:31,927 INFO {'epoch': 17, 'train_loss': 0.19026, 'seconds': 0.3285, 'val_loss': 0.19895, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:32,308 INFO {'epoch': 18, 'train_loss': 0.18708, 'seconds': 0.32875, 'val_loss': 0.1929, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:32,308 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:32,691 INFO {'epoch': 19, 'train_loss': 0.18527, 'seconds': 0.33122, 'val_loss': 0.19805, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:33,071 INFO {'epoch': 20, 'train_loss': 0.18739, 'seconds': 0.32509, 'val_loss': 0.19543, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:33,455 INFO {'epoch': 21, 'train_loss': 0.18724, 'seconds': 0.32998, 'val_loss': 0.19617, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:33,834 INFO {'epoch': 22, 'train_loss': 0.18756, 'seconds': 0.32657, 'val_loss': 0.19504, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:34,216 INFO {'epoch': 23, 'train_loss': 0.18265, 'seconds': 0.326, 'val_loss': 0.19681, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:34,623 INFO {'epoch': 24, 'train_loss': 0.18133, 'seconds': 0.35155, 'val_loss': 0.19151, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:34,623 INFO Saving model to results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:35,007 INFO {'epoch': 25, 'train_loss': 0.1823, 'seconds': 0.3292, 'val_loss': 0.19447, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:35,394 INFO {'epoch': 26, 'train_loss': 0.18209, 'seconds': 0.33263, 'val_loss': 0.1925, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:35,773 INFO {'epoch': 27, 'train_loss': 0.18149, 'seconds': 0.32589, 'val_loss': 0.19302, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:36,156 INFO {'epoch': 28, 'train_loss': 0.17907, 'seconds': 0.32943, 'val_loss': 0.19773, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:36,544 INFO {'epoch': 29, 'train_loss': 0.17903, 'seconds': 0.33363, 'val_loss': 0.19632, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:36,922 INFO {'epoch': 30, 'train_loss': 0.17979, 'seconds': 0.32593, 'val_loss': 0.19501, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:37,300 INFO {'epoch': 31, 'train_loss': 0.18122, 'seconds': 0.32316, 'val_loss': 0.19484, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:37,682 INFO {'epoch': 32, 'train_loss': 0.17698, 'seconds': 0.32828, 'val_loss': 0.19282, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:38,064 INFO {'epoch': 33, 'train_loss': 0.17662, 'seconds': 0.33032, 'val_loss': 0.19356, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:38,440 INFO {'epoch': 34, 'train_loss': 0.17551, 'seconds': 0.32513, 'val_loss': 0.19292, 'val_top_g_hit': 1.0}
+2026-12-04 18:30:38,440 INFO Early stop at epoch 34 (best validation epoch 24).
+2026-12-04 18:30:38,440 INFO Loading model from results/E4_lr0.01_seed42/model.ckpt
+2026-12-04 18:30:38,448 INFO trained 34 epochs in 12s; best validation epoch 24
+2026-12-04 18:30:40,530 INFO test sessions 570204 (553366 normal, 16838 abnormal)
+2026-12-04 18:30:40,594 INFO Transforming test data.
+2026-12-04 18:30:40,624 INFO 2 new templates show while testing.
+2026-12-04 18:30:42,005 INFO 528684 sliding windows generated.
+2026-12-04 18:30:42,905 INFO Finish feature extraction (test).
+2026-12-04 18:30:46,147 INFO chunk 1: 50000 sessions, 528684 windows
+2026-12-04 18:30:46,317 INFO Transforming test data.
+2026-12-04 18:30:46,351 INFO 2 new templates show while testing.
+2026-12-04 18:30:47,247 INFO 527969 sliding windows generated.
+2026-12-04 18:30:48,180 INFO Finish feature extraction (test).
+2026-12-04 18:30:51,980 INFO chunk 2: 50000 sessions, 527969 windows
+2026-12-04 18:30:52,143 INFO Transforming test data.
+2026-12-04 18:30:52,175 INFO 2 new templates show while testing.
+2026-12-04 18:30:53,057 INFO 525107 sliding windows generated.
+2026-12-04 18:30:53,926 INFO Finish feature extraction (test).
+2026-12-04 18:30:57,112 INFO chunk 3: 50000 sessions, 525107 windows
+2026-12-04 18:30:57,287 INFO Transforming test data.
+2026-12-04 18:30:57,323 INFO 2 new templates show while testing.
+2026-12-04 18:30:58,734 INFO 523540 sliding windows generated.
+2026-12-04 18:30:59,595 INFO Finish feature extraction (test).
+2026-12-04 18:31:02,769 INFO chunk 4: 50000 sessions, 523540 windows
+2026-12-04 18:31:02,935 INFO Transforming test data.
+2026-12-04 18:31:02,967 INFO 2 new templates show while testing.
+2026-12-04 18:31:03,834 INFO 518207 sliding windows generated.
+2026-12-04 18:31:04,728 INFO Finish feature extraction (test).
+2026-12-04 18:31:07,817 INFO chunk 5: 50000 sessions, 518207 windows
+2026-12-04 18:31:07,975 INFO Transforming test data.
+2026-12-04 18:31:08,007 INFO 1 new templates show while testing.
+2026-12-04 18:31:09,346 INFO 526074 sliding windows generated.
+2026-12-04 18:31:10,215 INFO Finish feature extraction (test).
+2026-12-04 18:31:13,372 INFO chunk 6: 50000 sessions, 526074 windows
+2026-12-04 18:31:13,539 INFO Transforming test data.
+2026-12-04 18:31:13,571 INFO 3 new templates show while testing.
+2026-12-04 18:31:14,962 INFO 529227 sliding windows generated.
+2026-12-04 18:31:15,836 INFO Finish feature extraction (test).
+2026-12-04 18:31:18,996 INFO chunk 7: 50000 sessions, 529227 windows
+2026-12-04 18:31:19,166 INFO Transforming test data.
+2026-12-04 18:31:19,199 INFO 1 new templates show while testing.
+2026-12-04 18:31:20,071 INFO 528913 sliding windows generated.
+2026-12-04 18:31:20,942 INFO Finish feature extraction (test).
+2026-12-04 18:31:24,086 INFO chunk 8: 50000 sessions, 528913 windows
+2026-12-04 18:31:24,262 INFO Transforming test data.
+2026-12-04 18:31:24,294 INFO 2 new templates show while testing.
+2026-12-04 18:31:25,652 INFO 525223 sliding windows generated.
+2026-12-04 18:31:26,518 INFO Finish feature extraction (test).
+2026-12-04 18:31:29,649 INFO chunk 9: 50000 sessions, 525223 windows
+2026-12-04 18:31:29,811 INFO Transforming test data.
+2026-12-04 18:31:29,842 INFO 2 new templates show while testing.
+2026-12-04 18:31:30,691 INFO 522837 sliding windows generated.
+2026-12-04 18:31:32,093 INFO Finish feature extraction (test).
+2026-12-04 18:31:35,375 INFO chunk 10: 50000 sessions, 522837 windows
+2026-12-04 18:31:35,549 INFO Transforming test data.
+2026-12-04 18:31:35,581 INFO 2 new templates show while testing.
+2026-12-04 18:31:36,489 INFO 521009 sliding windows generated.
+2026-12-04 18:31:37,374 INFO Finish feature extraction (test).
+2026-12-04 18:31:40,607 INFO chunk 11: 50000 sessions, 521009 windows
+2026-12-04 18:31:40,755 INFO Transforming test data.
+2026-12-04 18:31:40,767 INFO 14 new templates show while testing.
+2026-12-04 18:31:41,409 INFO 214665 sliding windows generated.
+2026-12-04 18:31:41,778 INFO Finish feature extraction (test).
+2026-12-04 18:31:43,168 INFO chunk 12: 20204 sessions, 214665 windows
+2026-12-04 18:31:44,224 INFO ============================================================
+2026-12-04 18:31:44,224 INFO RESULT g=9: TP=12019 FP=560 FN=4819 TN=552806
+2026-12-04 18:31:44,224 INFO precision 0.9555  recall 0.7138  F1 0.8171
+2026-12-04 18:31:44,224 INFO paper (Table 4): FP 833, FN 619, precision 0.946, recall 0.959, F1 0.953 (text: about 96%)
+2026-12-04 18:31:44,224 INFO predictions saved to results/E4_lr0.01_seed42/predictions_g9.csv

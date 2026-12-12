@@ -1,5 +1,11 @@
+# data and big files
 data/
 *.ckpt
 *.zip
 predictions_*.csv
+
+# python and notebook caches
+__pycache__/
+*.pyc
 .ipynb_checkpoints/
+.DS_Store
