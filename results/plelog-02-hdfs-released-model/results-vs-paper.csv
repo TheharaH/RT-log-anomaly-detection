@@ -1,0 +1,5 @@
+run,P,R,F1,test_blocks,TP,FP,FN,TN
+"Paper, Table I",0.95,0.963,0.957,,,,,
+"Authors' 2022 log, best model",0.964,0.964,0.964,172519.0,3588.0,133.0,135.0,168663.0
+"Released model (authors), last-epoch model",0.965,0.896,0.929,172519.0,3337.0,122.0,386.0,168674.0
+"Released model (authors), best-on-validation model",0.964,0.964,0.964,172519.0,3588.0,133.0,135.0,168663.0
