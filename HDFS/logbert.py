@@ -26,7 +26,7 @@ options["window_size"] = 128
 options["adaptive_window"] = True
 options["seq_len"] = 512
 options["max_len"] = 512 # for position embedding
-options["min_len"] = 10
+options["min_len"] = 10 
 options["mask_ratio"] = 0.65
 # sample ratio
 options["train_ratio"] = 1
@@ -38,14 +38,14 @@ options["is_logkey"] = True
 options["is_time"] = False
 
 options["hypersphere_loss"] = True  # paper / original code value
-options["hypersphere_loss_test"] = False
+options["hypersphere_loss_test"] = True
 
 options["scale"] = None # MinMaxScaler()
 options["scale_path"] = options["model_dir"] + "scale.pkl"
 
 # model
 options["hidden"] = 256 # embedding size
-options["layers"] = 4  # paper / original code value
+options["layers"] = 2  # paper / original code value
 options["attn_heads"] = 4
 
 options["epochs"] = 200

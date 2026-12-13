@@ -95,7 +95,7 @@ def _label_to_int(x):
     return int(x)
 
 
-def generate_train_test(hdfs_sequence_file, n=4855, train_seed=20):
+def generate_train_test(hdfs_sequence_file, n=None, train_seed=20):
     """Write LogBERT's input files from the shared split of the common HDFS evaluation.
 
     train          : n normal blocks from the training pool, excluding the validation slice
@@ -185,4 +185,4 @@ if __name__ == "__main__":
         mapping()
         hdfs_sampling(log_structured_file)
     # 2. train / valid / test files from the shared split (same size as the paper: 4,855)
-    generate_train_test(log_sequence_file, n=4855)
+    generate_train_test(log_sequence_file, n=None)
