@@ -3,10 +3,12 @@
 # only the functions that are HDFS-specific there. Our own code, not the authors'.
 #
 # In the notebook:  from plelog_bgl_helpers import *
-# New here:      get_bgl_data
+# New here:      get_bgl_data, load_bgl_logllm_split (plelog-05)
 # BGL versions:  link_data, run_plelog, run_summary, save_outputs, results_vs_paper
 # Everything else (setup, install_packages, show_environment, get_zenodo_data, clone_authors_code,
 # copy_changed_files, run_live, stamp, tidy, ...) comes from plelog_helpers.py as it is.
+import json
+
 import plelog_helpers as H
 from plelog_helpers import *  # noqa: F401,F403
 from plelog_helpers import Markdown, glob, hashlib, metrics, os, pd, re, run_live, shutil, show_table, show_text, size_str, stamp, \
@@ -66,6 +68,78 @@ def link_data(pkg, ra, bgl):
         stamp(f'linked {dst}')
 
 
+# LogLLM's BGL log line format (LogLLM prepareData/sliding_window.py and helper.py)
+LOGLLM_BGL_FORMAT = '<Label> <Id> <Date> <Code1> <Time> <Code2> <Component1> <Component2> <Level> <Content>'
+
+
+def load_bgl_logllm_split(bgl, ra):
+    # LogLLM's BGL windows (train.csv, test.csv from the notebook input) turned into PLELog sequences.
+    # The csv files hold each window's text, not line numbers, so the windows are rebuilt from BGL.log the way
+    # LogLLM builds them (lines matching its log format, first 80% train, windows of 100 lines, step 100) and every
+    # window is checked against the csv files (text, line labels, window label, length).
+    # Writes datasets/BGL/raw_log_seqs.txt and label.txt, which the authors' BGL loader reads instead of making its
+    # own per-node windows, and the window ids for CommonSplit.py (validation = 10% of train, seed 42).
+    found = sorted(glob.glob('/kaggle/input/**/test.csv', recursive=True))
+    assert found, "add the dataset with LogLLM's BGL train.csv and test.csv as an input"
+    src = os.path.dirname(found[0])
+    stamp(f'split files found in {src}: {sorted(os.listdir(src))}')
+    headers, regex = [], ''
+    parts = re.split(r'(<[^<>]+>)', LOGLLM_BGL_FORMAT)
+    for k, p in enumerate(parts):
+        if k % 2 == 0:
+            regex += re.sub(' +', '\\\\s+', p)
+        else:
+            h = p.strip('<>')
+            regex += f'(?P<{h}>.*?)'
+            headers.append(h)
+    rx = re.compile('^' + regex + '$')
+    kept = []  # (line number in BGL.log, line label, message text) for lines that match LogLLM's format
+    with open(f'{bgl}/BGL.log', encoding='latin-1') as f:
+        for idx, line in enumerate(f):
+            m = rx.search(line.strip())
+            if m:
+                kept.append((idx, int(m.group('Label') != '-'), m.group('Content')))
+    n_train = int(0.8 * len(kept))
+    stamp(f'BGL.log lines in LogLLM format {len(kept):,}, first 80% = {n_train:,} lines for train')
+    seq_file, label_file = f'{ra}/datasets/BGL/raw_log_seqs.txt', f'{ra}/datasets/BGL/label.txt'
+    split = f'{H.TMP}/logllm-bgl-split'
+    os.makedirs(split, exist_ok=True)
+    expected = {'train': (37708, 4009), 'test': (9427, 817)}
+    rows, checks = {}, {}
+    with open(seq_file, 'w') as seqs, open(label_file, 'w') as labels:
+        for name, part in [('train', kept[:n_train]), ('test', kept[n_train:])]:
+            d = pd.read_csv(f'{src}/{name}.csv')
+            stamp(f'read {name}.csv {len(d):,} windows')
+            windows = [part[i:i + 100] for i in range(0, len(part), 100)]
+            assert len(windows) == len(d), f'{name}: {len(windows)} rebuilt windows, {len(d)} in {name}.csv'
+            bad_text = bad_label = 0
+            for i, (w, row) in enumerate(zip(windows, d.itertuples())):
+                # the csv cuts a message at a NUL byte (3 BGL lines have one), so compare up to it
+                if ' ;-; '.join(c.split('\x00')[0] for _, _, c in w) != row.Content:
+                    bad_text += 1
+                line_labels = [l for _, l, _ in w]
+                if line_labels != json.loads(row.item_Label) or row.Label != max(line_labels) or row.session_length != len(w):
+                    bad_label += 1
+                seqs.write(f'{name}_{i}:' + ' '.join(str(idx) for idx, _, _ in w) + '\n')
+                labels.write(f'{name}_{i}:' + ('Anomalous' if row.Label else 'Normal') + '\n')
+            pd.DataFrame({'BlockId': [f'{name}_{i}' for i in range(len(d))], 'Label': d.Label}).to_csv(
+                f'{split}/{name}.csv', index=False)
+            rows[name + '.csv'] = {'Windows': len(d), 'Normal': int((d.Label == 0).sum()), 'Anomalous': int(d.Label.sum()),
+                                   'Expected (LogLLM)': f'{expected[name][0]:,} / {expected[name][1]:,}'}
+            assert (len(d), int(d.Label.sum())) == expected[name], f'{name}: counts differ from LogLLM'
+            checks[f'{name}: windows whose text differs from BGL.log'] = bad_text
+            checks[f'{name}: windows whose labels or length differ'] = bad_label
+    assert all(v == 0 for v in checks.values()), checks
+    os.environ['COMMON_SPLIT_DIR'] = split  # read by CommonSplit.py
+    valid = pd.read_csv(f'{split}/train.csv').sample(frac=0.1, random_state=42)  # same slice CommonSplit.py uses
+    rows['  of which validation'] = {'Windows': len(valid), 'Normal': int((valid.Label == 0).sum()),
+                                     'Anomalous': int(valid.Label.sum()), 'Expected (LogLLM)': ''}
+    show_table(pd.DataFrame(rows).T.style.format('{:,}', subset=['Windows', 'Normal', 'Anomalous']),
+               "LogLLM's BGL split (first 80% of lines train, windows of 100 lines)")
+    show_table(pd.DataFrame({'count': checks}), 'Checks against BGL.log (all must be 0)')
+    tidy()
+
+
 def run_plelog(cmd, logname, paper=True):
     # runs the authors' script; our PLELog.py writes test-predictions-1.csv (last epoch) and -2.csv (best)
     os.environ['PLELOG_DUMP'] = f'{H.OUT}/test-predictions'
@@ -93,8 +167,9 @@ def run_summary(logname, paper=True):
         return f' ({m / 60:.0f} h {m % 60:.0f} min)' if m >= 60 else f' ({m:.0f} min)'
     num = lambda pat, t=log: re.search(pat, t)
     out = []
-    if find('Start loading BGL log sequences'):
-        out.append('Parse BGL.log' + mins('Start loading BGL log sequences', 'All data preparation finished'))
+    first = 'Start loading BGL log sequences' if find('Start loading BGL log sequences') else 'Start load from previous extraction'
+    if find(first):
+        out.append('Parse BGL.log' + mins(first, 'All data preparation finished'))
         m = num(r'Get total (\d+) templates')
         tf = glob.glob(f'{H.RA}/datasets/BGL/persistences/*/NC_templates.txt')
         if m:
@@ -107,7 +182,7 @@ def run_summary(logname, paper=True):
     if all(sp.values()):
         f = lambda k: f'{int(sp[k].group(1)):>7,} normal / {int(sp[k].group(2)):>6,} anomalous'
         total = sum(int(sp[k].group(i)) for k in sp for i in (1, 2))
-        out += [f'  Sequences {total:,} (paper 85,577)',
+        out += [f'  Sequences {total:,}' + (' (paper 85,577)' if paper else ''),
                 f'  Split  train {f("Train")}', f'         valid {f("Dev")}', f'         test  {f("Test")}']
     m = num(r'Get Total (\d+) clusters')
     if m:
