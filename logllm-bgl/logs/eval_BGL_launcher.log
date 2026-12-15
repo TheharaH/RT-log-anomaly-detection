@@ -1,0 +1,5 @@
+Merged 4 shards, 9427 test sequences from /home/irushi/LogLLM_data/BGL/test.csv
+Number of anomalous seqs: 817; number of normal seqs: 8610
+Number of detected anomalous seqs: 855; number of detected normal seqs: 8572
+Unparseable outputs: 0
+precision: 0.9287, recall: 0.9718, f1: 0.9498, acc: 0.9911

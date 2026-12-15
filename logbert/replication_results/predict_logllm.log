@@ -1,0 +1,1520 @@
+device cuda
+features logkey:True time: False
+
+mask ratio 0.65
+arguments Namespace(mean=0, std=1, mode='predict')
+/kaggle/working/proj/HDFS/../bert_pytorch/predict_log.py:232: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  model = torch.load(self.model_path)
+model_path: ../output/hdfs/bert/best_bert.pth
+/kaggle/working/proj/HDFS/../bert_pytorch/predict_log.py:250: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  center_dict = torch.load(self.model_dir + "best_center.pt")
+test normal predicting
+0it [00:00, ?it/s]7903it [00:00, 79016.13it/s]15943it [00:00, 79826.24it/s]24009it [00:00, 80204.43it/s]32030it [00:00, 78346.73it/s]40176it [00:00, 79451.72it/s]48330it [00:00, 80153.54it/s]56350it [00:00, 76545.57it/s]64037it [00:00, 75400.64it/s]71599it [00:00, 74216.75it/s]79036it [00:01, 73876.16it/s]86434it [00:01, 72073.94it/s]93711it [00:01, 72272.65it/s]100948it [00:01, 72010.02it/s]108433it [00:01, 72846.54it/s]111560it [00:01, 74998.65it/s]
+test_normal size: 111560
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 5 worker processes in total. Our suggested max number of worker in current system is 4, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 5 worker processes in total. Our suggested max number of worker in current system is 4, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+test_normal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 190 , # of total logkey 299, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 181 , # of total logkey 281, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 176 , # of total logkey 274, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 168 , # of total logkey 270, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 166 , # of total logkey 270, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 170 , # of total logkey 270, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 141 , # of total logkey 223, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 151 , # of total logkey 223, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 30 , # of total logkey 49, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 47, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 35 , # of total logkey 47, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 47, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 31 , # of total logkey 45, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 45, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 45, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 44, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 43, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 33 , # of total logkey 43, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 42, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 41, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 41, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 41, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 29 , # of total logkey 40, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 33 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 30 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 30 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 31 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 30 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 33 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 31 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 29 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 28 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 27 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 31 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 38, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 13 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 12 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 20, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 6 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 5 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 6 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 6 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 11 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 5 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 8 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 7 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 5 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 10 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 9 , # of total logkey 14, deepSVDD_label: 0 
+
+test_normal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 5 , # of total logkey 14, deepSVDD_label: 0 
+
+test abnormal predicting
+0it [00:00, ?it/s]3453it [00:00, 98280.65it/s]
+test_abnormal size: 2152
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+/kaggle/working/proj/HDFS/../bert_pytorch/dataset/log_dataset.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  output["time_input"] = torch.tensor(output["time_input"], dtype=torch.float)
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 140 , # of total logkey 231, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 16, # of masked_tokens: 31 , # of total logkey 49, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 28 , # of total logkey 45, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 33 , # of total logkey 45, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 14, # of masked_tokens: 26 , # of total logkey 45, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 31 , # of total logkey 45, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 28 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 28 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 28 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 19, # of masked_tokens: 27 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 28 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 20 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 13, # of masked_tokens: 27 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 27 , # of total logkey 44, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 33 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 22 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 29 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 13, # of masked_tokens: 33 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 22 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 24 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 29 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 20 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 30 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 27 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 31 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 14, # of masked_tokens: 31 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 27 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 22 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 30 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 32 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 26 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 23 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 21 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 31 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 25 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 24 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 30 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 32 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 28 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 35 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 43, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 29 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 24 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 24 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 20 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 31 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 24 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 23 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 23 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 24 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 21 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 29 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 20 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 32 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 30 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 22 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 20 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 31 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 31 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 32 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 29 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 23 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 31 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 30 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 24 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 27 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 31 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 21 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 30 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 28 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 30 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 30 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 25 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 29 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 26 , # of total logkey 42, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 28 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 31 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 27 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 31 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 25 , # of total logkey 41, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 22 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 23 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 18, # of masked_tokens: 26 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 24 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 22 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 26 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 26 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 28 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 25 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 28 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 24 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 28 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 24 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 30 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 28 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 27 , # of total logkey 40, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 30 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 19 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 27 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 18 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 8, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 9, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 14, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 11, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 30 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 10, # of masked_tokens: 33 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 22 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 21 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 26 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 25 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 24 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 28 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 39, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 26 , # of total logkey 38, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 14 , # of total logkey 38, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 23 , # of total logkey 38, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 18 , # of total logkey 37, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 37, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 26 , # of total logkey 37, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 21 , # of total logkey 37, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 6, # of masked_tokens: 26 , # of total logkey 37, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 36, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 23 , # of total logkey 36, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 21 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 21 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 24 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 27 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 25 , # of total logkey 35, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 19 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 19 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 12, # of masked_tokens: 27 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 20 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 20 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 18 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 24 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 18 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 19 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 25 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 18 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 20 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 3, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 24 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 25 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 25 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 21 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 24 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 18 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 19 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 24 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 24 , # of total logkey 34, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 25 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 18 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 14 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 24 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 20 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 25 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 20 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 5, # of masked_tokens: 25 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 19 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 26 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 7, # of masked_tokens: 22 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 33, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 18 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 15 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 23 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 19 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 16 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 4, # of masked_tokens: 22 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 17 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 2, # of masked_tokens: 24 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 21 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 19 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 1, # of masked_tokens: 22 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 17 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 22 , # of total logkey 32, deepSVDD_label: 0 
+
+test_abnormal, #time anomaly: 0 # of undetected_tokens: 0, # of masked_tokens: 23 , # of total logkey 32, deepSVDD_label: 0 
+
+Saving test normal results
+Saving test abnormal results
+Saving test normal errors
+Saving test abnormal results
+best threshold: 0, best threshold ratio: 0.0
+TP: 1454, TN: 111524, FP: 36, FN: 698
+Precision: 97.58%, Recall: 67.57%, F1-measure: 79.85%
+elapsed_time: 295.22435879707336

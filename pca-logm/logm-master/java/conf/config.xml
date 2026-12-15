@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<configuration>
+	<!-- original: <xml fileName="proj_hadoop_demo.xml"/>  (file not in this folder; it is in demobuild/conf) -->
+	<xml fileName="proj_hdfs_sosp09.xml"/>
+	<xml fileName="logformats.xml"/>
+</configuration>
+

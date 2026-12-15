@@ -1,0 +1,5 @@
+Merged 4 shards, 115013 test sequences from /home/irushi/LogLLM_data/HDFS_v1/test.csv
+Number of anomalous seqs: 3453; number of normal seqs: 111560
+Number of detected anomalous seqs: 3480; number of detected normal seqs: 111533
+Unparseable outputs: 0
+precision: 0.9922, recall: 1.0000, f1: 0.9961, acc: 0.9998

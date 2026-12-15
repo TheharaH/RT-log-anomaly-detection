@@ -1,0 +1,8 @@
+﻿training messages: 3770794; templates: 981 (227 s)
+training windows: 37708 (anomalous 4009), messages 3770794
+test windows:     9427 (anomalous 817), messages 942699
+templates (from training messages): 981; matrix columns: 982 (last = unseen)
+test messages matching no training template: 425749 (45.16%)
+test windows with an unseen message: normal 4048 of 8610, anomalous 642 of 817
+time: 275 s
+
