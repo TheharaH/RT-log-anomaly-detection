@@ -1,0 +1,10 @@
+﻿experiment: r chosen on 20% validation slice of the test blocks, reported on the other 80%
+model: bert_layers2_both   data: paper split (hdfs_paper_data)   min_len: 10   seed: 1234
+test_abnormal: 8524 sequences
+============================================================
+threshold ratio r chosen on the 20% validation part: 0.0
+validation   TP: 1582, TN: 110354, FP: 319, FN: 541, P: 83.22%, R: 74.52%, F1: 78.63%
+held-out 80% test (r = 0.0)
+TP: 6228, TN: 441322, FP: 1373, FN: 2296
+Precision: 81.94%, Recall: 73.06%, F1-measure: 77.25%
+elapsed_time: 7636s
