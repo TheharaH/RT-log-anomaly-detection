@@ -1,0 +1,25 @@
+=== PCA detection, normalization=1 (term frequency (paper 'Raw')) ===
+rows=575139  alarms=12219  (k and threshold Q_alpha: see 'Number of selected PC' / 'Threshold' above)
+labels matched by row position
+
+Anomaly description                                  Actual  (paper)    Paper Raw   This run
+Namenode not updated after deleting block              4297     4297          475        605
+Write exception client give up                         3225     3225         3225       3225
+Write failed at beginning                              2950     2950         2950       2950
+Replica immediately deleted                            2809     2809         2803       2788
+Received block that does not belong to any file        1240     1240           20         20
+Redundant addStoredBlock                                953      953           33        171
+Delete a block that no longer exists on data node       724      724           18         40
+Empty packet for block                                  476      476          476        476
+Receive block exception                                  89       89           89         89
+Replication Monitor timedout                             45       45           37         45
+Other anomalies                                         108      108           91        100
+Total                                                 16916    16916        10217      10509
+
+False positive description                            Paper Raw   This run
+Normal background migration                                1399       1355
+Multiple replica (for task / job desc files)                372        353
+Unknown reason                                               26          2
+Total                                                      1797       1710
+
+precision=0.8601  recall=0.6212  F1=0.7214

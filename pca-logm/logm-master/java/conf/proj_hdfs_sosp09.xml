@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!--
+  ADDED FOR THE SOSP'09 REPLICATION (HDFS experiment, paper Section 6.3).
+  Read by conf.ConfUtil through conf/config.xml, relative to the working
+  directory (run from logm-master/java).
+
+  dataRoot : folder that holds SrcIndex, the Lucene index of message templates
+             extracted from the Hadoop source code (output of paper step 1),
+             shipped with the authors' demo build.
+  logtype  : 5 = "hadoop with thread id" in logformats.xml, which matches the
+             HDFS log lines, e.g.
+             081109 203518 143 INFO dfs.DataNode$DataXceiver: Receiving block blk_...
+-->
+<configuration>
+
+	<dataRoot>../../demobuild/data/online1</dataRoot>
+
+	<index>
+		<indexDir>SrcIndex</indexDir>
+		<logtype>5</logtype>
+	</index>
+
+	<logMatch>
+		<keepUnMatched>false</keepUnMatched>
+	</logMatch>
+
+	<debug>false</debug>
+
+</configuration>

@@ -1,0 +1,14 @@
+=== PCA (SOSP'09) on a common train/test split, normalization=3 (paper TF-IDF) ===
+training matrix : ..\..\bgl_data\pca_matrix\bgl_matrix_train.txt
+test matrix     : ..\..\bgl_data\pca_matrix\bgl_matrix_test.txt
+k (principal components, 95% of variance) = 48
+Q_alpha (threshold, alpha = 0.001)         = 0.072947
+test blocks scored = 9427
+
+TP = 302   FP = 254   TN = 8356   FN = 515
+precision = 0.5432   recall = 0.3696   F1 = 0.4399
+
+training time  = 421.4 s (PCA fit on the training matrix)
+detection time = 25.1 s (all test blocks)
+hardware       = Windows 11, 8 cores, Java 21.0.2, max heap 6144 MB
+

@@ -1,0 +1,983 @@
+column	cluster_id	training_count	template
+0	1	71076	instruction cache parity error corrected
+1	2	964	MidplaneSwitchController performing bit sparing on <*> bit <*>
+2	3	1706751	generating <core>
+3	4	30782	<*> ddr errors(s) detected and corrected on rank 0, symbol <*> bit <*>
+4	5	4442	<*> <*> <*> error(s) (dcr <*> detected and corrected
+5	6	152129	CE sym <*> at <*> mask <*>
+6	7	25465	total of <*> ddr error(s) detected and corrected
+7	8	1314	ddr: activating redundant bit steering: rank=0 <*>
+8	9	41	ddr: excessive soft failures, consider replacing the card
+9	10	41208	ciod: Error loading <*> invalid or missing program image, No such file or directory
+10	11	295764	<*> double-hummer alignment exceptions
+11	12	6563	<*> tree receiver <*> in re-synch state event(s) (dcr <*> detected
+12	13	76	idoproxydb has been started: $Name: <*> $ Input parameters: -enableflush -loguserinfo db.properties BlueGene1
+13	14	74	ciodb has been restarted.
+14	15	63	mmcs_db_server has been started: <*> --useDatabase BGL --dbproperties <*> --iolog /bgl/BlueLight/logs/BGL --reconnect-blocks all
+15	16	39592	ciod: LOGIN <*> failed: No such file or directory
+16	17	5983	ciod: failed to read message prefix on control stream (CioStream socket to <*>
+17	18	152723	data TLB error interrupt
+18	19	51154	instruction address: <*>
+19	20	6586	machine check <*>
+20	21	223	machine check status register: <*>
+21	22	221	summary...........................1
+22	23	219	instruction plb <*>
+23	24	435	data <*> plb <*>
+24	25	217	tlb <*>
+25	26	217	i-cache parity error..............0
+26	27	430	d-cache <*> parity <*>
+27	28	210	imprecise machine <*>
+28	29	8428	machine state register: <*>
+29	30	6650	wait state enable.................0
+30	31	6464	critical input interrupt <*>
+31	32	6461	external input interrupt <*>
+32	33	6451	problem state <*>
+33	34	6448	floating point <*> <*>
+34	35	12860	floating pt ex mode <*> <*>
+35	36	6431	debug wait enable.................0
+36	37	6428	debug interrupt enable............0
+37	38	6415	instruction address space.........0
+38	39	6412	data address space................0
+39	40	6409	core configuration register: <*>
+40	41	6406	disable store gathering..................0
+41	42	2307	disable apu instruction broadcast........0
+42	43	2305	disable trace broadcast..................0
+43	44	4603	guaranteed <*> cache block <*>
+44	45	2301	force load/store alignment...............0
+45	46	4601	icache prefetch <*>
+46	47	2299	general purpose registers:
+47	48	132	0:00000000 <*> 2:1eeeeeee <*>
+48	49	5	<*> 5:00460000 6:00000000 <*>
+49	50	1	8:009f7120 9:00002670 10:009741e0 11:00000000
+50	51	2199	<*> 13:1eeeeeee 14:ffffffff <*>
+51	52	58	16:00000000 17:00000000 <*> <*>
+52	53	2089	20:00000000 <*> 22:00000000 <*>
+53	54	5	24:1fefff40 <*> 26:1fefff60 <*>
+54	55	1	28:30001460 29:30001510 30:00000000 31:30001400
+55	56	2297	special purpose registers:
+56	57	3	<*> cr:20000000 xer:00000002 <*>
+57	58	3893	rts panic! - stopping execution
+58	59	9409	<*> torus receiver <*> input pipe error(s) (dcr <*> detected and corrected
+59	60	14485	data address: <*>
+60	61	90	4:0000000e 5:000865b0 <*> <*>
+61	62	90	<*> 9:00000000 10:00090000 11:0000003c
+62	63	56	16:00000000 17:00089b10 <*> <*>
+63	64	90	20:00008000 21:001e7e94 <*> <*>
+64	65	92	<*> <*> 26:000865b0 27:00089ae0
+65	66	90	<*> <*> 30:0000000e 31:000865b0
+66	67	90	lr:0000d9ac <*> xer:00000002 ctr:0000e248
+67	68	2172	rts internal error
+68	69	2	<*> 13:1eeeeeee <*> 15:00000001
+69	70	31	<*> 17:00000000 18:001e7ea0 19:ffffffff
+70	71	2278	ciod: Message code <*> is not <*> or 4294967295
+71	72	609	ciod: pollControlDescriptors: Detected the debugger died.
+72	73	395	ciod: for node <*> read continuation request but ioState is 0
+73	74	2569	ciod: cpu 0 at treeaddr <*> sent unrecognized message 0xffffffff
+74	75	44	machine check interrupt (bit=0x1d): L2 dcache unit data parity error
+75	76	13	<*> <*> 2:1eeeeeee 3:00000000
+76	77	7	4:00088750 5:00088740 <*> <*>
+77	78	1	8:00106810 9:0000146b 10:0ff00000 11:00088780
+78	79	2	20:fffffff4 21:00000008 <*> <*>
+79	80	1	24:00082d70 25:00082d78 26:00000000 27:00082d78
+80	81	1	28:00040000 29:00000070 30:00082d78 31:00106720
+81	82	38	<*> <*> xer:00000002 ctr:00000000
+82	83	472	ciod: LOGIN <*> failed: Permission denied
+83	84	51	machine check interrupt <*> <*> <*> <*> error
+84	85	38	L3 <*> control register: <*>
+85	86	76	start <*>
+86	87	19	disable speculative access...............0
+87	88	19	close EDRAM pages as soon as possible....0
+88	89	19	size of scratchpad portion of L3.........0 (0M)
+89	90	19	disable all access to cache directory....0
+90	91	19	write buffer commit threshold............2
+91	92	19	size of DDR we are caching...............1 (512M)
+92	93	57	prefetch depth for <*> <*>
+93	94	19	max number of outstanding prefetches.....7
+94	95	19	turn on hidden refreshes.................1
+95	96	19	disable write lines 2:4..................0
+96	97	109	capture first <*> <*> error address..0
+97	98	18	disable flagging of DDR UE's as major internal error.0
+98	99	18	L3 ecc status register: <*>
+99	100	36	correctable error detected in directory <*>
+100	101	54	uncorrectable error detected in <*> <*>
+101	102	36	correctable error detected in EDRAM bank <*>
+102	103	36	uncorrectable error detected in EDRAM bank <*>
+103	104	54	parity error in <*> <*>
+104	105	54	parity error in read queue <*>
+105	106	36	number of correctable errors detected in L3 <*>
+106	107	36	interrupt threshold...0
+107	108	18	number of lines with parity errors written to L3 EDRAMs...0
+108	109	18	DDR machine check register: 0x00000000 <*>
+109	110	18	memory and bus summary...........................0
+110	111	18	command manager unit summary.....................0
+111	112	72	memory manager <*> <*>
+112	113	18	memory manager address parity error..............0
+113	114	36	memory manager <*>
+114	115	36	memory manager <*> buffer <*>
+115	116	18	memory manager refresh counter timeout...........0
+116	117	18	state machine....................................0
+117	118	18	memory manager / command manager address parity..0
+118	119	18	regctl scancom interface.........................0
+119	120	18	DDR failing info register: <*>
+120	121	18	capture <*>
+121	122	1	symbol................15
+122	123	1	mask..................0x40
+123	124	18	miscompare............0
+124	125	18	uncorrectable <*>
+125	126	18	address parity error..0
+126	127	18	correctable <*>
+127	128	18	qw trapped............0
+128	129	18	chip select...........0
+129	130	18	DDR failing data registers: <*> <*>
+130	131	41	0x00000000 <*>
+131	132	18	DDR failing address register: <*> <*>
+132	133	2	4:00000000 5:00000000 <*> <*>
+133	134	10	<*> 9:00000001 10:1fe00000 <*>
+134	135	1	16:00558630 17:00089b10 18:00089b08 19:000887fc
+135	136	1	24:00000007 25:ffffffff 26:00089ae0 27:000894a4
+136	137	1	28:00040000 29:00000000 30:00090000 31:00000000
+137	138	1	lr:0000846c cr:48004242 xer:00000002 ctr:029ad752
+138	139	5	PrepareForService is being done on this <*> <*> <*> <*> mType(4)) by root
+139	140	2159	PrepareForService shutting down <*> <*> <*> <*> <*> as part of Service Action <*>
+140	141	472	EndServiceAction is restarting the <*> in midplane <*> as part of Service Action <*>
+141	142	186	EndServiceAction <*> performed upon <*> by <*>
+142	143	16278	Node card is not fully functional
+143	144	16219	Can not get assembly information for node card
+144	145	15813	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> <*> OK. MPGOOD ERROR LATCH IS ACTIVE. The 2.5 volt rail is OK. The 1.5 volt rail is OK.
+145	146	20112	Node card VPD check: <*> node in processor card slot <*> do not match. VPD ecid <*> found <*>
+146	147	2	ciod: sendMsgToDebugger: error sending PROGRAM_EXITED message to debugger.
+147	148	1	4:00055920 5:00055910 6:00009338 7:00000000
+148	149	1	8:00015630 9:00045142 10:03389d21 11:000107fd
+149	150	1	12:000558a0 13:1eeeeeee 14:0178fa90 15:0002ac00
+150	151	2051	<*> <*> 18:00000000 19:00000000
+151	152	3	20:00000000 21:00000001 22:00085e70 23:00085fd8
+152	153	3	24:00085fdc 25:00000000 26:00000000 <*>
+153	154	1	28:00000000 29:03384ef0 30:00040000 31:00040220
+154	155	1	lr:0000b20c cr:40002424 xer:00000002 ctr:000095e0
+155	156	3	4:00085fd8 5:000865b0 <*> <*>
+156	157	6	<*> 9:00000400 <*> 11:c0018000
+157	158	3	<*> 13:1eeeeeee 14:2e8ba2e9 <*>
+158	159	1	16:0000055f 17:0c5cc1e0 18:00000001 19:04ed1b98
+159	160	1	20:000012c0 21:0000055f 22:00000000 23:04ecf0a0
+160	161	9	<*> 29:000000e3 <*> 31:00000001
+161	162	1	lr:0000ea38 cr:84404442 xer:00000002 ctr:0000024b
+162	163	1	0:00000002 1:1fea8640 2:1eeeeeee 3:fe9bc000
+163	164	1	4:00439430 5:ffff96e0 6:fffbccf0 7:0f554c48
+164	165	1	8:0f4c4108 9:0d563fc0 10:0d7679b8 11:05681130
+165	166	1	12:0d7007b8 13:1eeeeeee 14:00000015 15:fe9bc000
+166	167	1	16:00364380 17:00440000 18:05fb0d70 19:05f6da60
+167	168	1	20:004d96ac 21:0d6323c0 22:07bd4840 23:0567a810
+168	169	1	24:09218840 25:00000001 26:004e0000 27:0a154900
+169	170	1	28:0007d000 29:0b798900 30:00067200 31:00090b40
+170	171	2	<*> <*> xer:20000002 ctr:00000001
+171	172	1032	<*> torus <*> <*> <*> error(s) (dcr <*> detected and corrected
+172	173	12	<*> correctable errors exceeds threshold (iar <*> lr <*>
+173	174	1	0:0007d000 1:1fea8670 2:1eeeeeee 3:00439130
+174	175	1	4:00000fc5 5:0007d000 6:fffa8840 7:0006d600
+175	176	1	8:0006d600 9:00591040 10:00591040 11:0dfc8330
+176	177	1	12:0daa7b28 13:1eeeeeee 14:ffa94800 15:00000007
+177	178	1	16:069df3b0 17:06b563b0 18:066ccbc0 19:004d8f30
+178	179	1	20:0deed738 21:0d9ccf30 22:0f5ef850 23:0f572850
+179	180	1	24:0f6e9850 25:0daa7b30 26:0f66c850 27:0df5ad38
+180	181	1	28:0da3a530 29:059674c0 30:0dfc8338 31:0e110530
+181	182	4	<*> <*> xer:20000002 ctr:00000002
+182	183	1	0:00002000 1:1fea8b60 2:1eeeeeee 3:006af8d0
+183	184	1	4:00001f82 5:b1144000 6:06412ce0 7:0cdc1fe0
+184	185	1	8:00a2104c 9:0007e080 10:06412ce0 11:00000000
+185	186	1	12:00000300 13:1eeeeeee 14:06412ce0 15:00c19490
+186	187	1	16:0cdc1fe0 17:00000065 18:009e7400 19:1fea8b80
+187	188	3	20:00000000 21:ffffffff <*> <*>
+188	189	1	24:b1144000 25:00002000 26:00000008 27:006af8d0
+189	190	1	28:006af9f4 29:007c1fb0 30:00007e08 31:007c2000
+190	191	1	lr:00368da8 cr:84404448 xer:00000002 ctr:00368610
+191	192	50	Starting SystemController
+192	193	20	Controlling BG/L rows [ 0 1 2 3 ]
+193	194	49	Running as background command
+194	195	63490	data storage interrupt
+195	196	18010	exception syndrome register: <*>
+196	197	18010	machine check: i-fetch......................0
+197	198	57832	program interrupt: <*> <*>
+198	199	9817	floating point <*>
+199	200	9817	store <*>
+200	201	19632	data store interrupt caused by <*>
+201	202	8412	auxiliary processor.........................0
+202	203	8095	byte ordering exception.....................0
+203	204	8095	program interrupt: fp cr update.............0
+204	205	8095	program interrupt: fp cr field .............0
+205	206	2048	0:000008ce 1:00086000 2:1eeeeeee 3:1feaa770
+206	207	2048	4:000008ce 5:ffffffff 6:00000038 7:00086590
+207	208	2048	8:00000004 9:4e800020 <*> <*>
+208	209	2048	24:1feaa7a0 25:00284538 26:00230000 27:00320000
+209	210	2048	28:1feaa7b0 29:00000001 30:000008ce 31:1feaa790
+210	211	2048	lr:00004ed0 cr:28244842 xer:20000002 ctr:00086000
+211	212	1	0:0035fd54 1:1fea9830 2:1eeeeeee 3:007c2130
+212	213	1	4:1fea96f0 5:00000004 6:02a02600 7:0098a3b0
+213	214	1	8:00007390 9:00000182 10:fff1f174 11:00000004
+214	215	1	12:0045b788 13:1eeeeeee 14:009823a0 15:02a02600
+215	216	1	16:029fa5f0 17:00000065 18:066aa9b0 19:066a29a0
+216	217	1	24:00000000 25:1fea98c0 26:0000000e 27:006af8d0
+217	218	1	28:00008000 29:006af8d0 30:0000000b 31:00540000
+218	219	1320	external input interrupt (unit=0x02 <*> torus sender <*> retransmission error was corrected
+219	220	36	external input interrupt (unit=0x01 bit=0x09): number of corrected SRAM errors has exceeded threshold
+220	221	7645	suppressing further interrupts of same type
+221	222	15	symbol................0
+222	223	15	mask..................0x00
+223	224	1	0x0000040c 0x00000000
+224	225	1	4:00000bd5 5:071c9ae0 6:00002f54 7:00000000
+225	226	1	8:02fdead0 9:00230000 10:00230000 11:00230000
+226	227	2	<*> 13:1eeeeeee <*> 15:00230000
+227	228	1	16:002364a8 17:00236758 18:00230000 19:00236740
+228	229	1	20:00236320 21:002365d0 22:00236390 23:00000008
+229	230	1	24:002366e0 25:002363b8 26:00388c50 27:0038d720
+230	231	1	28:00388c70 29:00236460 30:002366e8 31:00236710
+231	232	20	<*> <*> xer:20000002 ctr:00000000
+232	233	7737	Ido chip status changed: <*> <*> <*> t=4 status=M <*> <*> <*> <*> PDT 2005
+233	234	1	8:10cae050 9:b1150400 10:fff1f0fc 11:b1150400
+234	235	1	28:30008e90 29:30008f40 30:00000000 31:30008e30
+235	236	1	0:01360ec8 1:0fea05d0 2:1eeeeeee 3:01300fc8
+236	237	1	4:01360ef0 5:01360ef0 6:00323350 7:00323648
+237	238	1	8:01360ec8 9:01300fc8 10:000001ff 11:00000006
+238	239	1	12:000001ff 13:1eeeeeee 14:0fee0b88 15:0000003a
+239	240	1	16:0fee0b9c 17:00000848 18:00000069 19:0000006a
+240	241	1	20:0fea0700 21:000000ff 22:0000000d 23:00c80d80
+241	242	1	24:00c7a218 25:003223e0 26:00c7a368 27:01d56830
+242	243	1	28:00c80d48 29:00f97c30 30:00926dc0 31:00b0f6b0
+243	244	1	lr:0013f290 cr:24404888 xer:20000002 ctr:0013f0d8
+244	245	1	8:05ff6fc0 9:b1150800 10:fff1f0fc 11:b1150800
+245	246	2	<*> 29:00000000 <*> 31:1fefff60
+246	247	2	<*> cr:20000020 xer:00000002 <*>
+247	248	1	0:000180d8 1:1fea9fc0 2:1eeeeeee 3:09087880
+248	249	1	4:0000c000 5:0000c000 6:00000600 7:1fea9f64
+249	250	1	8:000003ff 9:0000003f 10:0000003f 11:00000000
+250	251	4	12:00000000 13:1eeeeeee <*> <*>
+251	252	1	16:108ec3b4 17:00000000 18:00000000 19:000c06c0
+252	253	1	20:00000000 21:000133e0 22:00004cf8 23:66666667
+253	254	1	24:00004000 25:00000313 26:00000001 27:004bb280
+254	255	1	28:06a55c20 29:06a55c1c 30:00000000 31:1feaa420
+255	256	1	lr:00128084 cr:42000444 xer:00000002 ctr:00201390
+256	257	6	BGLMaster has been started: ./BGLMaster --consoleip 127.0.0.1 --consoleport 32035 --configfile bglmaster.init
+257	258	9	BglIdoChip table has <*> IDOs with the same IP address <*>
+258	259	4	<*> IpAddress(10.0.0.237) Status(A)
+259	260	4	<*> IpAddress(10.0.1.12) Status(A)
+260	261	4	<*> IpAddress(10.0.1.8) Status(A)
+261	262	518	While initializing <*> card iDo machine with LP of <*> caught java.io.IOException: Could not contact iDo with <*> and <*> because java.lang.RuntimeException: Communication error: (DirectIDo for Uninitialized DirectIDo for <*> is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = 0, Reply Sequence Number = -1, timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 5, Actual Op Reply = -1, Expected Sync Command = 10, Actual Sync Reply = -1)
+262	263	10	NodeCard VPD is corrupt
+263	264	9	While initializing node card, ido with LP of <*> caught java.lang.IllegalStateException: IDo is not in functional state -- currently in state COMMUNICATION_ERROR
+264	265	1	4:00088590 5:00088580 6:0000911c 7:00088560
+265	266	1	12:00088510 13:1eeeeeee 14:0028c64c 15:1feaa850
+266	267	25	<*> <*> 18:00088804 19:00089b08
+267	268	33	20:00000009 21:ffffffff 22:00000008 <*>
+268	269	14	24:00082d90 <*> <*> 27:00040000
+269	270	3	28:ffffca68 29:00000000 30:000894a4 31:ffffca68
+270	271	3	lr:00009f18 <*> xer:20000002 <*>
+271	272	288	ciod: Unexpected eof at line <*> of node map file <*>
+272	273	5424	ciod: Error creating node map from file <*> <*> <*> <*>
+273	274	22	ddr: Unable to steer rank=0, <*> - rank is already steering symbol <*> Due to multiple symbols being over the correctable e
+274	275	22	rror threshold, consider replacing the card
+275	276	24	ddr: Unable to steer rank=0, <*> - rank is already steering symbol <*> Due to multiple symbols being over the <*>
+276	277	23	error threshold, consider replacing the card
+277	278	1	symbol................7
+278	279	1	mask..................0x10
+279	280	1	0x3f7af6a9 0xb9d48c16
+280	281	1	0x3f7af84f 0x70bc91d9
+281	282	1	0x3f7afa52 0x07a0dee5
+282	283	1	0:08958fe0 1:1fea9330 2:1eeeeeee 3:08958fd0
+283	284	1	8:00000000 9:00000001 10:00550000 11:006ae8a0
+284	285	1	16:1fea9a60 17:00000002 18:00000003 19:004c0000
+285	286	1	20:1fea9a28 21:000e3760 22:00016bf0 23:0000000b
+286	287	13	24:00000000 <*> <*> 27:00000000
+287	288	1	28:00788f60 29:00005afc 30:0d476760 31:0d6ebda0
+288	289	1	lr:0014fe50 cr:24042424 xer:00000002 ctr:00060a92
+289	290	125	PrepareForService is being done on this part <*> <*> <*> <*> <*> by <*>
+290	291	1192	ciod: Error loading <*> program image too big, <*> > <*>
+291	292	7636	critical input interrupt (unit=0x0b <*> warning for <*> <*> wire
+292	293	230	job <*> timed out. Block freed.
+293	294	3	4:ffff4854 5:80000000 6:00029bf0 7:00030000
+294	295	3	8:1ff00000 9:00000001 10:000d0000 11:000d0000
+295	296	9	24:1fefff40 <*> 26:000c65b0 <*>
+296	297	2	<*> 29:00000000 30:30000020 31:1feffff0
+297	298	3667	program interrupt
+298	299	1	0:0000f000 1:1feffff0 2:1eeeeeee 3:30000020
+299	300	1	28:40000022 29:30000020 30:0047ac10 31:1feffff0
+300	301	3456	ciod: <*> coordinate <*> exceeds physical dimension <*> at line <*> of node map file <*>
+301	302	197176	<*> floating point alignment exceptions
+302	303	2	<*> <*> 6:00000000 7:00000010
+303	304	1	8:05bd2790 9:b1151000 10:fff09d8c 11:b1151000
+304	305	21	Problem communicating with <*> <*> iDo machine with LP of <*> caught java.lang.IllegalStateException: while executing <*> Operation caught java.lang.RuntimeException: Communication error: (DirectIDo for com.ibm.ido.DirectIDo object <*> with image version 13 and card type <*> is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = <*> Reply Sequence Number = -1, timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 2, Actual Op Reply = -1, Expected Sync Command = <*> Actual Sync Reply = -1)
+305	306	10	While initializing node card, ido with LP of <*> caught java.lang.IllegalStateException: while executing <*> Operation caught java.lang.RuntimeException: Communication error: (DirectIDo for com.ibm.ido.DirectIDo object <*> with image version 13 and card type 4] is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = <*> Reply Sequence Number = -1, timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 2, Actual Op Reply = -1, Expected Sync Command = <*> Actual Sync Reply = -1)
+306	307	116	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. THE 2.5 VOLT RAIL IS NOT OK. THE 1.5 VOLT RAIL IS NOT OK.
+307	308	5	NodeCard temperature sensor chip <*> is not accessible
+308	309	230	NodeCard power module <*> is not accessible
+309	310	1	NodeCard VPD chip is not accessible
+310	311	1	While initializing node card, ido with LP of FF:F2:9F:16:E6:86:00:0D:60:E9:19:79 caught java.lang.NullPointerException
+311	312	1	Node card status: ALERT 0, ALERT 1, ALERT 2, ALERT 3 is (are) active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. TEMPERATURE MASK IS ACTIVE. No temperature error. Temperature Limit Error Latch is clear. PGOOD is asserted. PGOOD error latch is clear. MPGOOD is OK. MPGOOD error latch is clear. The 2.5 volt rail is OK. The 1.5 volt rail is OK.
+312	313	3	<*> Message=Pll failed to lock
+313	314	3	<*> Message=ScomError
+314	315	63	<*> Message=Invalid JtagId = ffffffff
+315	316	122	MailboxMonitor::serviceMailboxes() lib_ido_error: -1019 socket closed
+316	317	9	mmcs_server exited normally with exit code <*>
+317	318	24	MidplaneSwitchController::sendTrain() port disconnected: R07-M1-L1-U19-E
+318	319	47	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD is OK. MPGOOD ERROR LATCH IS ACTIVE. The 2.5 volt rail is OK. The 1.5 volt rail is OK.
+319	320	1	e error threshold, consider replacing the card
+320	321	1	0:020031c0 1:199670d0 2:1eeeeeee 3:009e8390
+321	322	1	4:b1144000 5:b1144000 6:009e7f40 7:00a29bb0
+322	323	1	8:009e8730 9:00000068 10:009e8730 11:00006c00
+323	324	1	12:4040c4e2 13:1eeeeeee 14:009e7f40 15:009a9a20
+324	325	1	16:00a29bb0 17:00000065 18:009e7d30 19:009e7b20
+325	326	2	24:00000000 <*> 26:00000008 <*>
+326	327	1	28:005cd234 29:009e8340 30:00000000 31:0000001f
+327	328	1	lr:004799e4 cr:4040c4e2 xer:00000002 ctr:00481f5c
+328	329	1928	ciod: Error opening node map file <*> No such file or directory
+329	330	93	shutdown complete
+330	331	2	machine check interrupt (bit=0x09): Torus/Tree/GI read error 0
+331	332	171	PrepareForService is being done on this Midplane <*> mCardSernum( <*> by <*>
+332	333	28	PrepareForService is being done on this rack <*> by <*>
+333	334	872	Ido chip status changed: <*> <*> <*> <*> status=M Fri <*> <*> <*> PDT 2005
+334	335	298	LinkCard power module U58 is not accessible
+335	336	60	NodeCard is not fully functional
+336	337	235	LinkCard is not fully functional
+337	338	22	this link card is not fully functional
+338	339	12	no ethernet link
+339	340	1389	rts: kernel terminated for reason <*> bad message header: <*> <*> <*> <*> cpu=0, <*> <*>
+340	341	156	ciod: In packet from node <*> <*> message code 2 is not 3 or 4294967295 <*> <*> 00000001 00000000)
+341	342	6	4:000c5fd8 5:000c65b0 <*> <*>
+342	343	5	lr:0000efe8 <*> xer:20000002 <*>
+343	344	3	8:000c8880 9:00000400 <*> 11:c0010000
+344	345	1	16:00002260 17:11245250 18:00000001 19:11c6aa60
+345	346	1	20:00001c80 21:00002260 22:40000000 23:1fea8ce0
+346	347	1	lr:0000efe8 cr:84402444 xer:00000002 ctr:00000277
+347	348	1	0:00000150 1:1fea95b0 2:1eeeeeee 3:0c7672d8
+348	349	1	4:14048d78 5:1416a548 6:140d9a08 7:14048ec8
+349	350	1	8:1416a3f8 9:140457a8 10:141f7968 11:141fb088
+350	351	1	12:140d98b8 13:1eeeeeee 14:14045530 15:141f76f0
+351	352	1	16:140d6070 17:14166bb0 18:141fae10 19:14048c50
+352	353	1	20:140d9790 21:1416a2d0 22:141f7840 23:14166d00
+353	354	1	24:06f4b0b8 25:140d6198 26:141f7818 27:14166cd8
+354	355	1	28:14045658 29:141faf38 30:140d62e8 31:14166e28
+355	356	1	4:000b2f60 5:000b2f50 6:0000911c 7:000b2f30
+356	357	11	<*> 9:00000002 10:0fe00000 <*>
+357	358	1	12:000b2ee0 13:1eeeeeee 14:0000419b 15:001066c0
+358	359	2048	ciod: Missing or invalid fields on line 1 of node map file <*>
+359	360	192	Power deactivated: <*>
+360	361	4	Problem reading the ethernet arl entries fro the service card: java.lang.IllegalStateException: while executing I2C Operation caught java.lang.RuntimeException: Communication error: (DirectIDo for com.ibm.ido.DirectIDo object <*> with image version 9 and card type 2] is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = <*> Reply Sequence Number = <*> timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 2, Actual Op Reply = <*> Expected Sync Command = 32, Actual Sync Reply = <*>
+361	362	1	parity error.......0
+362	363	1	machine state register:
+363	364	5	machine state register: machine state register: machine state register: machine state register: machine state register: machine
+364	365	5	state register: machine state register: machine state register: machine state register: machine state register: machine state re
+365	366	5	gister: machine state register: machine state register: machine state register: machine state register: machine state register:
+366	367	3453	New ido chip inserted into the database: <*> <*> <*> <*>
+367	368	3334	rts: kernel terminated for reason 1001rts: bad message header: invalid cpu, <*> <*> <*> <*>
+368	369	28	rts: kernel terminated for reason 1002rts: bad message header: too many packets, <*> cpu=0, <*> <*> <*>
+369	370	130	max=366
+370	371	11	20
+371	372	9	6
+372	373	14	MidplaneSwitchController::parityAlignment() pap failed: <*> <*> <*>
+373	374	512	ciod: duplicate canonical-rank 31 to logical-rank 0 mapping at line 3 of node map file /p/gb2/pakin1/sweep3d-5x5x400-10mk-3mmi-1024pes-sweep/sweep.map
+374	375	512	ciod: Error creating node map from file /p/gb2/pakin1/sweep3d-5x5x400-10mk-3mmi-1024pes-sweep/sweep.map: Device or resource busy
+375	376	2296	ciod: Error creating node map from file <*> <*> <*>
+376	377	458	4
+377	378	116	<*> max=366
+378	379	2	external input interrupt (unit=0x02 bit=0x00): uncorrectable torus error
+379	380	2	Torus non-recoverable error DCRs follow.
+380	381	26	DCR <*> : <*>
+381	382	88	8
+382	383	13	ax=366
+383	384	1	366
+384	385	239	2
+385	386	2	68
+386	387	1	8:08836a60 9:b1151400 10:fff1f0dc 11:b1151400
+387	388	1	28:30005230 29:300052e0 30:00000000 31:300051d0
+388	389	1	MailboxMonitor::serviceMailboxes() lib_ido_error: -1114 unexpected socket error: Broken pipe
+389	390	11	mmcs_server exited abnormally due to signal: Aborted
+390	391	22024	ciod: Error loading <*> invalid or missing program image, Exec format error
+391	392	3	<*> 5:00000000 <*> 7:00000000
+392	393	2	<*> 13:1eeeeeee <*> 15:00000040
+393	394	1	0:0000085d 1:1fea89d0 2:1eeeeeee 3:09470ef4
+394	395	1	4:0000012c 5:0831a460 6:0831a460 7:00000e66
+395	396	1	8:00000003 9:fb033ecf 10:00950000 11:003a03e4
+396	397	1	12:00842448 13:1eeeeeee 14:00000004 15:00007938
+397	398	1	16:00000a43 17:00001434 18:00000a43 19:00000000
+398	399	1	20:0000000a 21:00000009 22:000002d7 23:00000006
+399	400	25	24:00000000 <*> 26:00000001 <*>
+400	401	1	28:1fea8b60 29:00000003 30:00000000 31:09470eb0
+401	402	14	0
+402	403	8	16
+403	404	6	48
+404	405	1	8:0691eb70 9:b1140400 10:fff1f0dc 11:b1140400
+405	406	1	16:00001130 17:0d856240 18:00000001 19:0714ba48
+406	407	1	20:00001280 21:00001130 22:00000000 23:071430c8
+407	408	1	28:0f4ca300 29:00000000 30:0691eb40 31:1fea8d40
+408	409	1	lr:00360fa4 cr:24402442 xer:00000002 ctr:0037a8c4
+409	410	13	44
+410	411	1	1
+411	412	6	<*> 1:00088670 2:1eeeeeee 3:00088760
+412	413	6	8:00088720 9:00088710 10:00088700 11:000886f0
+413	414	14	<*> 25:000277ec 26:00000002 <*>
+414	415	30	28:000894a4 <*> <*> 31:b0000040
+415	416	2	72
+416	417	2	247
+417	418	24	0:60000000 1:00088690 2:1eeeeeee 3:00088780
+418	419	24	4:00088770 5:00088760 6:00088750 7:000886b0
+419	420	24	8:00088740 9:00088730 10:00088720 11:00088710
+420	421	21	12:00088700 13:1eeeeeee <*> <*>
+421	422	2	98
+422	423	2	x=366
+423	424	64	ciod: Error loading ../homme/build.Linux/preqx -n 1800: invalid or missing program image, No such file or directory
+424	425	2	ciodb exited normally with exit code <*>
+425	426	2	<*> 1:0d8e7c40 2:1eeeeeee <*>
+426	427	1	4:00000008 5:0f812740 6:0f812b00 7:0f812b40
+427	428	1	8:0e812700 9:0e812740 10:0e812b00 11:00000008
+428	429	2	12:00000008 13:1eeeeeee <*> <*>
+429	430	1	16:01fabd68 17:019abdd8 18:019abd98 19:019ab9d8
+430	431	1	20:019ab998 21:0f012b38 22:0f012af8 23:0f012700
+431	432	1	24:0f012738 25:01fabdd8 26:01fabda0 27:01fab9e0
+432	433	2	<*> <*> 30:00000008 31:00000008
+433	434	1	4:00000008 5:0f7e7940 6:0f7e7d00 7:0f7e7d40
+434	435	1	8:0e7e7900 9:0e7e7940 10:0e7e7d00 11:00000008
+435	436	1	16:01f80f68 17:01980fd8 18:01980f98 19:01980bd8
+436	437	1	20:01980b98 21:0efe7d38 22:0efe7cf8 23:0efe7900
+437	438	1	24:0efe7938 25:01f80fd8 26:01f80fa0 27:01f80be0
+438	439	3	0:00151ca8 1:1feaa300 2:1eeeeeee <*>
+439	440	3	4:1feaa3a8 5:00000010 6:00000046 7:00000010
+440	441	3	8:1feaa410 9:00000040 10:fff9d8b0 11:b1140400
+441	442	6	16:84000000 17:00000000 <*> <*>
+442	443	6	20:00000001 21:4c00010d <*> <*>
+443	444	3	28:1feaa340 <*> <*> 31:1feaa4c0
+444	445	3	lr:0015435c cr:44002442 xer:00000002 ctr:00000018
+445	446	2	0:02000a8a 1:1feaa370 2:1eeeeeee <*>
+446	447	2	4:1feaa3b0 5:00000800 6:00000000 7:00211638
+447	448	2	8:00210000 9:00000a8a 10:00000000 11:00000075
+448	449	2	28:00000800 29:1feaa4c0 30:1feaa3b0 31:1feaa3a0
+449	450	3	<*> cr:200024c4 xer:00000002 <*>
+450	451	4184	Ido packet timeout
+451	452	14	MailboxMonitor::serviceMailboxes() lib_ido_error: -1033 BGLERR_IDO_PKT_TIMEOUT connection lost to node/link/service card
+452	453	21687	ciod: Error reading message prefix after <*> on CioStream socket to <*> <*> <*> <*> <*>
+453	454	1	4:03582180 5:00000000 6:00000060 7:7fffff97
+454	455	1	8:1fea443c 9:ba1cfa4f 10:003e98e0 11:00000000
+455	456	1	12:40008424 13:1eeeeeee 14:03582120 15:01c033e0
+456	457	1	16:01c03500 17:035818e0 18:00000900 19:00000060
+457	458	1	20:01c02c00 21:01e60000 22:00360000 23:00000900
+458	459	1	24:0347ed40 25:01b00000 26:0442eda0 27:00000060
+459	460	1	28:043b2184 29:00000000 30:03582180 31:043b21e4
+460	461	1	lr:004c0670 cr:20002424 xer:20000002 ctr:004c076c
+461	462	1	0:00000bb0 1:0fea0680 2:1eeeeeee 3:00260000
+462	463	1	4:5d93e823 5:001f0000 6:5d93e823 7:013b5ca8
+463	464	1	8:00000000 9:00370000 10:0000063a 11:00000000
+464	465	1	12:0fe9fa90 13:1eeeeeee 14:0fee0768 15:0fee0768
+465	466	1	16:00000003 17:00000050 18:00000003 19:00000004
+466	467	1	20:0fea0740 21:000001cb 22:0000a774 23:0fee0740
+467	468	1	24:0fee072c 25:00000035 26:0fea8738 27:087d2350
+468	469	1	28:00260000 29:087d1e00 30:00265110 31:00264560
+469	470	1	lr:0011ab5c cr:28004828 xer:20000002 ctr:0013b2f8
+470	471	1	0:0011e990 1:0feea7e0 2:1eeeeeee 3:08b14d30
+471	472	1	4:d2f1a9fc 5:00000000 6:08b19588 7:08bd90a8
+472	473	1	8:0022af90 9:00230000 10:0022c5d0 11:0022d570
+473	474	1	12:fffffefa 13:1eeeeeee 14:00252d68 15:08d1aec0
+474	475	1	16:08d14ff0 17:08d079a0 18:08b18ef8 19:08bd8a18
+475	476	1	20:08b146a8 21:00000000 22:08b146b0 23:08bd8a20
+476	477	1	24:08b18f00 25:08b1e690 26:08c207a0 27:08d0b4a0
+477	478	1	28:087c4f30 29:000001f7 30:08789380 31:087886d0
+478	479	1	lr:0011e990 cr:48084444 xer:20000002 ctr:00000124
+479	480	1	0:00000003 1:0fea0620 2:1eeeeeee 3:04661100
+480	481	1	4:045364c0 5:045dbc80 6:04661100 7:0032b690
+481	482	6	<*> 9:00000028 10:ffffffe8 <*>
+482	483	1	12:008d7190 13:1eeeeeee 14:0002b4f4 15:0fee1424
+483	484	1	16:000000a5 17:000016a8 18:00000121 19:00000122
+484	485	1	20:0fea0740 21:00000091 22:045dbc80 23:008d86c0
+485	486	1	24:00f9ce00 25:0032b690 26:01abdb40 27:04661100
+486	487	1	28:008d6640 29:045dbc80 30:045364c0 31:04661440
+487	488	1	lr:0013d378 cr:46004842 xer:00000002 ctr:001454dc
+488	489	3	mmcs_server exited abnormally due to signal: Segmentation fault
+489	490	1	4:00000f0d 5:02e05990 6:00003c34 7:00000000
+490	491	1	8:00d74050 9:00240000 10:00240000 11:00240000
+491	492	4	<*> 13:1eeeeeee 14:00240000 <*>
+492	493	1	16:00238bb8 17:00238e68 18:00240000 19:00238e50
+493	494	1	20:00238a30 21:00238ce0 22:00238aa0 23:00000008
+494	495	1	24:00238df0 25:00238ac8 26:0038b360 27:0038fe30
+495	496	1	28:0038b380 29:00238b70 30:00238df8 31:00238e20
+496	497	1	0:bfee7466 1:0fee9b40 2:1eeeeeee 3:01dc0f4c
+497	498	1	4:0023b550 5:00000120 6:0101031b 7:00000000
+498	499	1	8:0fee9760 9:2325a000 10:00002130 11:00000010
+499	500	2	<*> 17:000001d0 18:00000030 <*>
+500	501	1	20:0000000a 21:00a9cb80 22:00000005 23:ffffffff
+501	502	1	28:00005c30 29:00002130 30:002398a0 31:01dbf2a0
+502	503	1	lr:001aa670 cr:44002242 xer:20000002 ctr:001aaabc
+503	504	1	0:0018c928 1:0feaa2e0 2:1eeeeeee 3:00976950
+504	505	2	<*> 5:00000010 6:00000050 7:00000070
+505	506	1	8:00400000 9:00000040 10:004b5950 11:13140000
+506	507	6	<*> 13:1eeeeeee 14:00000000 <*>
+507	508	1	16:09277d28 17:09293a68 18:096c9368 19:09707a38
+508	509	1	20:000001f4 21:0000000c 22:0036b7d8 23:30000000
+509	510	1	24:00000000 25:00000001 26:00000000 27:0feaa4e0
+510	511	1	28:004b5940 29:08d89710 30:00000000 31:00166848
+511	512	1	lr:0018c994 cr:44004444 xer:20000002 ctr:0000ff35
+512	513	2	monitor caught java.lang.UnsupportedOperationException: power module <*> not present and is stopping
+513	514	2	While inserting monitor info into DB caught java.lang.NullPointerException
+514	515	885	Node card VPD check: missing <*> node, VPD ecid <*> in processor card slot <*>
+515	516	1	DeclareServiceNetworkCharacteristics has been run but the DB is not empty
+516	517	1	DeclareServiceNetworkCharacteristics has been run with the force option but the DB is not empty
+517	518	1	Added 8 subnets and 409600 addresses to DB
+518	519	29	Controlling BG/L rows [ 0 1 2 3 4 5 6 7 ]
+519	520	6	Problem communicating with service card, ido chip: <*> java.lang.IllegalStateException: IDo is not in functional state -- currently in state COMMUNICATION_ERROR
+520	521	197	While initializing service card iDo with LP of <*> caught java.io.IOException: Could not contact iDo with <*> and <*> because java.lang.RuntimeException: Communication error: (DirectIDo for Uninitialized DirectIDo for <*> is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = 0, Reply Sequence Number = -1, timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 5, Actual Op Reply = -1, Expected Sync Command = 10, Actual Sync Reply = -1)
+521	522	1618	Ido chip status changed: <*> <*> <*> <*> status=M <*> Aug <*> <*> PDT 2005
+522	523	11	Expected 10 active FanModules, but found 9 ( Found J300 J301 J302 J303 J304 <*> <*> <*> <*> ).
+523	524	55	BGLMaster has been started: ./BGLMaster --consoleip 127.0.0.1 --consoleport 32035 --configfile bglmaster.init --autorestart y
+524	525	5558	Found invalid node ecid in processor card slot <*> ecid 0000000000000000000000000000
+525	526	171	Node card status: ALERT 0, ALERT 1, ALERT 2, ALERT 3 is (are) active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD is asserted. PGOOD error latch is clear. MPGOOD is OK. MPGOOD error latch is clear. The 2.5 volt rail is OK. The 1.5 volt rail is OK.
+526	527	1	idoproxy exited normally with exit code 0
+527	528	166	Problem communicating with service card, ido chip: <*> java.io.IOException: Could not find EthernetSwitch on port:address 1:136
+528	529	232	Bad cable going into LinkCard <*> Jtag <*> Port <*> - <*> bad wires
+529	530	354	Missing reverse cable: Cable <*> <*> F <*> --> <*> <*> C <*> is present BUT the reverse cable <*> <*> F <*> --> <*> <*> C <*> is missing
+530	531	720	Error: unable to mount filesystem
+531	532	2665	Lustre mount FAILED : <*> : block_id : location
+532	533	84168	idoproxydb hit ASSERT condition: ASSERT expression=0 Source file=idotransportmgr.cpp Source line=1043 Function=int IdoTransportMgr::SendPacket(IdoUdpMgr*, BglCtlPavTrace*)
+533	534	4	Target=ido://FF:F2:9F:16:E6:04:00:0D:60:E9:19:FB/JTAG/0 Message=JtagId All all zeros, power good may be low
+534	535	1504	Microloader Assertion
+535	536	8	VALIDATE_LOAD_IMAGE_CRC_IN_DRAM
+536	537	11	0:00003000 1:00088850 2:1eeeeeee <*>
+537	538	8	4:ffff45dc <*> 6:0002a828 7:00030000
+538	539	11	<*> 9:00070000 10:000000e0 11:0008885c
+539	540	11	28:ffffc0c8 <*> <*> 31:000894a8
+540	541	2	Problem communicating with service card, ido chip: <*> java.lang.IllegalStateException: while executing CONTROL Operation caught java.lang.RuntimeException: Communication error: (DirectIDo for com.ibm.ido.DirectIDo object <*> with image version 9 and card type 2] is in state = COMMUNICATION_ERROR, sequenceNumberIsOk = false, ExpectedSequenceNumber = <*> Reply Sequence Number = <*> timedOut = true, retries = 200, timeout = 1000, Expected Op Command = 2, Actual Op Reply = <*> Expected Sync Command = 8, Actual Sync Reply = <*>
+541	542	168	Missing reverse cable: Cable <*> 4 E (J13) --> <*> 4 D (J15) is present BUT the reverse cable <*> 1 E (J05) --> <*> 1 D (J07) is missing
+542	543	2	idoproxydb hit ASSERT condition: ASSERT expression=!(nMsgLen > 0x10000) Source file=idomarshalerio.cpp Source line=1929 Function=int IdoMarshalerRecvBuffer::ReadBlock(IdoMsg::IdoMsgHdr*&)
+543	544	1	idoproxydb hit ASSERT condition: ASSERT expression=!(RecvMsgHdr.ulLen > 0x10000) Source file=idomarshalerio.cpp Source line=387 Function=virtual int IdoMarshalerIo::RunRecv()
+544	545	158	MidplaneSwitchController::receiveTrain() iap failed: <*> <*> ec000000
+545	546	214	rts tree/torus link training failed: wanted: <*> C X+ X- Y+ Y- Z+ Z- got: <*> C <*> <*> <*> <*> <*>
+546	547	18	rts tree/torus link training failed: wanted: C X+ X- Y+ Y- Z+ Z- got: C <*> <*> <*> <*>
+547	548	171	rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A <*> <*> <*> <*> <*> <*> <*>
+548	549	82	rts tree/torus link training failed: wanted: <*> C X+ X- Y+ Y- Z+ Z- got: <*> C <*> <*> <*> <*>
+549	550	54	rts tree/torus link training failed: wanted: C X+ X- Y+ Y- Z+ Z- got: C <*> <*> <*> <*> <*>
+550	551	46	rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: <*> <*> <*> <*> <*> <*> <*>
+551	552	8	rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: <*> <*> <*> <*> <*> <*>
+552	553	2	rts tree/torus link training failed: wanted: C X+ X- Y+ Y- Z+ Z- got: C X+ Y- Z-
+553	554	10	rts tree/torus link training failed: wanted: <*> C X+ X- Y+ Y- Z+ Z- got: <*> C <*> <*> <*>
+554	555	115	ddr: Unable to steer rank=0, <*> - rank is already steering symbol <*> Due to multiple symbols being over the correctable error threshold, consider replacing the card
+555	556	2	4:000210f8 5:00021264 <*> 7:000c8550
+556	557	2	24:000c2d80 25:000d0000 26:00000000 27:00055950
+557	558	2	28:00000000 29:00070000 30:000c94a8 31:00000001
+558	559	2	lr:0000a2d0 cr:40004024 xer:20000002 <*>
+559	560	3	<*> 1:1fea9d90 2:1eeeeeee <*>
+560	561	1	4:167f5ff0 5:13ec5b80 6:17c63000 7:00001200
+561	562	1	8:17c63c00 9:00009c00 10:13ecf780 11:00001380
+562	563	3	12:00002280 13:1eeeeeee 14:00000018 15:00000016
+563	564	1	16:17c64550 17:167f7260 18:13ecf870 19:13ecf770
+564	565	2	<*> 21:00000010 22:00000180 <*>
+565	566	2	24:00000003 <*> <*> 27:00000200
+566	567	2	28:00000060 29:00000120 <*> 31:00000001
+567	568	2	<*> cr:84084242 xer:00000002 <*>
+568	569	4	ciodb exited abnormally due to signal: Aborted
+569	570	24864	ciod: Error loading <*> invalid or missing program image, Permission denied
+570	571	46087	ciod: generated <*> core files for program <*>
+571	572	13467	rts: kernel terminated for reason <*>
+572	573	619	rts: bad message header: cpu <*> invalid <*> <*> <*> <*> <*> PSR1=00000000 <*> PIXF=00000007
+573	574	114	rts: bad message header: packet index <*> greater than max 366 <*> <*> <*> <*> <*> PSR1=00000000 <*> PIXF=00000007
+574	575	238	rts: bad message header: index 0 greater than total 0 <*> <*> 00000000 00000000) <*> PSR1=00000000 <*> PIXF=00000007
+575	576	1146	rts: bad message header: expecting type <*> instead of type <*> <*> <*> <*> 00000000) <*> PSR1=00000000 <*> PIXF=00000007
+576	577	16	kernel panic
+577	578	1	external input interrupt (unit=0x05 bit=0x06): 1M tree receiver 2 in resynch mode
+578	579	52	mmcs_db_server has been started: ./mmcs_db_server --useDatabase BGL --dbproperties serverdb.properties --iolog /bgl/BlueLight/logs/BGL --reconnect-blocks all --shutdown-timeout <*>
+579	580	3	<*> 5:33333300 <*> 7:00030000
+580	581	1	0:00158e00 1:0feea1a0 2:1eeeeeee 3:00e4bc60
+581	582	2	<*> 5:00000000 6:00000010 <*>
+582	583	1	8:00000000 9:00000100 10:b1140400 11:00000060
+583	584	1	12:b1140400 13:1eeeeeee 14:00000030 15:00000002
+584	585	1	24:00000000 25:00220aa0 26:00004c42 27:0feea1b0
+585	586	1	28:00220400 29:00220480 30:00000010 31:00220450
+586	587	166498	iar <*> dear <*>
+587	588	52	<*> IpAddress(0.0.0.0) Status(A)
+588	589	2670	NFS Mount failed on <*> slept <*> seconds, retrying <*>
+589	590	544	CHECK_INITIAL_GLOBAL_INTERRUPT_VALUES
+590	591	26426	Lustre mount FAILED : <*> : point /p/gb1
+591	592	2	mmcs_db_server has been started: ./mmcs_db_server --useDatabase BGL --dbproperties serverdb.properties --iolog /bgl/BlueLight/logs/BGL --reconnect-blocks all --no-reconnect-blocks
+592	593	1	4:18707ff0 5:10105280 6:1b3ac800 7:00002100
+593	594	1	8:1b3ac800 9:00010800 10:10115a80 11:00002100
+594	595	1	16:1b3acb30 17:18709e10 18:10115c70 19:10115b70
+595	596	1	0:0000e208 1:1feaa590 2:1eeeeeee 3:001f9280
+596	597	1	4:0021d210 5:1feaa59c 6:1feaa5a0 7:1feaa5a4
+597	598	1	8:1feaa5a4 9:0000000d 10:00000000 11:000008d8
+598	599	2	20:ffffffff 21:40000000 <*> 23:0feea440
+599	600	1	24:00000007 25:00000002 26:000008d9 27:00000000
+600	601	1	28:001f9c00 29:00023600 30:001f9280 31:0021d200
+601	602	3	EndServiceAction <*> was performed upon <*> by <*>
+602	603	8	4:00021328 5:00021494 6:000000b8 <*>
+603	604	11	<*> <*> 30:00089cd0 31:000894a8
+604	605	8	lr:0000a4c0 <*> xer:20000002 <*>
+605	606	3	0:0000001c <*> 2:1eeeeeee 3:00000060
+606	607	3	4:00000040 <*> 6:00000010 <*>
+607	608	3	8:000000c0 9:00000080 10:00000020 11:000000a0
+608	609	2	20:00000000 21:40000000 <*> <*>
+609	610	1	24:00000001 25:001ea6fc 26:0feea380 27:00212cd0
+610	611	1	28:0081a2f0 29:00000000 30:0feea380 31:009ec660
+611	612	1	lr:0014b240 cr:480042e4 xer:00000002 ctr:001658c0
+612	613	1079	Ido chip status changed: <*> <*> <*> <*> status=M <*> Sep <*> <*> PDT 2005
+613	614	2	<*> 5:00000001 <*> 7:ff00ff00
+614	615	2	<*> <*> 10:00000001 11:00000002
+615	616	2	24:00000000 <*> <*> 27:00000001
+616	617	2	<*> 29:00010000 <*> 31:88000000
+617	618	1	lr:001283a0 cr:80000442 xer:00000002 ctr:0000fe31
+618	619	1	16:00000000 17:00016937 18:ffffffff 19:0feea7a0
+619	620	1	20:0111ba70 21:0101ba60 22:00100000 23:0feea350
+620	621	1	28:00210df0 29:00000000 30:0feea390 31:0111ef00
+621	622	1	lr:0014b0fc cr:480022e4 xer:00000002 ctr:00165860
+622	623	1	4:00000000 5:001aa4cc 6:000003be 7:00000003
+623	624	1	8:001aa524 9:00000000 10:00000800 11:00000003
+624	625	1	12:880024e2 13:1eeeeeee 14:001b0000 15:001b0000
+625	626	1	16:001b0000 17:001b0000 18:001b0000 19:008ddc70
+626	627	1	20:00b5fd60 21:001ecccc 22:00000800 23:0091e170
+627	628	1	24:4c00010d 25:4c00010d 26:0089dc60 27:00010000
+628	629	1	28:84000000 29:00000561 30:480224e8 31:00000000
+629	630	1	lr:00107b9c cr:880224e4 xer:20000002 ctr:0013c18c
+630	631	1	external input interrupt (unit=0x03 bit=0x01): tree header with no target waiting
+631	632	1	0:08fb85d0 1:0feea620 2:1eeeeeee 3:00001620
+632	633	1	4:000007a8 5:0903ce20 6:000084ae 7:00008486
+633	634	2	<*> 9:ffffffff 10:00000000 11:00000000
+634	635	1	16:000018e3 17:000000f5 18:000002c4 19:001f7a58
+635	636	1	20:001f7a4c 21:00084840 22:002570b0 23:00008484
+636	637	3	24:00000000 25:00000008 <*> <*>
+637	638	1	28:089af7b0 29:0026e740 30:00997ee0 31:00997e70
+638	639	2	<*> <*> 2:1eeeeeee 3:00000004
+639	640	1	8:002349c0 9:00230000 10:00236000 11:00236a50
+640	641	1	16:090337e8 17:09036418 18:0971de18 19:0971e638
+641	642	1	20:0971cdf8 21:000000f4 22:58000003 23:00000080
+642	643	1	24:00293808 25:002cf5e0 26:0030b3b8 27:00274fb0
+643	644	1	28:00270000 29:00272b10 30:008c7560 31:001fd2f8
+644	645	1	lr:0013dd88 cr:84444422 xer:20000002 ctr:001bf7fc
+645	646	1	12:28082202 13:1eeeeeee 14:00000020 15:002b09e0
+646	647	1	16:00000bb8 17:00000bb8 18:002b09b0 19:094c4df0
+647	648	1	20:1feaa680 21:1feaa748 22:094c4de8 23:0022a210
+648	649	1	lr:001280b0 cr:80002442 xer:00000002 ctr:0000fdc2
+649	650	1	power module status fault detected on node card. status registers are: 0/0/1/1
+650	651	1	0:000000a0 1:0feea250 2:1eeeeeee 3:00000020
+651	652	1	4:00000000 5:00b5d6c0 6:00000010 7:00b5d6a0
+652	653	1	8:00000080 9:00000040 10:fff9cf14 11:00000060
+653	654	1	24:00000000 25:0feea3c0 26:00000002 27:00212b50
+654	655	1	28:00211a50 29:00000000 30:0feea3c0 31:00b5d6b0
+655	656	4	24:000c2d90 <*> 26:fffffff4 27:00055950
+656	657	4	28:000c8818 29:00070000 30:000c9cd0 31:000c94a8
+657	658	1	4:18429ff0 5:0c287f40 6:1a3a4000 7:00001800
+658	659	1	8:1a3a4c00 9:0000cc00 10:0c294b40 11:00001980
+659	660	1	16:1a3a4f10 17:1842a5d0 18:0c294c30 19:0c294b30
+660	661	1	0:0036d808 1:0fee8af0 2:1eeeeeee 3:006c20d0
+661	662	1	4:00007ef4 5:b1144000 6:0ae73210 7:0947d370
+662	663	1	8:0af7d898 9:001fbd00 10:0ae73210 11:00000000
+663	664	2	<*> 13:1eeeeeee <*> 15:00000065
+664	665	1	16:094fd380 17:0947d370 18:b1144000 19:00013444
+665	666	1	20:0adf3200 21:0917d310 22:091fd320 23:0fee8c80
+666	667	1	28:00000000 29:09faec80 30:0001fbd0 31:09faecd0
+667	668	1	lr:0036d808 cr:48424248 xer:00000002 ctr:0036d05c
+668	669	1	0:00174114 1:0fee9320 2:1eeeeeee 3:0fee93a0
+669	670	1	4:01a86cd4 5:000000af 6:0fee93b0 7:01a86cdc
+670	671	1	8:00000014 9:000002c4 10:00000114 11:00102d20
+671	672	1	20:00020000 21:00000000 22:00000002 23:006bf5b8
+672	673	1	24:00001a3b 25:0000000b 26:00000000 27:00000000
+673	674	1	28:00005651 29:0fee97f8 30:0fee94f0 31:074ac9e4
+674	675	1	lr:00174114 cr:84004244 xer:00000002 ctr:00102d20
+675	676	1	0:800006a7 1:0feea300 2:1eeeeeee 3:0bdfa920
+676	677	1	4:0bde3578 5:0001b588 6:00003540 7:800006a7
+677	678	1	8:00000001 9:0bde0038 10:03a92320 11:03a92f70
+678	679	1	16:0422afa0 17:03e5efa0 18:03a92fa0 19:00000006
+679	680	1	20:00000001 21:00000015 22:039f2328 23:039f2324
+680	681	1	24:0bdf73e0 25:089ed1fc 26:00228ed0 27:00000008
+681	682	1	28:00000006 29:00000004 30:00000001 31:039f2320
+682	683	1	0:00010500 1:0feea460 2:1eeeeeee 3:0feea488
+683	684	1	4:0feea490 5:0feea498 6:00400000 7:09a0ef90
+684	685	2	<*> 9:00000000 10:00000000 <*>
+685	686	1	12:00000053 13:1eeeeeee 14:09a35090 15:000015c0
+686	687	1	16:00000570 17:097c6f64 18:00000024 19:00000024
+687	688	1	20:097c6b08 21:00000009 22:097a4ad0 23:00000004
+688	689	1	24:097c6b0c 25:00000001 26:00000117 27:00000000
+689	690	1	28:017ffcd0 29:00257080 30:017ffc60 31:00f83ea0
+690	691	2	<*> <*> xer:20000002 ctr:00113b58
+691	692	1	0:001470b8 1:0fea03b0 2:1eeeeeee 3:05cdb3e0
+692	693	1	4:01cdb4e0 5:01cdadc0 6:0a013960 7:05cdb3d0
+693	694	1	8:05ce2cd0 9:00000000 10:0033ba1c 11:0014704c
+694	695	1	12:0fea04c8 13:1eeeeeee 14:05cdb550 15:01cdb5c0
+695	696	1	16:0fea04f0 17:ffffff50 18:00000010 19:00000000
+696	697	1	20:00000040 21:0fee0710 22:0fea8708 23:00005f00
+697	698	1	24:0fee06fc 25:01cdb4e0 26:05cdb3e0 27:01cdadc0
+698	699	1	28:0fea0680 29:0a013cc0 30:0a013940 31:09d31300
+699	700	1	lr:001470d4 cr:42404822 xer:20000002 ctr:0014704c
+700	701	1	0:00000008 1:0feea530 2:1eeeeeee 3:0feea58c
+701	702	1	4:09baae88 5:0000015e 6:01803f98 7:4c00080b
+702	703	1	8:00000000 9:0a5b2910 10:0feea610 11:0000000c
+703	704	1	12:80404824 13:1eeeeeee 14:0feea610 15:0017b3a0
+704	705	1	16:0017b5e8 17:0017b030 18:0017afcc 19:0feea640
+705	706	1	20:00000000 21:000020d0 22:00000008 23:00000003
+706	707	1	24:01803f98 25:0a4bac80 26:00000008 27:00000002
+707	708	1	28:0feea610 29:00000003 30:0000015e 31:0000015e
+708	709	1	lr:0017df64 cr:40402824 xer:20000002 ctr:000000d6
+709	710	4	0:00000010 <*> 2:1eeeeeee 3:00000050
+710	711	2	4:ffffffe0 <*> <*> 7:00000018
+711	712	1	12:010afb78 13:1eeeeeee 14:00000661 15:0fee1444
+712	713	1	16:000000a9 17:000000de 18:000000df 19:0fea0710
+713	714	1	20:00000068 21:0fee0710 22:0900c3f0 23:00fdcff0
+714	715	1	24:0153e2f0 25:0033b2a0 26:010afa30 27:090a1df0
+715	716	3	<*> <*> 30:00000008 31:00378d10
+716	717	4	<*> <*> xer:20000002 ctr:00148f9c
+717	718	1	0:00002fff 1:1fea89f0 2:1eeeeeee 3:0851f718
+718	719	1	4:01321ca8 5:00000078 6:00000004 7:00000080
+719	720	1	8:00000000 9:000017f8 10:0131f690 11:00000014
+720	721	1	12:000025f8 13:1eeeeeee 14:05b1f6a0 15:02a00078
+721	722	1	16:0028e750 17:1fea9d00 18:00c80230 19:00180000
+722	723	1	20:00000030 21:1fea9bfc 22:00000080 23:00001800
+723	724	1	24:00000000 25:fffffff8 26:00000080 27:00003000
+724	725	1	28:00312c00 29:00000010 30:1fea9bd4 31:1fea9c40
+725	726	1	lr:00132230 cr:44202424 xer:20000002 ctr:00000003
+726	727	1	4:00000000 5:01306b40 6:0906e590 7:0fea0550
+727	728	1	12:01306c00 13:1eeeeeee 14:00002bdb 15:0fee119c
+728	729	1	16:00000087 17:0000009f 18:000000a0 19:0fea0710
+729	730	1	20:00000124 21:0fee0710 22:09047070 23:011e1bf0
+730	731	1	24:01505b70 25:0033b2a0 26:01306a70 27:09084df0
+731	732	1	0:00002e67 1:0feea5b0 2:1eeeeeee 3:09f940d0
+732	733	1	4:00001a90 5:0002e670 6:0000020c 7:08e78ea0
+733	734	1	16:000000dc 17:08ea7660 18:000006a1 19:00000024
+734	735	1	20:00000024 21:00000009 22:00dfc898 23:08e7c7f0
+735	736	1	24:0feea5f7 25:00003950 26:002570b0 27:00000083
+736	737	1	28:00000000 29:00d842b0 30:00ddab50 31:0026e740
+737	738	1	12:48402842 13:1eeeeeee 14:0000eb2c 15:001f6858
+738	739	1	16:0feea9fc 17:001f6854 18:001f6850 19:0feea9b8
+739	740	1	20:001f684c 21:00000003 22:0feea9fc 23:001f65d8
+740	741	2	0:00378c80 1:0fea0570 2:1eeeeeee <*>
+741	742	1	4:00378d18 5:014a87f8 6:09048d10 7:00000005
+742	743	1	8:014a8a58 9:014a8990 10:014a88c8 11:0180e4a0
+743	744	1	12:001fdc08 13:1eeeeeee 14:000167b5 15:0fee0a44
+744	745	1	16:00000029 17:00000031 18:00000032 19:0fea0710
+745	746	1	20:000002a6 21:0fee0710 22:08f6a570 23:014a7df0
+746	747	1	24:0180c6f0 25:0033b2a0 26:0180e430 27:09048e30
+747	748	1	28:014a87b0 29:08f6a570 30:08f806f0 31:09048cf0
+748	749	1	4:00378cc8 5:011e9428 6:09094510 7:00000003
+749	750	1	8:011e9688 9:011e95c0 10:011e94f8 11:00148f9c
+750	751	1	12:011e88c0 13:1eeeeeee 14:00019cfe 15:0fee0f1c
+751	752	1	16:00000067 17:000000bd 18:000000be 19:0fea0710
+752	753	1	20:00000151 21:0fee0710 22:09058630 23:011e80b0
+753	754	1	24:014f4730 25:0033b2a0 26:0127ef70 27:090945f0
+754	755	1	28:011e9430 29:09058630 30:09088df0 31:090944f0
+755	756	1	12:0134d370 13:1eeeeeee 14:00003c8a 15:0fee0a30
+756	757	1	16:00000028 17:000000e4 18:000000e5 19:0fea0710
+757	758	1	20:00000052 21:0fee0710 22:ffffffff 23:0134d230
+758	759	1	24:00f9c330 25:0033b2a0 26:00f9a930 27:09066b70
+759	760	1	pro
+760	761	1	program
+761	762	1	4:00000003 5:000c8590 6:000c8580 7:000c9478
+762	763	1	8:000c9478 9:000002f0 10:000d0000 11:000d0078
+763	764	1	12:00000000 13:00000000 14:00000000 15:00000000
+764	765	1	24:000c87b0 25:00000006 26:000c65b0 27:000c9cd0
+765	766	3	<*> 29:00000000 30:00000000 <*>
+766	767	1	lr:0000ebe4 cr:20000000 xer:20000002 ctr:00009ae0
+767	768	1	24:1fefff50 25:00000028 26:1fefff70 27:004ad960
+768	769	1	28:30008760 29:00000000 30:1fefff70 31:10c4d4a0
+769	770	1	lr:00226870 cr:40000022 xer:20000002 ctr:0022eaa0
+770	771	7	4:00021108 5:00021274 6:000000b8 <*>
+771	772	1	20:00000010 21:00000000 22:00000000 23:00729340
+772	773	7	lr:0000a2f0 <*> xer:20000002 <*>
+773	774	1	0x74000000 0x4cc63182
+774	775	1	0x48000dd1 0x83a10014
+775	776	1	0x80010024 0x38210020
+776	777	1	4:00000001 5:002582cc 6:00000000 7:00089464
+777	778	1	8:00089464 9:0002014e 10:00090000 11:00090064
+778	779	2	24:00000000 25:00000000 <*> <*>
+779	780	1	lr:0001e620 cr:200044e2 xer:00000002 ctr:002582cc
+780	781	1	0:000196bd 1:0fea05f0 2:1eeeeeee 3:09088f00
+781	782	1	4:00000000 5:09052a80 6:09092f40 7:0033c9a0
+782	783	1	4:09328910 5:0000001c 6:09328948 7:00000020
+783	784	1	8:ffffffc0 9:ffffffe0 10:00017929 11:00000000
+784	785	1	12:010afa50 13:1eeeeeee 14:0000bf5c 15:0fee17b8
+785	786	1	12:01007dd0 13:1eeeeeee 14:0000beca 15:0fee1394
+786	787	1	16:000000d6 17:000000e9 18:000000ea 19:0fea0700
+787	788	1	16:000000a2 17:000000a2 18:000000a3 19:0fea0700
+788	789	1	20:000000bc 21:0fee0700 22:09052a80 23:010af8c0
+789	790	1	20:00000082 21:0fee0700 22:0fea86f8 23:000011f0
+790	791	1	24:013f3340 25:0033c9a0 26:bff341a9 27:09092f40
+791	792	1	24:0fee06ec 25:0000003f 26:00270000 27:00e5d280
+792	793	1	28:010b1600 29:09052a80 30:09088f00 31:000865b0
+793	794	1	28:00270000 29:0026f530 30:002735f8 31:000c65b0
+794	795	1	lr:00142020 cr:86404828 xer:20000002 ctr:00149f64
+795	796	1	16:0feeaa04 17:001f7834 18:008c30e0 19:00000000
+796	797	1	20:001f7926 21:00887540 22:008868a0 23:4c000405
+797	798	1	16:0a92fef8 17:0a9362e8 18:0eac76d8 19:0eac2888
+798	799	1	20:0eaca548 21:000003e2 22:0eac8640 23:0eac0980
+799	800	1	symbol................13
+800	801	1	mask..................0x04
+801	802	1	12:44804242 13:1eeeeeee 14:00000840 15:000007e0
+802	803	1	16:02e039ac 17:00004200 18:002d6690 19:00000000
+803	804	1	20:000007e0 21:03636b88 22:00000865 23:0fee9250
+804	805	2	<*> 1:0fee8a20 2:1eeeeeee <*>
+805	806	1	4:00b7d6a0 5:00bb24e0 6:00b476a0 7:00bb24e0
+806	807	1	8:00ba16e0 9:017939c0 10:0160b2c0 11:0178f7c0
+807	808	1	12:017873c0 13:1eeeeeee 14:00000001 15:00018c00
+808	809	1	16:00000060 17:00b7e6c0 18:00bb3500 19:fffffff0
+809	810	2	20:ffffffe0 21:ffffffd0 22:00000060 23:00000050
+810	811	2	24:00000040 25:00000030 26:00000020 27:00000010
+811	812	1	28:00bb36e0 29:0178b5c0 30:017831c0 31:0177efc0
+812	813	1	lr:0020c788 cr:42282224 xer:00000002 ctr:00000005
+813	814	1	Error getting detailed hw info for node, caught java.io.IOException: Problems with the chip, clear all resets
+814	815	35	Error getting detailed hw info for node, caught java.io.IOException: Problems with the chip, could not <*> <*> <*>
+815	816	227	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. The 2.5 volt rail is OK. The 1.5 volt rail is OK.
+816	817	49	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. THE 2.5 VOLT RAIL IS NOT OK. THE 1.5 VOLT RAIL IS NOT OK.
+817	818	3	Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. The 2.5 volt rail is OK. THE 1.5 VOLT RAIL IS NOT OK.
+818	819	1	12:300036e0 13:1eeeeeee 14:00000002 15:00807c04
+819	820	1	16:00807c00 17:00807c08 18:00000010 19:fffffffc
+820	821	1	20:010fd5bc 21:40000000 22:1fe888d0 23:1fe888c0
+821	822	1	lr:0000f588 cr:84002444 xer:00000002 ctr:000003d5
+822	823	1	4:03a48c60 5:03a8db20 6:03a44220 7:03a8db20
+823	824	1	8:03a890e0 9:07a8db20 10:07349400 11:07a60520
+824	825	1	12:07a05920 13:1eeeeeee 14:00000005 15:00110400
+825	826	1	16:00000042 17:00000040 18:00000020 19:fffffff0
+826	827	1	28:03a8e780 29:07a32f20 30:079d8320 31:079aad20
+827	828	5	Error sending packet on tree network, packet at address 00088480 is not aligned
+828	829	13932	data cache <*> parity error detected. attempting to correct
+829	830	1	ddr: redundant bit steering failed, sequencer timeout
+830	831	1	0x93e1004c 0x3be00000
+831	832	1	0x281f003f 0x3d200002
+832	833	1	0x38c97bc8 0x4bfff870
+833	834	1	4:001f7640 5:00300c80 6:00300c90 7:00300d60
+834	835	1	8:00000010 9:00000002 10:00108e70 11:001e0000
+835	836	4	<*> 13:1eeeeeee 14:40000000 15:40000000
+836	837	1	16:00000000 17:000047cc 18:00000000 19:1feaa7f0
+837	838	1	20:011f7f20 21:001f7f00 22:1feaa540 23:1feaa530
+838	839	1	24:00000008 25:021f845c 26:00000000 27:021f8380
+839	840	1	lr:0013bc70 cr:84002044 xer:00000002 ctr:001427e4
+840	841	1	ddrSize == 256*1024*1024 || ddrSize == 512*1024*1024
+841	842	2	rts assertion failed: `personality->version == BGLPERSONALITY_VERSION' in `void start()' at start.cc:131
+842	843	2	<*> 5:00055920 6:00055910 <*>
+843	844	1	8:00015630 9:0004c5a2 10:038f9e01 11:000093ad
+844	845	1	12:000558b0 13:1eeeeeee 14:01d78220 15:000fffc0
+845	846	2	<*> <*> 30:00040000 31:00040230
+846	847	2	<*> <*> xer:20000002 ctr:00009c70
+847	848	1	4:03f2f208 5:03f2ed90 6:03f2f268 7:03f2edf0
+848	849	1	8:04d80980 9:04d80920 10:04d80e00 11:04d80da0
+849	850	1	12:04d80678 13:1eeeeeee 14:03f2ea80 15:03f2e600
+850	851	1	16:000004e8 17:04d80918 18:04d80978 19:04d80d98
+851	852	1	20:04d80df8 21:03f2e900 22:03f2ed20 23:03f2e8a0
+852	853	1	24:03f2ed80 25:00000006 26:03f2ea20 27:00000008
+853	854	1	28:0000000c 29:000000c0 30:03f2e5a0 31:1f7e9dd0
+854	855	1	lr:00125fbc cr:44842484 xer:00000002 ctr:0000000c
+855	856	1	4:00000000 5:01003ec0 6:08f6c860 7:0fea0520
+856	857	1	12:01003f80 13:1eeeeeee 14:00001415 15:0fee09e8
+857	858	1	16:00000026 17:0000008e 18:0000008f 19:0fea06f0
+858	859	1	20:00000040 21:0fee06f0 22:08f6c840 23:00f4eaf0
+859	860	1	24:01003df0 25:003682a0 26:00f71030 27:08f7a800
+860	861	1	28:00f4ddf0 29:08f6c840 30:00000008 31:00f4eb80
+861	862	1	lr:0014aa84 cr:26404842 xer:00000002 ctr:0014a8f4
+862	863	1	0:000000be 1:0bda6f60 2:1eeeeeee 3:0bf0005f
+863	864	1	4:004791c4 5:00520000 6:00e6ee10 7:0061e5b0
+864	865	1	8:000002f8 9:000000be 10:fff5f8f8 11:b1141000
+865	866	1	16:00e6ee10 17:00e6e480 18:00000000 19:00005b46
+866	867	1	20:00e6f630 21:0cd67b50 22:03a182f0 23:000000f0
+867	868	1	24:00000000 25:0bda71a0 26:0cf13630 27:0bda71a8
+868	869	1	28:00e6e8e0 29:00580000 30:000002d0 31:0bda71a0
+869	870	1	lr:00466454 cr:28c44222 xer:00000002 ctr:004791c4
+870	871	1	0:0016b348 1:0fee9f20 2:1eeeeeee 3:009f3360
+871	872	1	8:00000000 9:ffffffff 10:8c000005 11:00000002
+872	873	1	12:0024710c 13:1eeeeeee 14:00000e38 15:00038e00
+873	874	1	16:44000000 17:09593098 18:0a3f0308 19:009c2360
+874	875	1	20:00000001 21:8c000005 22:00000001 23:0feea0a0
+875	876	1	28:00000040 29:0feea0f0 30:00000040 31:08dadf10
+876	877	1	0:003b6ea0 1:0fea0540 2:1eeeeeee 3:010ee8a0
+877	878	1	4:003b6f38 5:00ff1768 6:08ee7e30 7:00000005
+878	879	1	8:00ff19c8 9:00ff1900 10:00ff1838 11:0014a8f4
+879	880	1	12:ffff3b5a 13:1eeeeeee 14:00004b6a 15:0fee0bf0
+880	881	1	16:00000040 17:000000ab 18:000000ac 19:0fea06f0
+881	882	1	20:0000002f 21:0fee06f0 22:08efcd90 23:00ff3120
+882	883	1	24:01103420 25:003682a0 26:010ee8a0 27:08ee7dd0
+883	884	1	28:00ff1720 29:08efcd90 30:08efb550 31:08ee7e10
+884	885	1	lr:0014aa3c cr:46404828 xer:20000002 ctr:0014a8f4
+885	886	1	0:00192a24 1:0fe69fc0 2:1eeeeeee 3:00f88210
+886	887	1	8:00800000 9:00000070 10:003c79c0 11:0b020000
+887	888	1	16:09a6dfe8 17:09bcc138 18:09f0b638 19:09f0d5a8
+888	889	1	20:09f0c498 21:0037b488 22:30000000 23:00000001
+889	890	1	28:003c79b0 29:09786d40 30:00270000 31:0016ae7c
+890	891	1	lr:00192ba8 cr:44404444 xer:20000002 ctr:0001fef0
+891	892	1	L3 major internal error
+892	893	1	4:000099c8 5:00000000 6:00009c70 7:00040000
+893	894	1	8:000099c8 9:00000000 10:00084fc0 11:00084fb0
+894	895	1	12:00084fa0 13:1eeeeeee 14:1f0995a0 15:004c2450
+895	896	1	16:20202020 17:00587ae0 18:00000001 19:00000023
+896	897	1	20:00000090 21:005561a0 22:00100000 23:00000004
+897	898	1	24:005a8a10 25:00085e80 26:00010000 27:00000000
+898	899	1	28:c2a385eb 29:c2a67df3 30:c2a9cc0d 31:c2ad4d2b
+899	900	1	0x93c10028 0x7c7e1b78
+900	901	1	0x746f7275 0x73207265
+901	902	1	0x63656976 0x65722078
+902	903	1	0:00338570 1:0fea0390 2:1eeeeeee 3:027d6c20
+903	904	1	4:00338570 5:01cdf9e0 6:09ff3c70 7:00338560
+904	905	1	8:ffffffc0 9:00000001 10:ffffffff 11:00146df4
+905	906	1	12:002580c0 13:1eeeeeee 14:00036f34 15:0fee0fbc
+906	907	1	16:0fea0390 17:00000115 18:00000010 19:0fea0710
+907	908	1	20:00000070 21:0fee0710 22:09de9dd0 23:027d6c20
+908	909	1	24:01cdf820 25:01cde9e0 26:027d6500 27:00336700
+909	910	1	28:09f913d0 29:09ff3c50 30:09ff3cd0 31:09f91410
+910	911	1	lr:00146ef4 cr:4a404244 xer:20000002 ctr:00146df4
+911	912	1	0:00002a58 1:0fee9ae0 2:1eeeeeee 3:00d58078
+912	913	1	4:8000054b 5:001d7050 6:00d3f6c0 7:001d0000
+913	914	1	8:43300000 9:001d8660 10:7ff310ca 11:001db728
+914	915	2	16:00000004 17:fffffff8 18:00000010 19:00000020
+915	916	2	20:00000008 21:00000028 <*> <*>
+916	917	1	24:00b10758 25:00b10378 26:00b101d0 27:00240000
+917	918	1	28:00b101a0 29:00230000 30:00000004 31:00aa3bd0
+918	919	2	<*> cr:44002842 xer:20000002 <*>
+919	920	1024	Error receiving packet on tree network, expecting type 57 instead of type 3 (softheader=0064588e 8aff0003 00000002 00000000) <*> PSR1=00000000 PRXF=00000002 PIXF=00000007
+920	921	80	ddr: activating redundant bit steering for next allocation: rank=0 <*>
+921	922	1	0:0000001a 1:0fee9b20 2:1eeeeeee 3:0000001b
+922	923	1	4:00aa31f8 5:00000002 6:0000001b 7:00000004
+923	924	1	8:00000002 9:00000003 10:0000001a 11:00126890
+924	925	1	24:00000001 25:00b86730 26:00b86588 27:00240000
+925	926	1	28:00b86558 29:00230000 30:00000001 31:00aa3f70
+926	927	1	lr:0010b414 cr:84002842 xer:20000002 ctr:00126890
+927	928	1	0:3ff00000 1:0fee9af0 2:1eeeeeee 3:3ff00000
+928	929	1	4:00000000 5:3ffd8b18 6:e76566b9 7:3ffd8b18
+929	930	1	8:e76566b9 9:001d8640 10:7ffd8b18 11:001dbc40
+930	931	1	20:00000008 21:00000000 22:fffffff8 23:00000028
+931	932	2	<*> <*> 26:00240000 27:00230000
+932	933	1	28:00000002 29:00fa4710 30:00aa3490 31:00aa3f90
+933	934	1	0:00000cc8 1:1feaa2a0 2:1eeeeeee 3:0000018b
+934	935	1	4:018bcb08 5:018b8b08 6:0150b738 7:018b0b38
+935	936	1	8:018bcb38 9:05755228 10:015011c0 11:0595b4a0
+936	937	1	12:0596b4a0 13:1eeeeeee 14:0598b4a0 15:059841d8
+937	938	1	16:00000000 17:00000001 18:029f78a8 19:05954e60
+938	939	1	20:059e4e60 21:014ecaf8 22:00009c40 23:002d8a78
+939	940	1	24:0556f1f0 25:02fa98ac 26:059d4e60 27:059c2158
+940	941	1	28:059ae8d8 29:0597db98 30:05964e60 31:05984e60
+941	942	1	lr:0011a634 cr:24004428 xer:20000002 ctr:00000184
+942	943	1	0:0b45c0d0 1:0feea600 2:1eeeeeee 3:00004658
+943	944	1	4:00004808 5:0ae672c0 6:0006d240 7:00001b4a
+944	945	1	16:00002349 17:00000901 18:000008cb 19:00220150
+945	946	1	20:00220144 21:001cc130 22:00283360 23:0001cc13
+946	947	1	28:0b252b10 29:0029bdd0 30:00f6b300 31:00f6b290
+947	948	1	0:0000001d 1:0fee9ac0 2:1eeeeeee 3:00aa6e30
+948	949	1	4:00000000 5:0000001c 6:00ea3b20 7:001d0000
+949	950	1	8:43300000 9:001d8680 10:800d2fd0 11:001db450
+950	951	1	12:0fee9b10 13:1eeeeeee 14:00aa3580 15:00000020
+951	952	1	16:00000000 17:00000008 18:fffffff8 19:00aaa200
+952	953	1	28:00000010 29:001d6f20 30:00aa3260 31:00aa3580
+953	954	1	lr:00127374 cr:44402842 xer:20000002 ctr:00127110
+954	955	1	8:00015630 9:00043892 10:014f9ba1 11:000120bd
+955	956	1	lr:0000bd54 cr:48000044 xer:20000002 ctr:00009c80
+956	957	1	8:00241bc0 9:b1140000 10:fff81b00 11:b1140000
+957	958	3	<*> <*> 18:00000000 19:0023ff70
+958	959	2	20:00240190 <*> 22:00005c30 23:0fee9770
+959	960	1	24:00000001 25:00000000 26:0fee9780 27:0039a570
+960	961	1	28:00399110 29:00000000 30:001758f8 31:0fee9780
+961	962	1	lr:001758f8 cr:24002842 xer:00000002 ctr:0018fc24
+962	963	1	0:0014d50c 1:0fee9a60 2:1eeeeeee 3:00231c68
+963	964	1	8:00000000 9:02000003 10:00000060 11:0000b6ae
+964	965	1	20:00240190 21:01ac5a40 22:00000060 23:00000060
+965	966	1	24:0000b6ac 25:00000000 26:00231c68 27:4c00010d
+966	967	1	28:4c00010d 29:00398530 30:00000000 31:00398530
+967	968	1	4:003b0000 5:003b0000 6:010743f8 7:0fea0520
+968	969	1	8:003b7760 9:003b0000 10:ffffffe8 11:01468290
+969	970	1	12:014681d0 13:1eeeeeee 14:010744c0 15:01468100
+970	971	1	16:003b7740 17:003b7800 18:000000f3 19:00000010
+971	972	1	20:00000008 21:00000008 22:00000028 23:ffffff68
+972	973	1	24:00000008 25:00000008 26:01468040 27:0916aed0
+973	974	1	28:00000010 29:090d22d0 30:0911d3d0 31:0916b110
+974	975	1	lr:0014adec cr:26404244 xer:00000002 ctr:0014ac7c
+975	976	1	0:afffffff 1:0fee9630 2:1eeeeeee 3:b1145000
+976	977	1	4:00398800 5:00398820 6:012c44e0 7:012c4580
+977	978	1	8:00000010 9:000000e0 10:00002b20 11:012c19c0
+978	979	1	24:00000002 25:0039a64c 26:00000008 27:0039a570
+979	980	1	28:0039a65c 29:00425270 30:b1145000 31:003986f0
+980	981	1	lr:0017a538 cr:44002842 xer:00000002 ctr:0017a3dc
+981	-	0	<unseen in training>
