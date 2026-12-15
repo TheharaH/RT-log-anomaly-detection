@@ -144,6 +144,9 @@ if __name__ == '__main__':
     argparser.add_argument('--epochs', type=int, default=epochs, help="Training epochs (paper Section IV-C: 20).")
     argparser.add_argument('--split', default='613', type=str,
                            help="613 = authors' chronological 6:1:3 split; common = LogLLM's seed-42 split (CommonSplit.py).")
+    # ADDED: estimated = PLELog's method (HDBSCAN label estimate, default); true = train on the true labels of all
+    # training sequences instead (a fully supervised variant, not PLELog's semi-supervised method)
+    argparser.add_argument('--train_labels', default='estimated', type=str, help="estimated (PLELog) or true.")
     args, extra_args = argparser.parse_known_args()
 
     dataset = args.dataset
@@ -213,7 +216,16 @@ if __name__ == '__main__':
     label_generator = Probabilistic_Labeling(min_samples=min_samples, min_clust_size=min_cluster_size,
                                              res_file=prob_label_res_file, rand_state_file=rand_state)
 
-    labeled_train = label_generator.auto_label(train, normal_ids)
+    # CHANGED: with --train_labels true, skip the HDBSCAN label estimate and give every training sequence its true
+    # label with full confidence (module/Common.py uses inst.label when inst.predicted is empty; confidence 0 = certain)
+    # original: labeled_train = label_generator.auto_label(train, normal_ids)
+    if args.train_labels == 'true':
+        for inst in train:
+            inst.predicted, inst.confidence = inst.label, 0
+        labeled_train = train
+        print('Training on true labels of all %d training sequences (no label estimation)' % len(train))
+    else:
+        labeled_train = label_generator.auto_label(train, normal_ids)
 
     # Below is used to test if the loaded result match the original clustering result.
     TP, TN, FP, FN = 0, 0, 0, 0
