@@ -16,3 +16,19 @@ logm-master/cpp/
 logm-master/java_bin/
 
 logllm_train_test_splits/
+
+# not needed to build or run the main results (kept out to reduce the project size)
+# source code and documentation of the third-party libraries
+logm-master/java/lib/*-src*
+logm-master/java/lib/*-javadoc*
+logm-master/java/lib/*-sources.jar
+logm-master/java/lib/jamtio-doc.zip
+# block ids, used only by offline_parse.bat (which also needs sorted.log.gz); from the original logm release
+200nodes/nameIndex.txt
+# re-created by offline_bgl.bat
+logm-master/java/results/bgl/pca_model_common_norm3
+logm-master/java/results/bgl/log_bgl_norm3.txt
+# output of the authors' online demo, not used
+demobuild/data/online1/lg/patterns.bin
+# Python cache
+__pycache__/
