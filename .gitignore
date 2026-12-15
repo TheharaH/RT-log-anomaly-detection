@@ -6,7 +6,13 @@ logm-master/java/results/**/detection_*.txt
 
 # too big for GitHub (>100 MB)
 demobuild/data/online1/lg/sorted.log.gz
+# LogLLM's HDFS split with full log text (train.csv 885 MB, test.csv 221 MB)
+logllm_train_test_splits/*.csv
+# LogHub BGL log and the split / matrices made from it (bgl/ scripts)
+bgl_data/
 
 # parts of the original repo the replication doesn't use
 logm-master/cpp/
 logm-master/java_bin/
+
+logllm_train_test_splits/

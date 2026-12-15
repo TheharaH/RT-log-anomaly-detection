@@ -1,0 +1,12 @@
+lines read: 4747963; lines kept (format matched): 4713493; dropped: 34470
+structured rows read back: 4713493
+train:
+max session length: 100; mean session length: 99.99984088257133
+number of anomalous sessions: 4009; number of normal sessions: 33699; number of total sessions: 37708
+
+test:
+max session length: 100; mean session length: 99.99989392171423
+number of anomalous sessions: 817; number of normal sessions: 8610; number of total sessions: 9427
+
+paper Table I: train 37,708 windows / 4,009 anomalous; test 9,427 / 817
+time: 265 s

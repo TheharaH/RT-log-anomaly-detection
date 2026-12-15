@@ -1,0 +1,32 @@
+=== PCA (SOSP'09) on the common HDFS split, normalization=3 (paper TF-IDF) ===
+training matrix : data\offline\common\hdfs_matrix_train.txt
+test matrix     : data\offline\common\hdfs_matrix_test.txt
+k (principal components, 95% of variance) = 5
+Q_alpha (threshold, alpha = 0.001)         = 0.119379
+test blocks scored = 115013
+
+TP = 3434   FP = 345   TN = 111215   FN = 19
+precision = 0.9087   recall = 0.9945   F1 = 0.9497
+
+training time  = 3.5 s (PCA fit on the training matrix)
+detection time = 1.1 s (all test blocks)
+hardware       = Windows 11, 8 cores, Java 21.0.2, max heap 6144 MB
+
+Test anomalies by category (authors' categories, paper Table 7 layout)
+Anomaly description                                  Actual   Detected
+Namenode not updated after deleting block               882        882
+Write exception client give up                          669        669
+Write failed at beginning                               629        629
+Replica immediately deleted                             572        569
+Received block that does not belong to any file         238        236
+Redundant addStoredBlock                                204        204
+Delete a block that no longer exists on data node       130        116
+Empty packet for block                                  106        106
+Receive block exception                                   0          0
+Replication Monitor timedout                              6          6
+Other anomalies                                          17         17
+
+False positive description                              Count
+Normal background migration                               268
+Multiple replica (for task / job desc files)               76
+Unknown reason                                              1

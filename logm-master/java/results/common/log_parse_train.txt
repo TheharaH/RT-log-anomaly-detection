@@ -1,0 +1,11 @@
+template id -> column: {278=19, 184=6, 183=5, 370=24, 276=18, 368=23, 179=4, 177=3, 176=2, 457=28, 222=16, 221=15, 220=14, 219=13, 217=12, 215=11, 213=10, 165=1, 212=9, 211=9, 162=0, 253=17, 206=9, 346=22, 389=27, 388=26, 200=10, 387=25, 340=21, 199=9, 198=8, 196=7, 283=20}
+message types (columns) = 29
+sessions=50000 messages=971026 failed=1 (93 s)
+sessions=100000 messages=1943033 failed=3 (183 s)
+sessions=150000 messages=2915039 failed=3 (273 s)
+sessions=200000 messages=3887079 failed=5 (363 s)
+sessions=250000 messages=4859426 failed=9 (454 s)
+sessions=300000 messages=5831786 failed=11 (547 s)
+sessions=350000 messages=6804005 failed=13 (641 s)
+sessions=400000 messages=7774930 failed=17 (734 s)
+sessions=450000 messages=8746691 failed=18 (826 s)

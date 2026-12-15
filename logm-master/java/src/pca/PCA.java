@@ -41,6 +41,11 @@ public class PCA {
 	public PCA(String filename) throws Exception {
 		readFile(filename);
 	}
+
+	// ADDED (common HDFS evaluation): read-only access for the report of offline.RunPCACommon
+	public int getNumPC() { return numpc; }
+	public double getThreshold() { return threshold; }
+	public int getNormalizationMethod() { return normalization_method; }
 	
 	public void writeFile(String filename) throws IOException{
 		ObjectOutputStream dataout = new ObjectOutputStream(new FileOutputStream(filename) );

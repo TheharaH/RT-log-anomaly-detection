@@ -164,11 +164,36 @@ public class PCATrain {
 		//MatrixUtils.prettyPrint(covmat);
 		
 		// eigen decomposition
-		EVD evd = EVD.factorize(covmat);
-		double[] ev = evd.getRealEigenvalues();
-		//System.err.println("evd done..");
-		//MatrixUtils.prettyPrint(ev);
-		Matrix evs =evd.getLeftEigenvectors();
+		double[] ev = null;
+		Matrix evs = null;
+		try {
+			EVD evd = EVD.factorize(covmat);
+			ev = evd.getRealEigenvalues();
+			//System.err.println("evd done..");
+			//MatrixUtils.prettyPrint(ev);
+			evs =evd.getLeftEigenvectors();
+		} catch (NotConvergedException e) {
+			System.err.println("general EVD did not converge");
+		}
+		// ADDED (common evaluation, BGL): the code below takes the first k eigenvalues as
+		// the largest, which the general EVD does not guarantee. It holds for the HDFS
+		// matrices (29 columns), so that path is unchanged. If the general EVD fails or
+		// returns eigenvalues out of order (BGL: ~1,000 columns), the covariance matrix,
+		// which is symmetric, is decomposed with the symmetric solver, sorted largest first.
+		if (ev == null || !isDescending(ev)) {
+			System.err.println("using symmetric EVD, eigenvalues sorted largest first");
+			no.uib.cipr.matrix.SymmDenseEVD sevd = no.uib.cipr.matrix.SymmDenseEVD.factorize(covmat);
+			double[] asc = sevd.getEigenvalues();          // ascending
+			Matrix vecs = sevd.getEigenvectors();
+			ev = new double[N];
+			evs = new DenseMatrix(N, N);
+			for (int j = 0; j < N; j++) {
+				int src = N - 1 - j;
+				ev[j] = asc[src];
+				for (int r = 0; r < N; r++)
+					evs.set(r, j, vecs.get(r, src));
+			}
+		}
 		
 		// threshold and number of PC
 		int numpc = selectNumPC(ev, dominate_space);
@@ -207,6 +232,14 @@ public class PCATrain {
 		return pca;
 	}
 	
+	// ADDED (common evaluation, BGL): see the eigen decomposition in Train()
+	static boolean isDescending(double[] v) {
+		for (int i = 1; i < v.length; i++)
+			if (v[i] > v[i - 1])
+				return false;
+		return true;
+	}
+
 	public static int selectNumPC(double [] eigenvalues, double fraction) {
 		double threshold_energy = fraction*MatrixUtils.sum(eigenvalues);
 		double selected_energy = eigenvalues[0];
