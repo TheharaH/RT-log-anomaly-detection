@@ -22,6 +22,19 @@ PLELog is replicated. Our best-on-validation model reaches F1 .972 against .957 
 - We use current Python, PyTorch, scikit-learn and hdbscan, not the paper's versions (Python 3.8, PyTorch 1.5.1, hdbscan 0.8.26). The clustering result changes slightly with the version.
 - The paper does not say whether Table I uses the best-on-validation or the last-epoch model. The two differ by .022 F1 in our run (.972 against .950), and the paper's .957 lies between them.
 
+## Files in this folder
+
+| File | What it is |
+|---|---|
+| `results-vs-paper.csv` | the result table above (P, R, F1, TP, FP, FN, TN) |
+| `test-predictions-2.csv` | one line per test block for the best-on-validation model: block id, true label, predicted label, anomaly probability (no header) |
+| `test-predictions-1.csv` | the same for the last-epoch model |
+| `models/` | the two trained GRU models (best on validation, last epoch) |
+| `code-changes.diff` | every change we made to the authors' code |
+| `run-paper-settings.log` | full log of the Kaggle run (parsing, clustering, each epoch, test) |
+
+Not included because they are large and the notebook rebuilds them from the public data: the trained Drain parser and template vectors (149 MB), the train/validation/test block ids (43 MB) and the estimated training labels (12 MB).
+
 ## Reference
 
 Yang, L., Chen, J., Wang, Z., Wang, W., Jiang, J., Dong, X. and Zhang, W. (2021) 'Semi-supervised log-based anomaly detection via probabilistic label estimation', in *Proceedings of the 43rd IEEE/ACM International Conference on Software Engineering (ICSE)*, pp. 1448-1460.
