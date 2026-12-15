@@ -1,0 +1,16 @@
+{
+  "g": 9,
+  "tp": 16695,
+  "fp": 2513,
+  "fn": 143,
+  "tn": 550853,
+  "precision": 0.8691690962099126,
+  "recall": 0.9915073049055707,
+  "f1": 0.926316373522721,
+  "train_seconds": 4.205179214477539,
+  "test_seconds": 65.17134118080139,
+  "epochs_run": 11,
+  "best_val_epoch": 11,
+  "test_sessions": 570204,
+  "test_abnormal": 16838
+}

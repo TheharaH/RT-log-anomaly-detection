@@ -1,0 +1,270 @@
+2026-12-04 18:20:15,779 INFO {"repo": "deep-loglizer-shipped", "data_dir": "data/hdfs_deeplog", "out": "results/E3_shipped", "tune_normal": 50000, "epoches": 100, "seed": 42, "gpu": 0, "full_normal_limit": 0}
+2026-12-04 18:20:15,792 INFO Cannot load cached feature extractor.
+2026-12-04 18:20:15,796 INFO 16 tempaltes are found.
+2026-12-04 18:20:15,797 INFO Transforming train data.
+2026-12-04 18:20:15,836 INFO 51430 sliding windows generated.
+2026-12-04 18:20:15,926 INFO Finish feature extraction (train).
+2026-12-04 18:20:18,087 INFO shipped-style test set: 50000 normal + 16838 abnormal sessions
+2026-12-04 18:20:18,707 INFO Transforming test data.
+2026-12-04 18:20:18,779 INFO 14 new templates show while testing.
+2026-12-04 18:20:20,426 INFO 702467 sliding windows generated.
+2026-12-04 18:20:21,646 INFO Finish feature extraction (test).
+2026-12-04 18:20:22,159 INFO LSTM(
+  (embedder): Embedder(
+    (embedding_layer): Embedding(16, 32, padding_idx=1)
+  )
+  (rnn): LSTM(32, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (criterion): CrossEntropyLoss()
+  (prediction_layer): Linear(in_features=256, out_features=16, bias=True)
+)
+2026-12-04 18:20:22,408 INFO Start training on 51 batches with cuda:0.
+2026-12-04 18:20:25,407 INFO Epoch 1/100, training loss: 0.55808 [3.00s]
+2026-12-04 18:20:25,407 INFO Evaluating test data.
+2026-12-04 18:20:37,917 INFO Finish inference. [12.51s]
+2026-12-04 18:20:43,132 INFO Calculating acc sum.
+2026-12-04 18:20:43,263 INFO Finish generating store_df.
+2026-12-04 18:20:43,399 INFO {'f1': '0.616', 'rc': '1.000', 'pc': '0.445', 'top1-acc': '0.744'}
+2026-12-04 18:20:43,418 INFO {'f1': '0.712', 'rc': '1.000', 'pc': '0.552', 'top2-acc': '0.744'}
+2026-12-04 18:20:43,437 INFO {'f1': '0.807', 'rc': '0.999', 'pc': '0.677', 'top3-acc': '0.744'}
+2026-12-04 18:20:43,455 INFO {'f1': '0.972', 'rc': '0.998', 'pc': '0.947', 'top4-acc': '0.744'}
+2026-12-04 18:20:43,472 INFO {'f1': '0.973', 'rc': '0.993', 'pc': '0.955', 'top5-acc': '0.744'}
+2026-12-04 18:20:43,491 INFO {'f1': '0.978', 'rc': '0.990', 'pc': '0.966', 'top6-acc': '0.744'}
+2026-12-04 18:20:43,508 INFO {'f1': '0.983', 'rc': '0.989', 'pc': '0.976', 'top7-acc': '0.744'}
+2026-12-04 18:20:43,525 INFO {'f1': '0.982', 'rc': '0.987', 'pc': '0.977', 'top8-acc': '0.744'}
+2026-12-04 18:20:43,543 INFO {'f1': '0.973', 'rc': '0.965', 'pc': '0.982', 'top9-acc': '0.744'}
+2026-12-04 18:20:43,560 INFO {'f1': '0.957', 'rc': '0.931', 'pc': '0.984', 'top10-acc': '0.744'}
+2026-12-04 18:20:43,560 INFO Finish counting [4.35s]
+2026-12-04 18:20:43,716 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:20:45,534 INFO Epoch 2/100, training loss: 0.27977 [1.81s]
+2026-12-04 18:20:45,534 INFO Evaluating test data.
+2026-12-04 18:20:58,245 INFO Finish inference. [12.71s]
+2026-12-04 18:21:03,454 INFO Calculating acc sum.
+2026-12-04 18:21:03,565 INFO Finish generating store_df.
+2026-12-04 18:21:03,698 INFO {'f1': '0.685', 'rc': '1.000', 'pc': '0.521', 'top1-acc': '0.744'}
+2026-12-04 18:21:03,719 INFO {'f1': '0.746', 'rc': '0.999', 'pc': '0.595', 'top2-acc': '0.744'}
+2026-12-04 18:21:03,738 INFO {'f1': '0.869', 'rc': '0.999', 'pc': '0.769', 'top3-acc': '0.744'}
+2026-12-04 18:21:03,757 INFO {'f1': '0.986', 'rc': '0.998', 'pc': '0.974', 'top4-acc': '0.744'}
+2026-12-04 18:21:03,775 INFO {'f1': '0.979', 'rc': '0.974', 'pc': '0.984', 'top5-acc': '0.744'}
+2026-12-04 18:21:03,793 INFO {'f1': '0.975', 'rc': '0.964', 'pc': '0.987', 'top6-acc': '0.744'}
+2026-12-04 18:21:03,810 INFO {'f1': '0.975', 'rc': '0.960', 'pc': '0.989', 'top7-acc': '0.744'}
+2026-12-04 18:21:03,827 INFO {'f1': '0.975', 'rc': '0.960', 'pc': '0.991', 'top8-acc': '0.744'}
+2026-12-04 18:21:03,845 INFO {'f1': '0.974', 'rc': '0.955', 'pc': '0.993', 'top9-acc': '0.744'}
+2026-12-04 18:21:03,863 INFO {'f1': '0.950', 'rc': '0.909', 'pc': '0.994', 'top10-acc': '0.744'}
+2026-12-04 18:21:03,863 INFO Finish counting [4.31s]
+2026-12-04 18:21:04,014 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:21:05,882 INFO Epoch 3/100, training loss: 0.24760 [1.86s]
+2026-12-04 18:21:05,882 INFO Evaluating test data.
+2026-12-04 18:21:18,643 INFO Finish inference. [12.76s]
+2026-12-04 18:21:23,844 INFO Calculating acc sum.
+2026-12-04 18:21:23,952 INFO Finish generating store_df.
+2026-12-04 18:21:24,074 INFO {'f1': '0.686', 'rc': '1.000', 'pc': '0.522', 'top1-acc': '0.744'}
+2026-12-04 18:21:24,093 INFO {'f1': '0.765', 'rc': '0.999', 'pc': '0.620', 'top2-acc': '0.744'}
+2026-12-04 18:21:24,112 INFO {'f1': '0.869', 'rc': '0.999', 'pc': '0.769', 'top3-acc': '0.744'}
+2026-12-04 18:21:24,133 INFO {'f1': '0.986', 'rc': '0.998', 'pc': '0.974', 'top4-acc': '0.744'}
+2026-12-04 18:21:24,152 INFO {'f1': '0.979', 'rc': '0.973', 'pc': '0.985', 'top5-acc': '0.744'}
+2026-12-04 18:21:24,169 INFO {'f1': '0.978', 'rc': '0.966', 'pc': '0.990', 'top6-acc': '0.744'}
+2026-12-04 18:21:24,187 INFO {'f1': '0.975', 'rc': '0.958', 'pc': '0.992', 'top7-acc': '0.744'}
+2026-12-04 18:21:24,204 INFO {'f1': '0.971', 'rc': '0.951', 'pc': '0.993', 'top8-acc': '0.744'}
+2026-12-04 18:21:24,223 INFO {'f1': '0.955', 'rc': '0.918', 'pc': '0.994', 'top9-acc': '0.744'}
+2026-12-04 18:21:24,242 INFO {'f1': '0.948', 'rc': '0.905', 'pc': '0.996', 'top10-acc': '0.744'}
+2026-12-04 18:21:24,242 INFO Finish counting [4.31s]
+2026-12-04 18:21:24,394 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:21:26,222 INFO Epoch 4/100, training loss: 0.20858 [1.82s]
+2026-12-04 18:21:26,222 INFO Evaluating test data.
+2026-12-04 18:21:38,807 INFO Finish inference. [12.58s]
+2026-12-04 18:21:44,027 INFO Calculating acc sum.
+2026-12-04 18:21:44,140 INFO Finish generating store_df.
+2026-12-04 18:21:44,273 INFO {'f1': '0.685', 'rc': '1.000', 'pc': '0.521', 'top1-acc': '0.744'}
+2026-12-04 18:21:44,292 INFO {'f1': '0.768', 'rc': '0.999', 'pc': '0.624', 'top2-acc': '0.744'}
+2026-12-04 18:21:44,309 INFO {'f1': '0.866', 'rc': '0.991', 'pc': '0.769', 'top3-acc': '0.744'}
+2026-12-04 18:21:44,327 INFO {'f1': '0.984', 'rc': '0.989', 'pc': '0.979', 'top4-acc': '0.744'}
+2026-12-04 18:21:44,344 INFO {'f1': '0.973', 'rc': '0.960', 'pc': '0.987', 'top5-acc': '0.744'}
+2026-12-04 18:21:44,361 INFO {'f1': '0.973', 'rc': '0.957', 'pc': '0.990', 'top6-acc': '0.744'}
+2026-12-04 18:21:44,378 INFO {'f1': '0.973', 'rc': '0.953', 'pc': '0.993', 'top7-acc': '0.744'}
+2026-12-04 18:21:44,394 INFO {'f1': '0.970', 'rc': '0.946', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:21:44,411 INFO {'f1': '0.961', 'rc': '0.928', 'pc': '0.996', 'top9-acc': '0.744'}
+2026-12-04 18:21:44,428 INFO {'f1': '0.887', 'rc': '0.800', 'pc': '0.996', 'top10-acc': '0.744'}
+2026-12-04 18:21:44,428 INFO Finish counting [4.31s]
+2026-12-04 18:21:46,435 INFO Epoch 5/100, training loss: 0.20329 [1.82s]
+2026-12-04 18:21:46,435 INFO Evaluating test data.
+2026-12-04 18:21:59,638 INFO Finish inference. [13.20s]
+2026-12-04 18:22:04,910 INFO Calculating acc sum.
+2026-12-04 18:22:05,018 INFO Finish generating store_df.
+2026-12-04 18:22:05,153 INFO {'f1': '0.661', 'rc': '1.000', 'pc': '0.493', 'top1-acc': '0.744'}
+2026-12-04 18:22:05,171 INFO {'f1': '0.763', 'rc': '0.999', 'pc': '0.617', 'top2-acc': '0.744'}
+2026-12-04 18:22:05,189 INFO {'f1': '0.873', 'rc': '0.998', 'pc': '0.776', 'top3-acc': '0.744'}
+2026-12-04 18:22:05,208 INFO {'f1': '0.988', 'rc': '0.994', 'pc': '0.982', 'top4-acc': '0.744'}
+2026-12-04 18:22:05,226 INFO {'f1': '0.976', 'rc': '0.964', 'pc': '0.988', 'top5-acc': '0.744'}
+2026-12-04 18:22:05,245 INFO {'f1': '0.969', 'rc': '0.948', 'pc': '0.992', 'top6-acc': '0.744'}
+2026-12-04 18:22:05,263 INFO {'f1': '0.968', 'rc': '0.943', 'pc': '0.994', 'top7-acc': '0.744'}
+2026-12-04 18:22:05,280 INFO {'f1': '0.963', 'rc': '0.933', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:22:05,297 INFO {'f1': '0.951', 'rc': '0.910', 'pc': '0.996', 'top9-acc': '0.744'}
+2026-12-04 18:22:05,314 INFO {'f1': '0.820', 'rc': '0.697', 'pc': '0.997', 'top10-acc': '0.744'}
+2026-12-04 18:22:05,314 INFO Finish counting [4.37s]
+2026-12-04 18:22:05,467 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:22:07,262 INFO Epoch 6/100, training loss: 0.19465 [1.79s]
+2026-12-04 18:22:07,262 INFO Evaluating test data.
+2026-12-04 18:22:19,934 INFO Finish inference. [12.67s]
+2026-12-04 18:22:25,161 INFO Calculating acc sum.
+2026-12-04 18:22:25,270 INFO Finish generating store_df.
+2026-12-04 18:22:25,398 INFO {'f1': '0.686', 'rc': '1.000', 'pc': '0.522', 'top1-acc': '0.744'}
+2026-12-04 18:22:25,417 INFO {'f1': '0.773', 'rc': '1.000', 'pc': '0.630', 'top2-acc': '0.744'}
+2026-12-04 18:22:25,435 INFO {'f1': '0.876', 'rc': '0.999', 'pc': '0.781', 'top3-acc': '0.744'}
+2026-12-04 18:22:25,452 INFO {'f1': '0.989', 'rc': '0.998', 'pc': '0.981', 'top4-acc': '0.744'}
+2026-12-04 18:22:25,471 INFO {'f1': '0.986', 'rc': '0.984', 'pc': '0.987', 'top5-acc': '0.744'}
+2026-12-04 18:22:25,488 INFO {'f1': '0.987', 'rc': '0.981', 'pc': '0.993', 'top6-acc': '0.744'}
+2026-12-04 18:22:25,505 INFO {'f1': '0.983', 'rc': '0.972', 'pc': '0.994', 'top7-acc': '0.744'}
+2026-12-04 18:22:25,522 INFO {'f1': '0.954', 'rc': '0.916', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:22:25,540 INFO {'f1': '0.901', 'rc': '0.822', 'pc': '0.995', 'top9-acc': '0.744'}
+2026-12-04 18:22:25,557 INFO {'f1': '0.894', 'rc': '0.811', 'pc': '0.996', 'top10-acc': '0.744'}
+2026-12-04 18:22:25,557 INFO Finish counting [4.32s]
+2026-12-04 18:22:25,712 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:22:27,516 INFO Epoch 7/100, training loss: 0.19330 [1.80s]
+2026-12-04 18:22:27,516 INFO Evaluating test data.
+2026-12-04 18:22:40,190 INFO Finish inference. [12.67s]
+2026-12-04 18:22:45,434 INFO Calculating acc sum.
+2026-12-04 18:22:45,542 INFO Finish generating store_df.
+2026-12-04 18:22:45,671 INFO {'f1': '0.684', 'rc': '1.000', 'pc': '0.520', 'top1-acc': '0.744'}
+2026-12-04 18:22:45,689 INFO {'f1': '0.776', 'rc': '1.000', 'pc': '0.634', 'top2-acc': '0.744'}
+2026-12-04 18:22:45,708 INFO {'f1': '0.874', 'rc': '0.999', 'pc': '0.776', 'top3-acc': '0.744'}
+2026-12-04 18:22:45,725 INFO {'f1': '0.991', 'rc': '0.998', 'pc': '0.984', 'top4-acc': '0.744'}
+2026-12-04 18:22:45,745 INFO {'f1': '0.988', 'rc': '0.985', 'pc': '0.991', 'top5-acc': '0.744'}
+2026-12-04 18:22:45,763 INFO {'f1': '0.967', 'rc': '0.943', 'pc': '0.992', 'top6-acc': '0.744'}
+2026-12-04 18:22:45,781 INFO {'f1': '0.963', 'rc': '0.933', 'pc': '0.995', 'top7-acc': '0.744'}
+2026-12-04 18:22:45,799 INFO {'f1': '0.960', 'rc': '0.928', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:22:45,816 INFO {'f1': '0.950', 'rc': '0.908', 'pc': '0.996', 'top9-acc': '0.744'}
+2026-12-04 18:22:45,833 INFO {'f1': '0.946', 'rc': '0.900', 'pc': '0.996', 'top10-acc': '0.744'}
+2026-12-04 18:22:45,833 INFO Finish counting [4.33s]
+2026-12-04 18:22:45,984 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:22:47,817 INFO Epoch 8/100, training loss: 0.18893 [1.83s]
+2026-12-04 18:22:47,817 INFO Evaluating test data.
+2026-12-04 18:23:00,466 INFO Finish inference. [12.65s]
+2026-12-04 18:23:05,717 INFO Calculating acc sum.
+2026-12-04 18:23:05,828 INFO Finish generating store_df.
+2026-12-04 18:23:05,953 INFO {'f1': '0.687', 'rc': '1.000', 'pc': '0.523', 'top1-acc': '0.744'}
+2026-12-04 18:23:05,972 INFO {'f1': '0.772', 'rc': '1.000', 'pc': '0.629', 'top2-acc': '0.744'}
+2026-12-04 18:23:05,991 INFO {'f1': '0.877', 'rc': '0.999', 'pc': '0.782', 'top3-acc': '0.744'}
+2026-12-04 18:23:06,008 INFO {'f1': '0.992', 'rc': '0.999', 'pc': '0.985', 'top4-acc': '0.744'}
+2026-12-04 18:23:06,026 INFO {'f1': '0.994', 'rc': '0.996', 'pc': '0.991', 'top5-acc': '0.744'}
+2026-12-04 18:23:06,044 INFO {'f1': '0.993', 'rc': '0.993', 'pc': '0.992', 'top6-acc': '0.744'}
+2026-12-04 18:23:06,061 INFO {'f1': '0.991', 'rc': '0.987', 'pc': '0.994', 'top7-acc': '0.744'}
+2026-12-04 18:23:06,078 INFO {'f1': '0.982', 'rc': '0.970', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:23:06,096 INFO {'f1': '0.970', 'rc': '0.945', 'pc': '0.996', 'top9-acc': '0.744'}
+2026-12-04 18:23:06,114 INFO {'f1': '0.956', 'rc': '0.919', 'pc': '0.997', 'top10-acc': '0.744'}
+2026-12-04 18:23:06,114 INFO Finish counting [4.35s]
+2026-12-04 18:23:06,269 INFO Saving model to results/E3_shipped/model.ckpt
+2026-12-04 18:23:08,077 INFO Epoch 9/100, training loss: 0.18844 [1.80s]
+2026-12-04 18:23:08,077 INFO Evaluating test data.
+2026-12-04 18:23:20,700 INFO Finish inference. [12.62s]
+2026-12-04 18:23:26,014 INFO Calculating acc sum.
+2026-12-04 18:23:26,126 INFO Finish generating store_df.
+2026-12-04 18:23:26,257 INFO {'f1': '0.660', 'rc': '1.000', 'pc': '0.492', 'top1-acc': '0.744'}
+2026-12-04 18:23:26,275 INFO {'f1': '0.770', 'rc': '1.000', 'pc': '0.626', 'top2-acc': '0.744'}
+2026-12-04 18:23:26,293 INFO {'f1': '0.878', 'rc': '1.000', 'pc': '0.782', 'top3-acc': '0.744'}
+2026-12-04 18:23:26,310 INFO {'f1': '0.992', 'rc': '0.999', 'pc': '0.985', 'top4-acc': '0.744'}
+2026-12-04 18:23:26,327 INFO {'f1': '0.989', 'rc': '0.986', 'pc': '0.992', 'top5-acc': '0.744'}
+2026-12-04 18:23:26,345 INFO {'f1': '0.985', 'rc': '0.976', 'pc': '0.994', 'top6-acc': '0.744'}
+2026-12-04 18:23:26,362 INFO {'f1': '0.980', 'rc': '0.965', 'pc': '0.995', 'top7-acc': '0.744'}
+2026-12-04 18:23:26,380 INFO {'f1': '0.969', 'rc': '0.943', 'pc': '0.996', 'top8-acc': '0.744'}
+2026-12-04 18:23:26,397 INFO {'f1': '0.962', 'rc': '0.929', 'pc': '0.997', 'top9-acc': '0.744'}
+2026-12-04 18:23:26,414 INFO {'f1': '0.955', 'rc': '0.916', 'pc': '0.997', 'top10-acc': '0.744'}
+2026-12-04 18:23:26,414 INFO Finish counting [4.41s]
+2026-12-04 18:23:28,371 INFO Epoch 10/100, training loss: 0.18454 [1.80s]
+2026-12-04 18:23:28,371 INFO Evaluating test data.
+2026-12-04 18:23:41,040 INFO Finish inference. [12.67s]
+2026-12-04 18:23:46,366 INFO Calculating acc sum.
+2026-12-04 18:23:46,475 INFO Finish generating store_df.
+2026-12-04 18:23:46,603 INFO {'f1': '0.687', 'rc': '1.000', 'pc': '0.523', 'top1-acc': '0.744'}
+2026-12-04 18:23:46,622 INFO {'f1': '0.770', 'rc': '1.000', 'pc': '0.626', 'top2-acc': '0.744'}
+2026-12-04 18:23:46,641 INFO {'f1': '0.879', 'rc': '1.000', 'pc': '0.784', 'top3-acc': '0.744'}
+2026-12-04 18:23:46,659 INFO {'f1': '0.992', 'rc': '1.000', 'pc': '0.984', 'top4-acc': '0.744'}
+2026-12-04 18:23:46,677 INFO {'f1': '0.987', 'rc': '0.982', 'pc': '0.992', 'top5-acc': '0.744'}
+2026-12-04 18:23:46,696 INFO {'f1': '0.979', 'rc': '0.965', 'pc': '0.994', 'top6-acc': '0.744'}
+2026-12-04 18:23:46,713 INFO {'f1': '0.974', 'rc': '0.955', 'pc': '0.994', 'top7-acc': '0.744'}
+2026-12-04 18:23:46,731 INFO {'f1': '0.953', 'rc': '0.913', 'pc': '0.995', 'top8-acc': '0.744'}
+2026-12-04 18:23:46,748 INFO {'f1': '0.947', 'rc': '0.903', 'pc': '0.997', 'top9-acc': '0.744'}
+2026-12-04 18:23:46,764 INFO {'f1': '0.937', 'rc': '0.883', 'pc': '0.997', 'top10-acc': '0.744'}
+2026-12-04 18:23:46,764 INFO Finish counting [4.42s]
+2026-12-04 18:23:48,713 INFO Epoch 11/100, training loss: 0.18209 [1.79s]
+2026-12-04 18:23:48,713 INFO Evaluating test data.
+2026-12-04 18:24:01,387 INFO Finish inference. [12.67s]
+2026-12-04 18:24:06,596 INFO Calculating acc sum.
+2026-12-04 18:24:06,703 INFO Finish generating store_df.
+2026-12-04 18:24:06,826 INFO {'f1': '0.685', 'rc': '1.000', 'pc': '0.521', 'top1-acc': '0.744'}
+2026-12-04 18:24:06,844 INFO {'f1': '0.772', 'rc': '1.000', 'pc': '0.628', 'top2-acc': '0.744'}
+2026-12-04 18:24:06,864 INFO {'f1': '0.879', 'rc': '0.999', 'pc': '0.784', 'top3-acc': '0.744'}
+2026-12-04 18:24:06,882 INFO {'f1': '0.992', 'rc': '0.999', 'pc': '0.985', 'top4-acc': '0.744'}
+2026-12-04 18:24:06,900 INFO {'f1': '0.986', 'rc': '0.979', 'pc': '0.993', 'top5-acc': '0.744'}
+2026-12-04 18:24:06,918 INFO {'f1': '0.968', 'rc': '0.943', 'pc': '0.995', 'top6-acc': '0.744'}
+2026-12-04 18:24:06,935 INFO {'f1': '0.966', 'rc': '0.938', 'pc': '0.996', 'top7-acc': '0.744'}
+2026-12-04 18:24:06,952 INFO {'f1': '0.956', 'rc': '0.919', 'pc': '0.997', 'top8-acc': '0.744'}
+2026-12-04 18:24:06,972 INFO {'f1': '0.954', 'rc': '0.914', 'pc': '0.997', 'top9-acc': '0.744'}
+2026-12-04 18:24:06,989 INFO {'f1': '0.945', 'rc': '0.899', 'pc': '0.997', 'top10-acc': '0.744'}
+2026-12-04 18:24:06,989 INFO Finish counting [4.31s]
+2026-12-04 18:24:07,144 INFO Early stop at epoch: 11
+2026-12-04 18:24:07,144 INFO Loading model from results/E3_shipped/model.ckpt
+2026-12-04 18:24:07,152 INFO SHIPPED REPORTED (best epoch and best k chosen with test labels): {'f1': 0.9937792523253747, 'rc': 0.9961990735241715, 'pc': 0.991371158392435, 'top5-acc': np.float64(0.7444221579091972), 'converge': 8}  picked k = 5
+2026-12-04 18:24:07,152 INFO Loading model from results/E3_shipped/model.ckpt
+2026-12-04 18:24:07,178 INFO Transforming test data.
+2026-12-04 18:24:07,210 INFO 2 new templates show while testing.
+2026-12-04 18:24:08,246 INFO 528684 sliding windows generated.
+2026-12-04 18:24:09,135 INFO Finish feature extraction (test).
+2026-12-04 18:24:19,857 INFO full test chunk 1 done
+2026-12-04 18:24:19,880 INFO Transforming test data.
+2026-12-04 18:24:19,910 INFO 2 new templates show while testing.
+2026-12-04 18:24:20,281 INFO 527969 sliding windows generated.
+2026-12-04 18:24:21,149 INFO Finish feature extraction (test).
+2026-12-04 18:24:31,927 INFO full test chunk 2 done
+2026-12-04 18:24:31,948 INFO Transforming test data.
+2026-12-04 18:24:31,979 INFO 2 new templates show while testing.
+2026-12-04 18:24:32,355 INFO 525107 sliding windows generated.
+2026-12-04 18:24:33,223 INFO Finish feature extraction (test).
+2026-12-04 18:24:43,902 INFO full test chunk 3 done
+2026-12-04 18:24:43,924 INFO Transforming test data.
+2026-12-04 18:24:43,955 INFO 2 new templates show while testing.
+2026-12-04 18:24:44,330 INFO 523540 sliding windows generated.
+2026-12-04 18:24:45,233 INFO Finish feature extraction (test).
+2026-12-04 18:24:55,822 INFO full test chunk 4 done
+2026-12-04 18:24:55,846 INFO Transforming test data.
+2026-12-04 18:24:55,879 INFO 2 new templates show while testing.
+2026-12-04 18:24:56,249 INFO 518207 sliding windows generated.
+2026-12-04 18:24:57,104 INFO Finish feature extraction (test).
+2026-12-04 18:25:07,496 INFO full test chunk 5 done
+2026-12-04 18:25:07,518 INFO Transforming test data.
+2026-12-04 18:25:07,551 INFO 1 new templates show while testing.
+2026-12-04 18:25:07,944 INFO 526074 sliding windows generated.
+2026-12-04 18:25:08,897 INFO Finish feature extraction (test).
+2026-12-04 18:25:19,505 INFO full test chunk 6 done
+2026-12-04 18:25:19,528 INFO Transforming test data.
+2026-12-04 18:25:19,559 INFO 3 new templates show while testing.
+2026-12-04 18:25:19,925 INFO 529227 sliding windows generated.
+2026-12-04 18:25:20,800 INFO Finish feature extraction (test).
+2026-12-04 18:25:31,472 INFO full test chunk 7 done
+2026-12-04 18:25:31,492 INFO Transforming test data.
+2026-12-04 18:25:31,523 INFO 1 new templates show while testing.
+2026-12-04 18:25:31,890 INFO 528913 sliding windows generated.
+2026-12-04 18:25:32,784 INFO Finish feature extraction (test).
+2026-12-04 18:25:43,559 INFO full test chunk 8 done
+2026-12-04 18:25:43,581 INFO Transforming test data.
+2026-12-04 18:25:43,611 INFO 2 new templates show while testing.
+2026-12-04 18:25:43,971 INFO 525223 sliding windows generated.
+2026-12-04 18:25:44,880 INFO Finish feature extraction (test).
+2026-12-04 18:25:55,558 INFO full test chunk 9 done
+2026-12-04 18:25:55,580 INFO Transforming test data.
+2026-12-04 18:25:55,611 INFO 2 new templates show while testing.
+2026-12-04 18:25:55,973 INFO 522837 sliding windows generated.
+2026-12-04 18:25:56,839 INFO Finish feature extraction (test).
+2026-12-04 18:26:07,531 INFO full test chunk 10 done
+2026-12-04 18:26:07,554 INFO Transforming test data.
+2026-12-04 18:26:07,590 INFO 2 new templates show while testing.
+2026-12-04 18:26:07,994 INFO 521009 sliding windows generated.
+2026-12-04 18:26:08,990 INFO Finish feature extraction (test).
+2026-12-04 18:26:18,942 INFO full test chunk 11 done
+2026-12-04 18:26:18,949 INFO Transforming test data.
+2026-12-04 18:26:18,958 INFO 14 new templates show while testing.
+2026-12-04 18:26:19,780 INFO 214665 sliding windows generated.
+2026-12-04 18:26:20,144 INFO Finish feature extraction (test).
+2026-12-04 18:26:24,169 INFO full test chunk 12 done
+2026-12-04 18:26:24,318 INFO FULL TEST, fixed g = 9:        precision 0.9502 recall 0.9448 F1 0.9475
+2026-12-04 18:26:24,318 INFO FULL TEST, k picked by shipped (5): precision 0.9116 recall 0.9962 F1 0.9520
+2026-12-04 18:26:25,519 INFO done
