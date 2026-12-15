@@ -1,0 +1,4 @@
+run,P,R,F1,test_blocks,TP,FP,FN,TN
+"Paper, Table I",0.95,0.963,0.957,,,,,
+"Retrained, paper settings, last-epoch model",0.973,0.927,0.95,172519.0,3452.0,96.0,271.0,168700.0
+"Retrained, paper settings, best-on-validation model",0.997,0.949,0.972,172519.0,3532.0,10.0,191.0,168786.0
