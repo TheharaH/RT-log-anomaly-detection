@@ -1,0 +1,202 @@
+diff --git a/approaches/PLELog.py b/approaches/PLELog.py
+index 5709edd..fceeb30 100644
+--- a/approaches/PLELog.py
++++ b/approaches/PLELog.py
+@@ -20,6 +20,7 @@ epochs = 5
+ 
+ 
+ class PLELog:
++    _dump_no = 0  # ADDED: counts test runs (1 = last-epoch model, 2 = best-on-validation model)
+     _logger = logging.getLogger('PLELog')
+     _logger.setLevel(logging.DEBUG)
+     console_handler = logging.StreamHandler(sys.stderr)
+@@ -78,6 +79,7 @@ class PLELog:
+ 
+     def evaluate(self, instances, threshold=0.5):
+         self.logger.info('Start evaluating by threshold %.3f' % threshold)
++        if instances is test: PLELog._dump_no += 1  # ADDED: next prediction file
+         with torch.no_grad():
+             self.model.eval()
+             globalBatchNum = 0
+@@ -88,6 +90,13 @@ class PLELog:
+                 tinst.to_cuda(device)
+                 self.model.eval()
+                 pred_tags, tag_logits = self.predict(tinst.inputs, threshold)
++                # ADDED: save one line per test block (block id, true label, predicted label, anomaly probability)
++                # output only, the prediction itself is unchanged
++                if instances is test:
++                    _p = tag_logits[:, self.label2id['Anomalous']].detach().cpu().numpy()
++                    with open(os.environ['PLELOG_DUMP'] + '-' + str(PLELog._dump_no) + '.csv', 'a') as _w:
++                        for _inst, _pt, _pr in zip(onebatch, pred_tags, _p):
++                            _w.write('%s,%s,%s,%.6f\n' % (_inst.id, _inst.label, processor.id2tag[int(_pt)], _pr))
+                 for inst, bmatch in batch_variable_inst(onebatch, pred_tags, tag_logits, processor.id2tag):
+                     tag_total += 1
+                     if bmatch:
+@@ -130,6 +139,11 @@ if __name__ == '__main__':
+                            help="Reduce dimentsion for fastICA, to accelerate the HDBSCAN probabilistic label estimation.")
+     argparser.add_argument('--threshold', type=float, default=0.5,
+                            help="Anomaly threshold for PLELog.")
++    # ADDED: three settings as command-line options; defaults are the authors' values, so no option = original behaviour
++    argparser.add_argument('--num_layer', type=int, default=num_layer, help="GRU layers (paper Section IV-C: 1).")
++    argparser.add_argument('--epochs', type=int, default=epochs, help="Training epochs (paper Section IV-C: 20).")
++    argparser.add_argument('--split', default='613', type=str,
++                           help="613 = authors' chronological 6:1:3 split; common = LogLLM's seed-42 split (CommonSplit.py).")
+     args, extra_args = argparser.parse_known_args()
+ 
+     dataset = args.dataset
+@@ -139,6 +153,8 @@ if __name__ == '__main__':
+     min_samples = args.min_samples
+     reduce_dimension = args.reduce_dimension
+     threshold = args.threshold
++    num_layer = args.num_layer  # ADDED
++    epochs = args.epochs  # ADDED
+ 
+     # Mark results saving directories.
+     save_dir = os.path.join(PROJECT_ROOT, 'outputs')
+@@ -156,7 +172,14 @@ if __name__ == '__main__':
+     # Training, Validating and Testing instances.
+     template_encoder = Template_TF_IDF_without_clean() if dataset == 'NC' else Simple_template_TF_IDF()
+     processor = Preprocessor()
+-    train, dev, test = processor.process(dataset=dataset, parsing=parser, cut_func=cut_by_613,
++    # ADDED: choose the split function (cut_by_613 unless --split common)
++    if args.split == 'common':
++        from preprocessing.datacutter.CommonSplit import cut_by_common_split as cut_func
++    else:
++        cut_func = cut_by_613
++    # CHANGED: cut_func=cut_by_613 -> cut_func=cut_func
++    # original: train, dev, test = processor.process(dataset=dataset, parsing=parser, cut_func=cut_by_613,
++    train, dev, test = processor.process(dataset=dataset, parsing=parser, cut_func=cut_func,
+                                          template_encoding=template_encoder.present)
+     num_classes = len(processor.train_event2idx)
+ 
+diff --git a/models/clustering.py b/models/clustering.py
+index c59d0df..f69b1d5 100644
+--- a/models/clustering.py
++++ b/models/clustering.py
+@@ -93,7 +93,9 @@ class Solitary_HDBSCAN():
+         '''
+         predicted = []
+         assert len(inputs) == len(self.labels)
+-        inputs = np.asarray(inputs, dtype=np.float)
++        # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++        # original: inputs = np.asarray(inputs, dtype=np.float)
++        inputs = np.asarray(inputs, dtype=float)
+         self.logger.info('Summarizing labeled normals and their reprs.')
+         normal_matrix = []
+         for id in normal_ids:
+@@ -101,7 +103,9 @@ class Solitary_HDBSCAN():
+             if self.labels[id] != -1:
+                 self.normal_cores.add(self.labels[id])
+         self.logger.info('Normal clusters are: ' + str(self.normal_cores))
+-        normal_matrix = np.asarray(normal_matrix, dtype=np.float)
++        # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++        # original: normal_matrix = np.asarray(normal_matrix, dtype=np.float)
++        normal_matrix = np.asarray(normal_matrix, dtype=float)
+         self.logger.info('Shape of normal matrix: %d x %d' % (normal_matrix.shape[0], normal_matrix.shape[1]))
+ 
+         by_normal_core_normal = 0
+diff --git a/preprocessing/AutoLabeling.py b/preprocessing/AutoLabeling.py
+index f137999..c01d8ba 100644
+--- a/preprocessing/AutoLabeling.py
++++ b/preprocessing/AutoLabeling.py
+@@ -48,7 +48,9 @@ class Probabilistic_Labeling():
+             labeled_inst = instances
+         else:
+             inputs = [inst.repr for inst in instances]
+-            inputs = np.asarray(inputs, dtype=np.float)
++            # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++            # original: inputs = np.asarray(inputs, dtype=np.float)
++            inputs = np.asarray(inputs, dtype=float)
+             ground_truth = [inst.label for inst in instances]
+ 
+             labels = self.model.fit_predict(inputs)
+@@ -120,7 +122,9 @@ class Probabilistic_Labeling():
+         with open(self.res_file, 'r', encoding='utf-8') as reader:
+             for line in reader.readlines():
+                 block_id, label, confidence = line.strip().split()
+-                block2conf[block_id] = np.float(confidence)
++                # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++                # original: block2conf[block_id] = np.float(confidence)
++                block2conf[block_id] = float(confidence)
+                 block2label[block_id] = label
+         for inst in instances:
+             if inst.id in block2label.keys():
+diff --git a/preprocessing/BasicLoader.py b/preprocessing/BasicLoader.py
+index e451c1c..d690a51 100644
+--- a/preprocessing/BasicLoader.py
++++ b/preprocessing/BasicLoader.py
+@@ -213,7 +213,9 @@ class BasicDataLoader():
+         for line in reader.readlines():
+             token = line.split()
+             template_id = int(token[0])
+-            embed = np.asarray(token[1:], dtype=np.float)
++            # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++            # original: embed = np.asarray(token[1:], dtype=np.float)
++            embed = np.asarray(token[1:], dtype=float)
+             self.id2embed[template_id] = embed
+         self.logger.info('Load %d templates with embedding size %d' % (len(self.id2embed), self.id2embed[1].shape[0]))
+ 
+diff --git a/preprocessing/datacutter/CommonSplit.py b/preprocessing/datacutter/CommonSplit.py
+new file mode 100644
+index 0000000..e17891b
+--- /dev/null
++++ b/preprocessing/datacutter/CommonSplit.py
+@@ -0,0 +1,21 @@
++# Split for the common comparison with LogLLM (added for this notebook, not the authors' code).
++# Replaces the chronological 6:1:3 split with LogLLM's random 80/20 split (seed 42).
++import os
++
++import numpy as np
++import pandas as pd
++
++SPLIT_DIR = os.environ['COMMON_SPLIT_DIR']  # LogLLM's train.csv and test.csv
++
++
++def cut_by_common_split(instances):
++    pool = pd.read_csv(os.path.join(SPLIT_DIR, 'train.csv'), usecols=['BlockId'])
++    test_ids = pd.read_csv(os.path.join(SPLIT_DIR, 'test.csv'), usecols=['BlockId'])['BlockId']
++    dev_ids = set(pool.sample(frac=0.1, random_state=42)['BlockId'])  # validation = 10% of LogLLM's train
++    train_ids = set(pool['BlockId']) - dev_ids
++    by_id = {inst.id: inst for inst in instances}
++    test = [by_id[b] for b in test_ids]  # every LogLLM test block, in test.csv order
++    dev = [inst for inst in instances if inst.id in dev_ids]
++    train = [inst for inst in instances if inst.id in train_ids]
++    np.random.shuffle(train)  # cut_by_613 also shuffles the training blocks
++    return train, dev, test
+diff --git a/representations/templates/statistics.py b/representations/templates/statistics.py
+index 6a03f66..0be2264 100644
+--- a/representations/templates/statistics.py
++++ b/representations/templates/statistics.py
+@@ -47,7 +47,9 @@ class Simple_template_TF_IDF():
+                 else:
+                     print(word, end=' ')
+                     num_oov += 1
+-            return np.asarray(return_list, dtype=np.float).sum(axis=0) / len(words)
++            # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++            # original: return np.asarray(return_list, dtype=np.float).sum(axis=0) / len(words)
++            return np.asarray(return_list, dtype=float).sum(axis=0) / len(words)
+         else:
+             total_words += 1
+             word = words.lower()
+@@ -66,7 +68,9 @@ class Simple_template_TF_IDF():
+                 for line in tqdm(reader.readlines()):
+                     tokens = line.strip().split()
+                     word = tokens[0]
+-                    embed = np.asarray(tokens[1:], dtype=np.float)
++                    # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++                    # original: embed = np.asarray(tokens[1:], dtype=np.float)
++                    embed = np.asarray(tokens[1:], dtype=float)
+                     self._word2vec[word] = embed
+ 
+                     self.vocab_size = len(tokens) - 1
+@@ -171,7 +175,9 @@ class Template_TF_IDF_without_clean():
+                 for line in tqdm(reader.readlines()):
+                     tokens = line.strip().split()
+                     word = tokens[0]
+-                    embed = np.asarray(tokens[1:], dtype=np.float)
++                    # CHANGED: np.float -> float (np.float was removed in NumPy 1.24; it was only an alias of float)
++                    # original: embed = np.asarray(tokens[1:], dtype=np.float)
++                    embed = np.asarray(tokens[1:], dtype=float)
+                     self._word2vec[word] = embed
+                     self.vocab_size = len(tokens) - 1
+             pass
